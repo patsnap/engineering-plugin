@@ -401,9 +401,20 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 - **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
 - **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`；后续增加英文分支时同步共同改动，并维护对应 README 的安装说明和交付规则。提交并推送后，再让用户刷新市场、更新插件。
 
+## 发布标签
+
+每次向 GitHub 发布插件更新，都在对应语种的发布提交上创建附注标签，并将标签推送到 `patsnap/engineering-plugin`。标签中的版本号取自该提交的 `plugins/patsnap-rd/plugin.json`，与三份客户端清单一致。附注中简述本次更新，方便查阅[版本记录](https://github.com/patsnap/engineering-plugin/tags)。
+
+| 发布版本 | 标签格式 | 示例 |
+|---|---|---|
+| 中文版（`main`） | `v<版本号>-cn` | `v0.10.5-cn` |
+| 英文版（发布时） | `v<版本号>-en` | `v0.10.5-en` |
+
+中英文分别在各自发布时打标签。已发布的标签始终指向原提交，后续更新使用新版本号。
+
 ## 按发布标签打包
 
-正式分发使用不可变的发布标签，避免分支后续提交导致同名 ZIP 内容变化。完成版本、RN 和文档的发布提交后，在该提交上创建标签，再从标签导出单插件：
+从对应语种的发布标签导出单插件。以下以中文版 `v1.0.0-cn` 为例。
 
 ```bash
 release_tag=v1.0.0-cn
