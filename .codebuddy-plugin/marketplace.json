@@ -1,0 +1,13 @@
+{
+  "name": "patsnap-rd-plugins",
+  "owner": {
+    "name": "Patsnap"
+  },
+  "plugins": [
+    {
+      "name": "patsnap-rd-plugin",
+      "source": "./plugins/patsnap-rd",
+      "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例、降本案例和情报简报。"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "cost-case-apps": {
+      "type": "streamable-http",
+      "url": "https://connect.zhihuiya.com/5b1725/mcp"
+    },
+    "triz-solution-engine": {
+      "type": "streamable-http",
+      "url": "https://connect.zhihuiya.com/c18800/mcp"
+    },
+    "patsnap-triz-case-library": {
+      "type": "streamable-http",
+      "url": "https://connect.zhihuiya.com/37b2d2/mcp"
+    },
+    "eureka-pulse": {
+      "type": "streamable-http",
+      "url": "https://connect.zhihuiya.com/665f62/mcp",
+      "headers": {
+        "X-Site-Lang": "CN"
+      }
+    }
+  }
+}

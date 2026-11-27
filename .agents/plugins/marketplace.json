@@ -1,0 +1,21 @@
+{
+  "name": "patsnap-rd-plugins",
+  "interface": {
+    "displayName": "智慧芽插件市场"
+  },
+  "plugins": [
+    {
+      "name": "patsnap-rd-plugin",
+      "source": {
+        "source": "local",
+        "path": "./plugins/patsnap-rd"
+      },
+      "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例、降本案例和情报简报。",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
