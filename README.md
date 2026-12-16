@@ -26,7 +26,7 @@ engineering-plugin/
 └── README.md
 ```
 
-The plugin ID is `patsnap-rd-plugin` and the marketplace ID is `patsnap-rd-plugins` across clients. Version **1.1.0** is available in English (`release-en`) and Chinese (`main`). Install one edition per client.
+The plugin ID is `patsnap-rd-plugin` and the marketplace ID is `patsnap-rd-plugins` across clients. Version **1.1.0** is available in English (`main`) and Chinese (`release-cn`). Install one edition per client.
 
 ## MCP connection
 
@@ -67,15 +67,15 @@ Find cross-industry patent cases by technical contradiction, functional relation
 
 The English edition defaults to English dialogue and deliverables and honors explicit language requests. Search language is independent of delivery language. Keep original evidence and identify translated passages.
 
-Run terminal examples on macOS, Linux, or Git Bash and replace `/absolute/path/engineering-plugin` with the path to your clone. Clone the English edition with `git clone --branch release-en https://github.com/patsnap/engineering-plugin.git`. Client installation and authentication are verified in the target environment.
+Run terminal examples on macOS, Linux, or Git Bash and replace `/absolute/path/engineering-plugin` with the path to your clone. Clone the English edition with `git clone --branch main https://github.com/patsnap/engineering-plugin.git`. Client installation and authentication are verified in the target environment.
 
 ### Doubao
 
-From a clone on `release-en`, package the plugin using the standard manifest, MCP configuration, skills, and icon.
+From a clone on `main`, package the plugin using the standard manifest, MCP configuration, skills, and icon.
 
 ```bash
 cd /absolute/path/engineering-plugin
-git switch release-en
+git switch main
 cd plugins/patsnap-rd
 zip -r ../../patsnap-rd-plugin-1.1.0-en-doubao.zip plugin.json mcp.json skills com.doubao -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
 ```
@@ -84,21 +84,21 @@ Upload the ZIP using Doubao's plugin import and authorize the connections as pro
 
 ### WorkBuddy domestic edition
 
-1. Switch your local clone to `release-en` and run `pwd` at the repository root.
+1. Switch your local clone to `main` and run `pwd` at the repository root.
 2. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
 3. Enter the repository root in **市场源** (Marketplace Source) and click **提交** (Submit).
 4. In `patsnap-rd-plugins`, install and enable `patsnap-rd-plugin` and start a new task.
 
-For GitHub installation, use `https://github.com/patsnap/engineering-plugin.git` as the source. This uses the repo's default branch. Use a local checkout to select the English edition.
+For GitHub installation, use `https://github.com/patsnap/engineering-plugin.git` as the source. The default branch `main` installs the English edition. For Chinese, add a local checkout of `release-cn`.
 
 ### WorkBuddy AI international edition
 
-1. Switch your local clone to `release-en` and run `pwd` at the repository root.
+1. Switch your local clone to `main` and run `pwd` at the repository root.
 2. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
 3. Enter the repository root in **Marketplace Source** and click **Submit**.
 4. In `patsnap-rd-plugins`, install and enable `patsnap-rd-plugin` and start a new task.
 
-For GitHub installation, use `https://github.com/patsnap/engineering-plugin.git` as the source. This uses the repo's default branch. Use a local checkout to select the English edition.
+For GitHub installation, use `https://github.com/patsnap/engineering-plugin.git` as the source. The default branch `main` installs the English edition. For Chinese, add a local checkout of `release-cn`.
 
 ### Codex ChatGPT desktop
 
@@ -106,8 +106,8 @@ The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap R
 
 #### Local marketplace
 
-1. Switch the local clone to `release-en`. Open **Plugins → Add → Add a marketplace**.
-2. In **Source**, enter the absolute path to the repository root containing `.agents/plugins/marketplace.json`. Use `release-en` in **Git ref** to match the checkout.
+1. Switch the local clone to `main`. Open **Plugins → Add → Add a marketplace**.
+2. In **Source**, enter the absolute path to the repository root containing `.agents/plugins/marketplace.json`. Use `main` in **Git ref** to match the checkout.
 3. Click **Add marketplace**, select **Patsnap Plugins**, and install **Patsnap R&D Plugin**.
 4. Follow connection prompts and start a new chat.
 
@@ -115,7 +115,7 @@ CLI equivalent:
 
 ```bash
 cd /absolute/path/engineering-plugin
-git switch release-en
+git switch main
 codex plugin marketplace add "$(pwd)"
 codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 ```
@@ -124,10 +124,10 @@ Restart the desktop app and start a new chat after installation.
 
 #### GitHub marketplace
 
-In **Plugins → Add → Add a marketplace**, set **Source** to the GitHub URL shown below and **Git ref** to `release-en`. Add the marketplace, install the plugin, finish connection prompts, and start a new chat.
+In **Plugins → Add → Add a marketplace**, set **Source** to the GitHub URL shown below and **Git ref** to `main`. Add the marketplace, install the plugin, finish connection prompts, and start a new chat.
 
 ```bash
-branch=release-en
+branch=main
 codex plugin marketplace add 'https://github.com/patsnap/engineering-plugin.git' --ref "$branch"
 codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 ```
@@ -137,13 +137,13 @@ codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 From the repository root, export the plugin directory after the target branch contains the committed manifest and MCP configuration. `git archive` reads the committed tree.
 
 ```bash
-branch=release-en
+branch=main
 git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
 ```
 
 The ZIP root includes both supported formats. Agent Plugins uses `plugin.json`, `mcp.json`, and `skills/` with an Agent Plugins 1.0 schema declaration. The Codex compatibility manifest in `.codex-plugin/plugin.json` references `skills/` and `.mcp.json`. Repository marketplace manifests are outside the ZIP.
 
-In a workspace that allows plugin archives and custom MCP servers, open **Plugins → Add → Upload plugin archive**. Select `patsnap-rd-release-en.zip`, click **Add plugin**, then verify installation and connect MCP before starting a new chat.
+In a workspace that allows plugin archives and custom MCP servers, open **Plugins → Add → Upload plugin archive**. Select `patsnap-rd-main.zip`, click **Add plugin**, then verify installation and connect MCP before starting a new chat.
 
 ### Claude Code
 
@@ -153,7 +153,7 @@ For a single terminal session, load the source directory directly.
 
 ```bash
 cd /absolute/path/engineering-plugin
-git switch release-en
+git switch main
 claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
 ```
 
@@ -161,7 +161,7 @@ For subsequent sessions, add the marketplace and install the plugin.
 
 ```bash
 cd /absolute/path/engineering-plugin
-git switch release-en
+git switch main
 claude plugin marketplace add "$(pwd)"
 claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 ```
@@ -170,7 +170,7 @@ Open **Claude desktop → Code** as the same system user. Start a local project 
 
 #### GitHub marketplace
 
-The repository sync in Claude desktop requires outbound access to `github.com` from the sync environment. The desktop UI uses the default branch. To install the English branch explicitly, use the CLI or the plugin ZIP.
+The repository sync in Claude desktop requires outbound access to `github.com` from the sync environment. The desktop UI installs the English edition from the default branch `main`. For Chinese, use the CLI with `release-cn` or upload the Chinese plugin ZIP.
 
 1. In **Claude desktop → Code**, open **+ → Add plugins → Directory → Plugins**.
 2. Use **Add marketplace → Add from a repository**.
@@ -182,19 +182,19 @@ An error reading `Network access to "github.com" is blocked by egress settings.`
 To install over HTTPS from the English branch:
 
 ```bash
-branch=release-en
+branch=main
 claude plugin marketplace add "https://github.com/patsnap/engineering-plugin.git#$branch"
 claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 ```
 
 #### Plugin ZIP
 
-Use the archive command in [Codex plugin ZIP](#codex-plugin-zip) to export the committed plugin directory. For account installation, use **Claude desktop → Customize → Plugins → Add → Upload plugin**. In Cowork, open **Cowork → Customize**. Upload `patsnap-rd-release-en.zip`, enable it, then open a new Code session under the same account and verify MCP connections. Code sync requires v2.1.273 or later, sign-in, and organization permission. Verify plugin loading in the target session.
+Use the archive command in [Codex plugin ZIP](#codex-plugin-zip) to export the committed plugin directory. For account installation, use **Claude desktop → Customize → Plugins → Add → Upload plugin**. In Cowork, open **Cowork → Customize**. Upload `patsnap-rd-main.zip`, enable it, then open a new Code session under the same account and verify MCP connections. Code sync requires v2.1.273 or later, sign-in, and organization permission. Verify plugin loading in the target session.
 
 For a single terminal session, transfer the ZIP to the install machine and load it directly.
 
 ```bash
-branch=release-en
+branch=main
 claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
 ```
 
@@ -214,11 +214,11 @@ Check actual tool parameters and source traceability. Distinguish returned count
 
 For marketplace issues, verify the repository root or access to the GitHub repository and branch. If skills are missing, verify the manifest and enabled status, refresh the marketplace, and start a new chat or restart the client. For connection failures, check the actual configured service and network access.
 
-Keep compatibility manifests and MCP config pairs synchronized. Update skill reference files when their workflows or outputs change. Register any new plugin in all three marketplaces. Shared changes land in `main` before synchronization to `release-en`. Update all four manifest versions together and keep each edition's docs and delivery contracts consistent. [Skill maintenance](SKILL_MAINTENANCE.md)
+Keep compatibility manifests and MCP config pairs synchronized. Update skill reference files when their workflows or outputs change. Register any new plugin in all three marketplaces. Shared changes land in `main` before synchronization to `release-cn`. Update all four manifest versions together and keep each edition's docs and delivery contracts consistent. [Skill maintenance](SKILL_MAINTENANCE.md)
 
 ## Release tags
 
-For each GitHub release, push an annotated tag to `patsnap/engineering-plugin` using the version from all four plugin manifests. Use `v1.1.0-en` for English (`release-en`) and `v1.1.0-cn` for Chinese (`main`) for version 1.1.0. Summarize the changes in the annotation. Keep [published tags](https://github.com/patsnap/engineering-plugin/tags) immutable.
+For each GitHub release, push an annotated tag to `patsnap/engineering-plugin` using the version from all four plugin manifests. Use `v1.1.0-en` for English (`main`) and `v1.1.0-cn` for Chinese (`release-cn`) for version 1.1.0. Summarize the changes in the annotation. Keep [published tags](https://github.com/patsnap/engineering-plugin/tags) immutable.
 
 ## Package a tagged release
 
