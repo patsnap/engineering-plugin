@@ -1,4 +1,4 @@
 interface:
-  display_name: "TRIZ案例库"
-  short_description: "按技术矛盾、功能与科学效应检索跨领域专利案例，寻找可迁移的创新机制"
-  default_prompt: "使用 $patsnap-triz-case-library，分析我提供的研发问题并给出有来源的结果。"
+  display_name: "TRIZ Case Library"
+  short_description: "Find transferable TRIZ mechanisms in cross-industry patent cases."
+  default_prompt: "Use $patsnap-triz-case-library to analyze my engineering problem and provide results with sources."

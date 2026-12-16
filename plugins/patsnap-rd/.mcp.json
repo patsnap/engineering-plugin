@@ -2,7 +2,7 @@
   "mcpServers": {
     "patsnap-rd": {
       "type": "http",
-      "url": "https://connect.zhihuiya.com/cfbe24/logic-mcp"
+      "url": "https://connect.patsnap.com/cfbe24/logic-mcp"
     }
   }
 }

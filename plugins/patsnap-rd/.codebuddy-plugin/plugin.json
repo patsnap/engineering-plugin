@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugin",
   "version": "1.1.0",
-  "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例和降本案例。",
+  "description": "R&D innovation and product cost reduction in your AI assistant. Generate TRIZ concepts and find cross-industry and cost reduction cases.",
   "author": {
     "name": "Patsnap"
   },

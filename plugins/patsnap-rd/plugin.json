@@ -1,23 +1,27 @@
 {
   "name": "patsnap-rd-plugin",
   "version": "1.1.0",
-  "description": "智慧芽研发专家套件, 融合 TRIZ 创新与降本方案及案例检索",
+  "description": "R&D innovation and product cost reduction in your AI assistant. Generate TRIZ concepts and find cross-industry and cost reduction cases.",
   "extensions": {
     "com.doubao": {
       "displayName": {
-        "zh": "智慧芽研发专家套件"
+        "zh": "智慧芽研发专家套件",
+        "en": "Patsnap R&D Plugin"
       },
       "displayDescription": {
-        "zh": "融合 TRIZ 创新与降本方案及案例检索"
+        "zh": "融合 TRIZ 创新与降本方案及案例检索",
+        "en": "R&D innovation and product cost reduction in your AI assistant. Generate TRIZ concepts and find cross-industry and cost reduction cases."
       },
       "icon": "./com.doubao/assets/icon.png",
       "mcpServers": {
         "patsnap-rd": {
           "displayName": {
-            "zh": "智慧芽研发专家套件"
+            "zh": "智慧芽研发专家套件",
+            "en": "Patsnap R&D Plugin"
           },
           "displayDescription": {
-            "zh": "检索研发降本案例与跨领域专利案例，生成 TRIZ 创新方案和 DFMA 降本方案，跟踪任务进度、比较候选方案并查看选定方案详情。"
+            "zh": "检索研发降本案例与跨领域专利案例，生成 TRIZ 创新方案和 DFMA 降本方案，跟踪任务进度、比较候选方案并查看选定方案详情。",
+            "en": "Find cost reduction cases and cross-industry patent examples. Generate TRIZ innovation concepts and DFMA cost reduction proposals, track progress, compare candidates, and retrieve details for a selected solution."
           },
           "icon": "./com.doubao/assets/icon.png"
         }
@@ -25,8 +29,8 @@
     },
     "com.openai": {
       "interface": {
-        "displayName": "智慧芽研发专家套件",
-        "shortDescription": "研发创新、产品降本与案例检索",
+        "displayName": "Patsnap R&D Plugin",
+        "shortDescription": "R&D Innovation & Cost Reduction",
         "developerName": "Patsnap",
         "category": "Productivity"
       }

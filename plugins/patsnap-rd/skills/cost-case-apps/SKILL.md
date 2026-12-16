@@ -1,28 +1,30 @@
 ---
 name: cost-case-apps
-description: 面向产品研发与降本设计的案例检索技能。可围绕功能、零部件或现有设计进行语义检索，并按行业、产品类别和降本方法筛选，返回优化前后的结构、材料、制造及紧固工艺、适用边界和来源信息，帮助研发 Agent 快速获取可借鉴的降本案例和有出处的设计参考。
+description: "A skill for retrieving product-development and cost-reduction cases. Search semantically by function, component, or current design; filter by industry, product category, and cost-reduction method; and return before-and-after structures, materials, manufacturing and fastening processes, applicability boundaries, and source information. It helps R&D agents quickly identify transferable cost-reduction references backed by traceable sources."
 license: Proprietary
 metadata:
-  display_name: 研发降本案例库
-  display_description: 面向产品研发与降本设计的案例检索技能。可围绕功能、零部件或现有设计进行语义检索，并按行业、产品类别和降本方法筛选，返回优化前后的结构、材料、制造及紧固工艺、适用边界和来源信息，帮助研发 Agent 快速获取可借鉴的降本案例和有出处的设计参考。
+  display_name: "R&D Cost-Reduction Case Library"
+  display_description: "A skill for retrieving product-development and cost-reduction cases. Search semantically by function, component, or current design; filter by industry, product category, and cost-reduction method; and return before-and-after structures, materials, manufacturing and fastening processes, applicability boundaries, and source information. It helps R&D agents quickly identify transferable cost-reduction references backed by traceable sources."
   icon: ../../com.doubao/assets/icon.png
 ---
 
-# 研发降本案例库
+# R&D Cost-Reduction Case Library
 
-## 触发与排除
+## When to use
 
-触发寻找、比较、展示已有降本案例，或按行业、产品及降本方法筛选可借鉴设计。不执行新方案生成、BOM 标准化或统一成本评估；这类任务交由研发降本场景。
+Use this workflow to find, compare, or display existing cost reduction cases, including designs filtered by industry, product, or method. Route new concepts, BOM standardization, and common cost estimates to the product cost reduction workflow.
 
-## 检索与展示
+Default dialogue and deliverables to English. Honor explicit language requests and preserve original evidence, with labeled translations where useful. Choose search terms independently of the delivery language.
 
-1. 保留用户已知的功能、零部件、结构、材料及工艺，明确检索目标；未知属性不补造。
-2. `search_cost_cases` 必填 query 和 embedding_field。纯功能检索用 function_only_vector，query 不带零件名；部件加功能用 part_function_vector；现有结构/材料/制造/紧固状态用 before_state_vector。topk 默认 10，范围 1–100。
-3. 筛选使用实际 filters 契约；条目间 AND，terms.values 内 OR。行业/产品类别为分词匹配；id/applied_method_tag 精确匹配。方法标签用服务列出的英文值，例如 MATERIAL_SELECTION、SUBTRACTION，不能用中文标签冒充。不要捏造嵌套过滤表达式。
-4. 可以多轮对比检索，基于完整案例比较优化前后变化、与当前目标的相似点和限制。说明 total 是本次实际返回数量，不是全库命中总数，也没有分页。score 为相关性，不是工程可行性或节省比例；专利价值评分不代表收益保证。
-5. 最终只把真实命中的 cost_case_id 按选定顺序传给 `render_cost_cases(case_ids, language)`。展示工具不重新进行向量检索；去重后保留顺序。没有合适案例时传空列表或说明空结果，不虚构案例。展示结果 score=null 属于正常语义。
-6. 语言使用 cn/en；language 不等于检索语言过滤，也不会自动翻译 query。partial/warnings、详情缺失或专利补查失败须如实说明；服务错误与正常空命中分别处理。
+## Search and display
 
-## 交付
+1. Retain known functions, components, structures, materials, and processes. Define the search objective and leave unknown attributes unspecified.
+2. Supply `query` and `embedding_field` to `search_cost_cases`. Use `function_only_vector` with a component-free query to search by function alone, `part_function_vector` for a component and its function, and `before_state_vector` for existing structure, materials, manufacturing, or fastening. `topk` defaults to 10 and accepts 1–100.
+3. Follow the runtime `filters` schema. Entries combine with AND and values within `terms.values` with OR. Industry and product category use tokenized matching, while IDs and `applied_method_tag` use exact matching. Use the method values returned by the service, such as `MATERIAL_SELECTION` and `SUBTRACTION`. Avoid unsupported nested filters.
+4. Run comparison searches as needed. Use complete cases to compare changes before and after optimization, similarities to the current goal, and limits. `total` counts the cases returned in the call. The tool provides no corpus-wide hit count or pagination. `score` measures relevance. Engineering feasibility, savings, and patent value require separate assessments.
+5. Send only retrieved `cost_case_id` values to `render_cost_cases(case_ids, language)`, deduplicated in the selected order. This tool displays existing results without rerunning vector search. If no cases fit, pass an empty list or report that outcome. `score=null` is expected in display results.
+6. Use `language=en` for English and `language=cn` for Chinese. The field controls display language and leaves the query and retrieval scope intact. Report `partial`, `warnings`, missing details, and unsuccessful patent lookups. Distinguish service errors from successful searches that return zero cases.
 
-交付实际检索口径、精选案例的优化前后结构/材料/工艺、可借鉴点、适用边界和实际来源，附最终案例展示。注明未确认的材料及制造条件；工具没有文件导出能力时，不声称生成报告文件。
+## Deliverables
+
+Give the actual search criteria, selected cases, before-and-after comparisons of structure, materials and processes, transferable ideas, applicability limits, and sources. Include the rendered cases. Flag unconfirmed materials and manufacturing conditions. File export requires an available export tool.
