@@ -1,6 +1,6 @@
 # 智慧芽插件市场
 
-面向研发团队的插件市场，提供研发创新、产品降本、案例检索与情报简报工作流。
+面向研发团队的插件市场，提供研发创新、产品降本与案例检索工作流。
 
 ## 目录结构
 
@@ -20,8 +20,7 @@ engineering-plugin/
 │       └── skills/
 │           ├── cost-case-apps/  # 研发降本案例库
 │           ├── triz-solution-engine/  # TRIZ概念方案生成
-│           ├── patsnap-triz-case-library/  # TRIZ案例库
-│           └── eureka-pulse/  # 情报简报生成与解读
+│           └── patsnap-triz-case-library/  # TRIZ案例库
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
 └── README.md
@@ -29,25 +28,20 @@ engineering-plugin/
 
 插件标识统一为 `patsnap-rd-plugin`。
 
-## MCP 说明
+## MCP 连接
 
-`plugins/patsnap-rd/mcp.json` 与兼容配置 `.mcp.json` 定义相同的四个研发服务，分别使用 `streamable-http` 和 `http` 传输标识，连接地址保持一致：
+三个 Skill 共用一个服务。[标准配置](plugins/patsnap-rd/mcp.json) 使用 `streamable-http`，[兼容配置](plugins/patsnap-rd/.mcp.json) 使用 `http`。认证由宿主管理，工具参数以运行时声明为准。
 
 | 服务 | 连接地址 |
 |---|---|
-| `cost-case-apps` | `https://connect.zhihuiya.com/5b1725/mcp` |
-| `triz-solution-engine` | `https://connect.zhihuiya.com/c18800/mcp` |
-| `patsnap-triz-case-library` | `https://connect.zhihuiya.com/37b2d2/mcp` |
-| `eureka-pulse` | `https://connect.zhihuiya.com/665f62/mcp` |
-
-客户端所在网络需要能够访问这些服务。Skills 围绕降本案例检索、TRIZ 方案生成、跨领域案例检索和情报简报工具定义工作流程；工具参数以实际暴露的 schema 为准。情报服务 `eureka-pulse` 固定发送 `X-Site-Lang: CN`，认证由宿主管理，不分发真实凭据。
+| `patsnap-rd` | `https://connect.zhihuiya.com/cfbe24/logic-mcp` |
 
 ## Skill 说明
 
-MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
+MCP 提供工具，Skill 定义业务流程。两者随插件一起分发。
 
-当前插件版本 **1.0.0**。
-`main` 分支提供中文版。
+当前插件版本 **1.1.0**。
+`main` 为中文版，`release-en` 为英文版。每个客户端只安装一个版本。
 
 ### cost-case-apps：研发降本案例库
 
@@ -67,19 +61,12 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 按技术矛盾、功能关系、技术功效、科学效应或关键词检索跨领域专利案例，整理可迁移的创新机制与证据。
 
-### eureka-pulse：情报简报生成与解读
-
-文件：[SKILL.md](plugins/patsnap-rd/skills/eureka-pulse/SKILL.md)
-
-围绕公司、技术或产品创建与管理个人情报跟踪，读取周期解读与历史资料，生成有来源、可独立打开的 HTML 简报。
-
 ### 文件职责
 
-- 根目录 `plugin.json` 使用 Agent Plugins 1.0 格式，自动发现 `skills/` 和 `mcp.json`。三份客户端兼容清单共享 `./skills/` 与 `./.mcp.json`，使用相同的四个服务。
+- 根目录 `plugin.json` 使用 Agent Plugins 1.0 格式，自动发现 `skills/` 和 `mcp.json`。三份客户端兼容清单共享 `./skills/` 与 `./.mcp.json`，共用同一个 `patsnap-rd` 服务。
 - 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
 - `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
 - Skill 目录名与 `SKILL.md` 中的 `name` 保持一致，作为调用标识；`agents/openai.yaml` 的 `interface.display_name` 配置本分支语言的展示名称，并按需保留调用策略。`evals/` 保存业务审核用例，不参与正常报告生成。
-- 情报简报的本地脚本负责完整响应交接、统计与 HTML 渲染，需要 Python 3.11+，依赖见 `plugins/patsnap-rd/skills/eureka-pulse/requirements.txt`；原始响应与本地分析字段分存。
 
 ### 交付格式
 
@@ -88,7 +75,6 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 | `cost-case-apps` | 真实检索条件、精选案例及优化前后对比，附案例展示与来源。 |
 | `triz-solution-engine` | 候选概念方案与比较；用户选定后交付该方案的详细结果。 |
 | `patsnap-triz-case-library` | 问题映射、代表案例、TRIZ 标注、跨领域借鉴点和可追溯来源。 |
-| `eureka-pulse` | 有来源的独立 HTML 周报、月报或历史比较报告，以及来源校验回执。 |
 
 ## 安装方式
 
@@ -107,10 +93,10 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 ```bash
 cd /absolute/path/engineering-plugin/plugins/patsnap-rd
-zip -r ../../patsnap-rd-plugin-1.0.0-doubao.zip plugin.json mcp.json skills com.doubao -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
+zip -r ../../patsnap-rd-plugin-1.1.0-doubao.zip plugin.json mcp.json skills com.doubao -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
 ```
 
-在支持插件 ZIP 导入的豆包入口上传 `patsnap-rd-plugin-1.0.0-doubao.zip`，按提示完成服务连接与授权。情报服务连接保留 `X-Site-Lang: CN`。仅安装插件不会创建监控或定时任务。
+在支持插件 ZIP 导入的豆包入口上传 `patsnap-rd-plugin-1.1.0-doubao.zip`，按提示完成服务连接与授权。
 
 # WorkBuddy（国内版）
 
@@ -367,12 +353,12 @@ claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
 ### 安装与能力加载
 
 1. 在插件管理中确认`patsnap-rd-plugin` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-rd-plugins`。
-2. 新建对话，确认上述四个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
-3. 检查实际调用的工具来源、服务地址与连接状态，确认使用的是本插件提供的 MCP。
+2. 升级后刷新插件，按提示授权 `patsnap-rd`。新建对话，确认三个 Skill 均可用，且本插件仅连接上表中的一个服务。如仍有旧连接，先核对来源，再停用重复的手动配置。
+3. 确认[维护清单](SKILL_MAINTENANCE.md#必需工具)中的 10 个工具均来自该服务。分别验证创新和降本任务的流式调用及选定方案详情。
 
 ### MCP 与 Skill 联动
 
-分别验证四个流程：
+分别验证三个流程：
 
 > 使用 cost-case-apps，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
 
@@ -380,9 +366,7 @@ claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
 
 > 使用 patsnap-triz-case-library，根据我提供的技术矛盾寻找跨领域案例，说明检索条件、可迁移机制与适用边界。
 
-> 使用 eureka-pulse，读取我指定的已有监控并生成上一个完整自然月的 HTML 简报；需要创建监控或持续跟踪时，另按实际请求执行。
-
-检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；方案生成应保留任务分支及 ID；情报简报应核对周期、来源与语言 Header。宿主缺少定时任务能力时说明限制，继续当前可独立执行的报告步骤，不宣称已创建任务。补充网页材料须记录来源、时点和实际读取范围。
+检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；方案生成应保留任务分支及 ID。补充网页材料须记录来源、时点和实际读取范围。
 
 ### 常见问题
 
@@ -392,14 +376,14 @@ claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
 
 ## 维护
 
-客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。当前 `main` 默认中文；后续增加英文分支时保持相同交付契约。
+客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` 和 `release-en` 保持相同的交付契约。
 
 Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维护说明](SKILL_MAINTENANCE.md)。
 
-- **修改 MCP**：同步编辑 `plugins/patsnap-rd/mcp.json` 和 `.mcp.json`，保持服务名称、地址及连接参数一致。
+- **修改 MCP**：同步编辑 `plugins/patsnap-rd/mcp.json` 和 `.mcp.json`，同步核对 `plugin.json` 中的豆包服务标识。两份配置使用同一地址，各自保留原传输类型。
 - **修改 Skill**：编辑 `plugins/patsnap-rd/skills/<skill-name>/SKILL.md` 及其引用资源，更新工具使用流程和结果要求。
 - **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
-- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`；后续增加英文分支时同步共同改动，并维护对应 README 的安装说明和交付规则。提交并推送后，再让用户刷新市场、更新插件。
+- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`；再同步到 `release-en`，并维护对应 README 的安装说明和交付规则。提交并推送后，再让用户刷新市场、更新插件。
 
 ## 发布标签
 
@@ -407,24 +391,24 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 
 | 发布版本 | 标签格式 | 示例 |
 |---|---|---|
-| 中文版（`main`） | `v<版本号>-cn` | `v0.10.5-cn` |
-| 英文版（发布时） | `v<版本号>-en` | `v0.10.5-en` |
+| 中文版（`main`） | `v<版本号>-cn` | `v1.1.0-cn` |
+| 英文版（`release-en`） | `v<版本号>-en` | `v1.1.0-en` |
 
 中英文分别在各自发布时打标签。已发布的标签始终指向原提交，后续更新使用新版本号。
 
 ## 按发布标签打包
 
-从对应语种的发布标签导出单插件。以下以中文版 `v1.0.0-cn` 为例。
+从对应语种的发布标签导出单插件。以下以中文版 `v1.1.0-cn` 为例。
 
 ```bash
-release_tag=v1.0.0-cn
+release_tag=v1.1.0-cn
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-rd-$release_tag.zip" "$release_tag:plugins/patsnap-rd"
 (cd outputs/releases && shasum -a 256 "patsnap-rd-$release_tag.zip" > "patsnap-rd-$release_tag.zip.sha256")
 unzip -t "outputs/releases/patsnap-rd-$release_tag.zip"
 ```
 
-ZIP 根目录包含标准清单、三份隐藏客户端清单、两份 MCP 配置及四个 Skill；不包含仓库市场清单、发布文档或工作区临时文件。将 ZIP 和 `.sha256` 校验文件一起分发。上文按分支打包的方式适合本地开发，正式发布使用此处的标签包。
+ZIP 根目录包含标准清单、三份隐藏客户端清单、两份 MCP 配置及三个 Skill；不包含仓库市场清单、发布文档或工作区临时文件。将 ZIP 和 `.sha256` 校验文件一起分发。上文按分支打包的方式适合本地开发，正式发布使用此处的标签包。
 
 ## 参考
 

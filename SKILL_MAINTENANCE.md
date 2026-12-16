@@ -28,7 +28,7 @@ Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKI
 
 - 标准清单：[plugin.json](plugins/patsnap-rd/plugin.json)使用 Agent Plugins 1.0 schema，自动发现 `skills/` 和 `mcp.json`；与三份兼容清单保持版本、描述及展示信息一致。Codex 兼容格式仍受支持，并非所有 ZIP 都必须具有标准根清单；本仓库同时维护两种格式，打包时完整保留。
 - 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-rd/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-rd/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-rd/.codex-plugin/plugin.json)保持版本、Skill 目录和 MCP 配置路径一致，共享 `./skills/` 与 `./.mcp.json`。标准清单、三份兼容清单及对应市场条目统一使用插件标识 `patsnap-rd-plugin`，标准清单同时维护 `com.doubao` 和 `com.openai` 扩展。
-- [标准 MCP 配置](plugins/patsnap-rd/mcp.json)与[兼容 MCP 配置](plugins/patsnap-rd/.mcp.json)分别使用 `streamable-http` 和 `http`，保持四个服务的名称、地址和鉴权策略一致；情报服务 `eureka-pulse` 在两份配置中均保留 `X-Site-Lang: CN`。认证由宿主管理；脚本需要独立连接时使用用户或宿主提供的合法认证，不分发 API Key 表单、静态鉴权请求头或真实凭据。新增客户端专用配置时须核对清单优先级和同名服务合并规则；服务要求的 OAuth 元数据须有真实依据，不能猜测端点或客户端 ID。
+- [标准 MCP 配置](plugins/patsnap-rd/mcp.json)与[兼容 MCP 配置](plugins/patsnap-rd/.mcp.json)分别使用 `streamable-http` 和 `http`，两份配置及 `extensions.com.doubao.mcpServers` 均只声明 `patsnap-rd`，同一分支内两份配置的地址和鉴权策略保持一致。认证由宿主管理；脚本需要独立连接时使用用户或宿主提供的合法认证，不分发 API Key 表单、静态鉴权请求头或真实凭据。新增客户端专用配置时须核对清单优先级和同名服务合并规则；服务要求的 OAuth 元数据须有真实依据，不能猜测端点或客户端 ID。
 - 三份市场清单：[WorkBuddy / CodeBuddy](.codebuddy-plugin/marketplace.json)、[Claude Code](.claude-plugin/marketplace.json)、[Codex](.agents/plugins/marketplace.json)登记同一插件目录与展示描述，按各自客户端格式维护。
 
 ## 描述怎么写
@@ -47,9 +47,20 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 插件正式展示名为“智慧芽研发专家套件”，开发者／作者为“Patsnap”。市场名为“智慧芽插件市场”；候选标识不替代当前插件标识。
 
-当前版本默认中文，尚未建立英文发布分支。用户明确指定的交付语种优先。对话、正文、模板标签、表头、图例与网页 `lang` 随交付语种调整。检索语种和法域独立确定，保留证据原文与定位，必要时标注译文。
+`main` 默认中文，`release-en` 默认英文。用户明确指定的交付语种优先。对话、正文、模板标签、表头、图例与网页 `lang` 随交付语种调整。检索语种和法域独立确定，保留证据原文与定位，必要时标注译文。
 
-后续建立英文发布分支时，两个分支的能力、执行规则、交付格式、章节、字段、模板结构、样式、工具配置及版本保持一致。分支差异限于默认语种、翻译、本地化文案和 MCP 服务地址。每个分支内的标准与兼容配置使用同一地址。共同改动先进入主版本，再同步英文分支。发布前用相同证据验证两个语种的章节、字段及文件清单，并逐项核对分支差异。README 和维护说明的规则同步，正文可按分支语种本地化。
+两个分支的能力、执行规则、交付格式、章节、字段、模板结构、样式、工具配置及版本保持一致。分支差异限于默认语种、翻译、本地化文案和 MCP 服务地址。每个分支内的标准与兼容配置使用同一地址。共同改动先进入主版本，再同步英文分支。发布前用相同证据验证两个语种的章节、字段及文件清单，并逐项核对分支差异。README 和维护说明的规则同步，正文可按分支语种本地化。
+
+## 必需工具
+
+发布前分别授权两个版本的端点，将 `tools/list` 与下表核对，检查输入参数、返回字段及 `next_tool`。查询详情时复用原任务的 `job_id` 和选定的 `idea_id`。在 Codex、Claude Code、CodeBuddy、WorkBuddy 和豆包中验证首次安装和升级。
+
+| Skill | 必需工具 |
+|---|---|
+| `cost-case-apps` | `search_cost_cases`, `render_cost_cases` |
+| `patsnap-triz-case-library` | `list_triz_search_terms`, `search_triz_case` |
+| `triz-solution-engine` | `run_triz_innovation_task`, `fetch_triz_innovation_task_stream`, `fetch_triz_innovation_solution_detail` |
+| `triz-solution-engine` | `run_triz_reduction_task`, `fetch_triz_reduction_task_stream`, `fetch_triz_reduction_solution_detail` |
 
 ## 工具使用说明保留到什么程度
 
@@ -74,7 +85,7 @@ Skill 中保留三类内容：
 - 同一规则在一个 Skill 中尽量只维护一处；主流程保留调用目的，细节通过链接引用。
 - 不为统一目录而给所有 Skill 建立相同文件，也不要求执行时先读全部参考资料。
 
-例如，[研发降本案例库](plugins/patsnap-rd/skills/cost-case-apps/SKILL.md)将检索和展示规则放在主流程中；[情报简报的工具与文件调用](plugins/patsnap-rd/skills/eureka-pulse/references/mcp.md)独立保存跨宿主连接与文件交接规则。
+例如，[研发降本案例库](plugins/patsnap-rd/skills/cost-case-apps/SKILL.md)将检索和展示规则放在主流程中；较长的规则按需独立保存。
 
 ## 新增、删除与整理
 

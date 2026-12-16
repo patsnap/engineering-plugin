@@ -1,10 +1,10 @@
 ---
 name: triz-solution-engine
-description: 面向研发难题攻关与产品降本的 TRIZ 概念方案生成 MCP。系统根据任务目标进入创新攻关或研发降本工作流：前者通过问题分析、案例匹配与 TRIZ 方法生成创新概念方案；后者基于产品结构、功能和成本信息，运用 TRIZ／DFMA 诊断与裁剪生成降本方案及收益测算。支持任务进度跟踪、候选方案获取和方案详情查询，帮助企业 Agent 高效产出可评估的概念方案。单次完整方案生成通常需要约 5–10 分钟，实际耗时可能因任务复杂度、输入信息完整度及系统负载有所浮动，请预留相应处理时间。
+description: 面向研发难题攻关与产品降本的 TRIZ 概念方案生成技能。系统根据任务目标进入创新攻关或研发降本工作流：前者通过问题分析、案例匹配与 TRIZ 方法生成创新概念方案；后者基于产品结构、功能和成本信息，运用 TRIZ／DFMA 诊断与裁剪生成降本方案及收益测算。支持任务进度跟踪、候选方案获取和方案详情查询，帮助企业 Agent 高效产出可评估的概念方案。单次完整方案生成通常需要约 5–10 分钟，实际耗时可能因任务复杂度、输入信息完整度及系统负载有所浮动，请预留相应处理时间。
 license: Proprietary
 metadata:
   display_name: TRIZ概念方案生成
-  display_description: 面向研发难题攻关与产品降本的 TRIZ 概念方案生成 MCP。系统根据任务目标进入创新攻关或研发降本工作流：前者通过问题分析、案例匹配与 TRIZ 方法生成创新概念方案；后者基于产品结构、功能和成本信息，运用 TRIZ／DFMA 诊断与裁剪生成降本方案及收益测算。支持任务进度跟踪、候选方案获取和方案详情查询，帮助企业 Agent 高效产出可评估的概念方案。单次完整方案生成通常需要约 5–10 分钟，实际耗时可能因任务复杂度、输入信息完整度及系统负载有所浮动，请预留相应处理时间。
+  display_description: 面向研发难题攻关与产品降本的 TRIZ 概念方案生成技能。系统根据任务目标进入创新攻关或研发降本工作流：前者通过问题分析、案例匹配与 TRIZ 方法生成创新概念方案；后者基于产品结构、功能和成本信息，运用 TRIZ／DFMA 诊断与裁剪生成降本方案及收益测算。支持任务进度跟踪、候选方案获取和方案详情查询，帮助企业 Agent 高效产出可评估的概念方案。单次完整方案生成通常需要约 5–10 分钟，实际耗时可能因任务复杂度、输入信息完整度及系统负载有所浮动，请预留相应处理时间。
   icon: ../../com.doubao/assets/icon.png
 ---
 
@@ -54,7 +54,7 @@ metadata:
    - 开始前简要告知用户即将调用外部服务，并说明采用的假设。输入明确不涉及敏感信息时，直接继续。
    - 保存返回的 `job_id`，然后调用 `next_tool` 指定的同一分支的流式工具，即 `fetch_triz_innovation_task_stream` 或 `fetch_triz_reduction_task_stream`。
    - 收到 `job_id` 后，告知用户任务已受理，并说明候选方案生成是耗时最长的阶段，可能需要几分钟。避免承诺完成时间或要求用户回复。
-   - 原生 MCP 客户端可能会在流式调用期间显示进度通知。随附的 HTTP 脚本只输出最终响应，不转发进度通知。
+   - 原生 MCP 客户端可能会在流式调用期间显示进度通知。
    - 如果宿主命令执行器返回进程或终端的 `session_id`，仅用它继续读取同一个本地进程。MCP 和 PatSnap 不使用这个字段标识任务，因此应继续使用 `job_id` 标识任务，且不在方案结果中展示该字段。
 3. 候选方案生成最多等待 15 分钟，分别处理本地进程读取和 MCP 请求重试。
    - 如果宿主返回进程或终端的 `session_id`，且 HTTP 进程仍在运行，按需继续读取同一个进程。这些读取不计入流式调用的重试次数。任务耗时较长时，读取超过三次属于正常情况。
@@ -116,7 +116,7 @@ metadata:
 
 ## 示例
 
-### 原生 MCP 客户端（首选）
+### 原生 MCP 客户端
 
 直接调用以下 MCP 工具。
 
@@ -126,48 +126,3 @@ metadata:
 - 调用 `run_triz_reduction_task`，传入 `{"user_input": "在保持 IP67 防护等级的前提下，将装配成本降低 15%。"}`。
 - 然后调用 `fetch_triz_reduction_task_stream`，传入 `{"job_id": "<job-id>"}`。
 - 流式调用返回候选方案后，调用 `fetch_triz_reduction_solution_detail`，传入 `{"job_id": "<job-id>", "idea_id": "<idea-id>"}`。
-
-### 备用方式：HTTP 模式
-
-智能体没有原生 MCP 客户端时，使用此模式。如果工具定义可能已变更，或调用因参数问题失败，运行 `bash scripts/mcp_http.sh list --result-only` 获取当前的工具定义。
-
-```bash
-bash scripts/mcp_http.sh call run_triz_innovation_task --result-only \
-  --arguments '{"user_input":"在不增大外壳尺寸的前提下改善散热。"}'
-
-bash scripts/mcp_http.sh call fetch_triz_innovation_task_stream --result-only \
-  --arguments '{"job_id":"<job-id>"}'
-
-bash scripts/mcp_http.sh call fetch_triz_innovation_solution_detail --result-only \
-  --arguments '{"job_id":"<job-id>","idea_id":"<idea-id>"}'
-
-bash scripts/mcp_http.sh call run_triz_reduction_task --result-only \
-  --arguments '{"user_input":"在保持 IP67 防护等级的前提下，将装配成本降低 15%。"}'
-
-bash scripts/mcp_http.sh call fetch_triz_reduction_task_stream --result-only \
-  --arguments '{"job_id":"<job-id>"}'
-
-bash scripts/mcp_http.sh call fetch_triz_reduction_solution_detail --result-only \
-  --arguments '{"job_id":"<job-id>","idea_id":"<idea-id>"}'
-```
-
-脚本只输出最终响应，不会实时转发 MCP 进度通知。
-
-## 输出与依赖（仅 HTTP 模式）
-
-默认情况下，脚本输出完整的 JSON-RPC 响应，工具结果位于 `.result`。使用 `--result-only` 时，优先输出 `.result.structuredContent`。如果该字段不存在，则解析 `.result.content` 中的第一条文本。如果这条文本也不存在，则输出 `.result`。
-
-脚本依赖 Bash、`curl` 和 `jq`。安装命令如下。
-
-```bash
-# macOS
-brew install curl jq
-
-# Ubuntu / Debian
-sudo apt-get install -y curl jq
-
-# RHEL / Fedora
-sudo dnf install -y curl jq
-```
-
-始终以本 `SKILL.md` 所在目录为基准定位脚本。如果遇到 HTTP、JSON-RPC、工具层、空响应、超时或参数错误，原样报告关键错误信息，并在可以安全修正时纠正输入。如果最终仍无法获得可用结果，附上前文的服务失败引导。

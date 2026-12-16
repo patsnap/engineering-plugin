@@ -1,23 +1,8 @@
 {
   "mcpServers": {
-    "cost-case-apps": {
+    "patsnap-rd": {
       "type": "http",
-      "url": "https://connect.zhihuiya.com/5b1725/mcp"
-    },
-    "triz-solution-engine": {
-      "type": "http",
-      "url": "https://connect.zhihuiya.com/c18800/mcp"
-    },
-    "patsnap-triz-case-library": {
-      "type": "http",
-      "url": "https://connect.zhihuiya.com/37b2d2/mcp"
-    },
-    "eureka-pulse": {
-      "type": "http",
-      "url": "https://connect.zhihuiya.com/665f62/mcp",
-      "headers": {
-        "X-Site-Lang": "CN"
-      }
+      "url": "https://connect.zhihuiya.com/cfbe24/logic-mcp"
     }
   }
 }

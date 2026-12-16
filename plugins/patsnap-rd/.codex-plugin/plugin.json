@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugin",
-  "version": "1.0.0",
-  "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例、降本案例和情报简报。",
+  "version": "1.1.0",
+  "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例和降本案例。",
   "author": {
     "name": "Patsnap"
   },
@@ -9,7 +9,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "智慧芽研发专家套件",
-    "shortDescription": "研发创新、产品降本与情报跟踪",
+    "shortDescription": "研发创新、产品降本与案例检索",
     "developerName": "Patsnap",
     "category": "Productivity"
   }

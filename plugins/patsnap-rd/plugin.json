@@ -1,50 +1,23 @@
 {
   "name": "patsnap-rd-plugin",
-  "version": "1.0.0",
-  "description": "智慧芽研发专家套件, 融合 TRIZ 创新与降本方案、案例检索和情报监控",
+  "version": "1.1.0",
+  "description": "智慧芽研发专家套件, 融合 TRIZ 创新与降本方案及案例检索",
   "extensions": {
     "com.doubao": {
       "displayName": {
         "zh": "智慧芽研发专家套件"
       },
       "displayDescription": {
-        "zh": "融合 TRIZ 创新与降本方案、案例检索和情报监控"
+        "zh": "融合 TRIZ 创新与降本方案及案例检索"
       },
       "icon": "./com.doubao/assets/icon.png",
       "mcpServers": {
-        "cost-case-apps": {
+        "patsnap-rd": {
           "displayName": {
-            "zh": "研发降本案例库"
+            "zh": "智慧芽研发专家套件"
           },
           "displayDescription": {
-            "zh": "面向产品研发与降本设计的案例检索 MCP。可围绕功能、零部件或现有设计进行语义检索，并按行业、产品类别和降本方法筛选，返回优化前后的结构、材料、制造及紧固工艺、适用边界和来源信息，帮助研发 Agent 快速获取可借鉴的降本案例和有出处的设计参考。"
-          },
-          "icon": "./com.doubao/assets/icon.png"
-        },
-        "triz-solution-engine": {
-          "displayName": {
-            "zh": "TRIZ概念方案生成"
-          },
-          "displayDescription": {
-            "zh": "面向研发难题攻关与产品降本的 TRIZ 概念方案生成 MCP。系统根据任务目标进入创新攻关或研发降本工作流：前者通过问题分析、案例匹配与 TRIZ 方法生成创新概念方案；后者基于产品结构、功能和成本信息，运用 TRIZ／DFMA 诊断与裁剪生成降本方案及收益测算。支持任务进度跟踪、候选方案获取和方案详情查询，帮助企业 Agent 高效产出可评估的概念方案。单次完整方案生成通常需要约 5–10 分钟，实际耗时可能因任务复杂度、输入信息完整度及系统负载有所浮动，请预留相应处理时间。"
-          },
-          "icon": "./com.doubao/assets/icon.png"
-        },
-        "patsnap-triz-case-library": {
-          "displayName": {
-            "zh": "TRIZ案例库"
-          },
-          "displayDescription": {
-            "zh": "面向研发创新的 TRIZ 跨领域案例检索 MCP。支持按技术矛盾、功能关系、技术功效、科学效应和关键词，从 4500 万+结构化专利案例中匹配可借鉴解法，返回案例摘要、创新点及 TRIZ 标注，为企业 Agent 提供有出处的创新启发和方案依据。"
-          },
-          "icon": "./com.doubao/assets/icon.png"
-        },
-        "eureka-pulse": {
-          "displayName": {
-            "zh": "情报简报生成与解读"
-          },
-          "displayDescription": {
-            "zh": "面向企业研发情报需求的智能简报生成与解读 MCP。支持创建和管理个人（PERSONAL_MCP）及企业（COMPANY）两种类型的简报，涵盖技术监控、公司监控等场景。提供简报的创建、更新、删除、列表查询和配置查询能力；支持按周（WEEK）或月（MONTH）期次触发解读任务，并通过轮询接口获取运行状态（PENDING/RUNNING/FINISHED/FAILED），完成后可获取包含专利/论文列表、热点新闻、概要总结和子领域统计的完整解读数据。"
+            "zh": "检索研发降本案例与跨领域专利案例，生成 TRIZ 创新方案和 DFMA 降本方案，跟踪任务进度、比较候选方案并查看选定方案详情。"
           },
           "icon": "./com.doubao/assets/icon.png"
         }
@@ -53,7 +26,7 @@
     "com.openai": {
       "interface": {
         "displayName": "智慧芽研发专家套件",
-        "shortDescription": "研发创新、产品降本与情报跟踪",
+        "shortDescription": "研发创新、产品降本与案例检索",
         "developerName": "Patsnap",
         "category": "Productivity"
       }

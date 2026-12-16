@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./plugins/patsnap-rd"
       },
-      "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例、降本案例和情报简报。",
+      "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例和降本案例。",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_USE"
