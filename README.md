@@ -41,7 +41,7 @@ engineering-plugin/
 MCP 提供工具，Skill 定义业务流程。两者随插件一起分发。
 
 当前插件版本 **1.1.0**。
-`main` 为中文版，`release-en` 为英文版。每个客户端只安装一个版本。
+`main` 为默认英文版，`release-cn` 为中文版。每个客户端只安装一个版本。
 
 ### cost-case-apps：研发降本案例库
 
@@ -80,9 +80,9 @@ MCP 提供工具，Skill 定义业务流程。两者随插件一起分发。
 
 [豆包](#豆包) · [WorkBuddy](#workbuddy国内版) · [WorkBuddy AI](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
 
-- 当前版本使用 `main`，对话和交付默认中文；用户明确指定语种时优先。检索语言和证据原文独立保留。
+- 中文版使用 `release-cn`，对话和交付默认中文；用户明确指定语种时优先。检索语言和证据原文独立保留。
 - 同一客户端选择一种方式安装同一插件，避免重复加载。
-- 本地安装使用已有仓库目录；示例中的 `/absolute/path/...` 替换为实际路径。从 GitHub 获取中文版可运行 `git clone --branch main https://github.com/patsnap/engineering-plugin.git`。
+- 本地安装使用已有仓库目录；示例中的 `/absolute/path/...` 替换为实际路径。从 GitHub 获取中文版可运行 `git clone --branch release-cn https://github.com/patsnap/engineering-plugin.git`。
 - 命令在终端执行，示例适用于 macOS / Linux / Git Bash。本地开发打包方式见下文；真实客户端安装与认证需在目标环境验证。
 
 # 豆包
@@ -92,11 +92,13 @@ MCP 提供工具，Skill 定义业务流程。两者随插件一起分发。
 在插件目录中打包豆包 ZIP，使用同一份标准清单、MCP 配置、Skills 和图标，插件标识统一为 `patsnap-rd-plugin`：
 
 ```bash
-cd /absolute/path/engineering-plugin/plugins/patsnap-rd
-zip -r ../../patsnap-rd-plugin-1.1.0-doubao.zip plugin.json mcp.json skills com.doubao -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
+cd /absolute/path/engineering-plugin
+git switch release-cn
+cd plugins/patsnap-rd
+zip -r ../../patsnap-rd-plugin-1.1.0-cn-doubao.zip plugin.json mcp.json skills com.doubao -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
 ```
 
-在支持插件 ZIP 导入的豆包入口上传 `patsnap-rd-plugin-1.1.0-doubao.zip`，按提示完成服务连接与授权。
+在支持插件 ZIP 导入的豆包入口上传 `patsnap-rd-plugin-1.1.0-cn-doubao.zip`，按提示完成服务连接与授权。
 
 # WorkBuddy（国内版）
 
@@ -108,7 +110,7 @@ zip -r ../../patsnap-rd-plugin-1.1.0-doubao.zip plugin.json mcp.json skills com.
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git switch "$branch"
 pwd
 ```
@@ -129,7 +131,7 @@ pwd
 https://github.com/patsnap/engineering-plugin.git
 ```
 
-该方式安装仓库默认分支；选择指定版本时，在本地切换分支后添加目录。
+直接添加仓库会安装默认分支 `main` 的英文版。安装中文版时，请按上面的本地安装步骤切换到 `release-cn` 后添加目录。
 
 # WorkBuddy AI（国际版）
 
@@ -141,7 +143,7 @@ https://github.com/patsnap/engineering-plugin.git
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git switch "$branch"
 pwd
 ```
@@ -162,7 +164,7 @@ pwd
 https://github.com/patsnap/engineering-plugin.git
 ```
 
-该方式安装仓库默认分支；选择指定版本时，在本地切换分支后添加目录。
+直接添加仓库会安装默认分支 `main` 的英文版。安装中文版时，请按上面的本地安装步骤切换到 `release-cn` 后添加目录。
 
 # Codex（ChatGPT 桌面端）
 
@@ -176,14 +178,14 @@ https://github.com/patsnap/engineering-plugin.git
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git switch "$branch"
 pwd
 ```
 
 1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
 2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
-3. 在 **Git ref / 分支** 中填写 `main`，与上方切换的本地分支保持一致。
+3. 在 **Git ref / 分支** 中填写 `release-cn`，与上方切换的本地分支保持一致。
 4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
 5. 在市场列表选择 **智慧芽插件市场**，找到 **智慧芽研发专家套件**，点击 **＋ / Install** 安装。
 6. 完成连接提示，确认插件已安装并启用，然后新建对话。
@@ -192,7 +194,7 @@ pwd
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git switch "$branch"
 codex plugin marketplace add "$(pwd)"
 codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
@@ -206,7 +208,7 @@ codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 
 1. 打开 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
 2. 在 **Source / 来源** 中填写以下 GitHub 仓库地址。
-3. 在 **Git ref** 中填写 `main`。
+3. 在 **Git ref** 中填写 `release-cn`。
 4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
 5. 选择 **智慧芽插件市场 → 智慧芽研发专家套件 → ＋ / Install**，完成连接提示后新建对话。
 
@@ -217,7 +219,7 @@ https://github.com/patsnap/engineering-plugin.git
 ### CLI：Marketplace → 插件
 
 ```bash
-branch=main
+branch=release-cn
 codex plugin marketplace add 'https://github.com/patsnap/engineering-plugin.git' --ref "$branch"
 codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 ```
@@ -232,14 +234,14 @@ codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
 ```
 
 本仓库同时保留两种受支持的格式：Agent Plugins 格式使用根目录 `plugin.json`、`mcp.json` 和 `skills/`；Codex 兼容格式使用 `.codex-plugin/plugin.json` 引用 `skills/` 和 `.mcp.json`。前者的根清单须声明 Agent Plugins 1.0 schema；兼容格式不要求额外的根清单。打包整个插件目录即可，无需包含仓库级 Marketplace 清单，也无需手动解压。
 
 1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Upload plugin archive / 上传插件压缩包**。
-2. 选择生成的 `patsnap-rd-main.zip`，点击 **Add plugin / 添加插件**。
+2. 选择生成的 `patsnap-rd-release-cn.zip`，点击 **Add plugin / 添加插件**。
 3. 上传完成后，在插件详情中安装或确认已安装，按提示连接 MCP，然后新建对话。
 
 工作空间需允许上传插件及包含自定义 MCP 的插件。
@@ -254,7 +256,7 @@ git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/p
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git switch "$branch"
 claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
 ```
@@ -267,7 +269,7 @@ claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git switch "$branch"
 claude plugin marketplace add "$(pwd)"
 claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
@@ -279,7 +281,7 @@ claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 
 ### 界面：从仓库安装插件
 
-此方式先同步仓库中的 Marketplace，再选择插件安装。同步环境需能访问 `github.com`。此入口使用仓库默认分支 `main` 安装中文版。
+此方式先同步仓库中的 Marketplace，再选择插件安装。同步环境需能访问 `github.com`。此界面使用默认分支 `main`，会安装英文版。安装中文版请使用下方 CLI 指定 `release-cn`，或上传中文版 ZIP。
 
 1. 打开 **Claude 桌面应用 → Code**，点击输入框旁 **＋ → Add plugins**，进入 **Directory → Plugins**。
 2. 点击 **Filter by** 右侧的 **＋（Add marketplace）**，选择 **Add from a repository**。
@@ -300,7 +302,7 @@ claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 在能访问 GitHub 的终端中，先登记中文版市场，再安装插件。
 
 ```bash
-branch=main
+branch=release-cn
 claude plugin marketplace add "https://github.com/patsnap/engineering-plugin.git#$branch"
 claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 ```
@@ -315,12 +317,12 @@ claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
 ```
 
 1. 打开 **Claude 桌面应用 → Customize → Plugins → Add → Upload plugin**；在 Cowork 布局中先选择 **Cowork**，再打开 **Customize**。
-2. 选择 `patsnap-rd-main.zip`，按提示完成上传并启用插件。
+2. 选择 `patsnap-rd-release-cn.zip`，按提示完成上传并启用插件。
 3. 在同一 Claude 账号下启动新的 Code 会话，确认插件已同步并可用，再按提示连接服务。
 
 此入口将插件保存到 Claude 账号。同步到 Claude Code 需 v2.1.273 或更高版本、使用 Claude 账号登录，且组织允许插件同步。上传成功不等于已在 Code 中加载，需在目标会话确认。
@@ -331,14 +333,14 @@ git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/p
 
 ```bash
 cd /absolute/path/engineering-plugin
-branch=main
+branch=release-cn
 git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
 ```
 
 将 ZIP 手动传到安装机器，在终端直接加载，无需解压或添加 Marketplace：
 
 ```bash
-branch=main
+branch=release-cn
 claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
 ```
 
@@ -376,14 +378,14 @@ claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
 
 ## 维护
 
-客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` 和 `release-en` 保持相同的交付契约。
+客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` 和 `release-cn` 保持相同的交付契约。
 
 Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维护说明](SKILL_MAINTENANCE.md)。
 
 - **修改 MCP**：同步编辑 `plugins/patsnap-rd/mcp.json` 和 `.mcp.json`，同步核对 `plugin.json` 中的豆包服务标识。两份配置使用同一地址，各自保留原传输类型。
 - **修改 Skill**：编辑 `plugins/patsnap-rd/skills/<skill-name>/SKILL.md` 及其引用资源，更新工具使用流程和结果要求。
 - **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
-- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`；再同步到 `release-en`，并维护对应 README 的安装说明和交付规则。提交并推送后，再让用户刷新市场、更新插件。
+- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`；再同步到 `release-cn`，并维护对应 README 的安装说明和交付规则。提交并推送后，再让用户刷新市场、更新插件。
 
 ## 发布标签
 
@@ -391,8 +393,8 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 
 | 发布版本 | 标签格式 | 示例 |
 |---|---|---|
-| 中文版（`main`） | `v<版本号>-cn` | `v1.1.0-cn` |
-| 英文版（`release-en`） | `v<版本号>-en` | `v1.1.0-en` |
+| 中文版（`release-cn`） | `v<版本号>-cn` | `v1.1.0-cn` |
+| 英文版（`main`） | `v<版本号>-en` | `v1.1.0-en` |
 
 中英文分别在各自发布时打标签。已发布的标签始终指向原提交，后续更新使用新版本号。
 
