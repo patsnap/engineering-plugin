@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugin",
-  "version": "1.1.0",
-  "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例和降本案例。",
+  "version": "1.1.1",
+  "description": "在常用的 AI 助手里解决技术难题、降低产品成本：用 TRIZ 和 DFMA 生成方案，查找案例。",
   "author": {
     "name": "Patsnap"
   },
@@ -9,8 +9,26 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "智慧芽研发专家套件",
-    "shortDescription": "研发创新、产品降本与案例检索",
+    "shortDescription": "解决技术难题，降低产品成本",
     "developerName": "Patsnap",
-    "category": "Productivity"
+    "category": "Productivity",
+    "longDescription": "智慧芽研发专家套件帮工程师和研发团队在 AI 助手里解决技术难题、降低产品成本。描述问题、目标和设计约束，即可获得可供评审的候选方案。\n\n内置三套流程\n• 针对技术难题或降本目标生成方案。使用 TRIZ（一套专门解决工程矛盾的方法）和 DFMA（面向制造和装配的设计）\n• 按功能、零部件或现有设计查找降本案例，对比优化前后的设计\n• 按技术矛盾、功能、效应或关键词查找其他行业的 TRIZ 案例\n\n选定方案后，可查看工作原理、相关专利、实施步骤和验证建议，以及更保守的备选方案。方案可能附带示意图。\n\n生成一次方案通常需要 5 到 10 分钟。\n\n使用智慧芽账号登录。生成方案和检索案例可能消耗所在组织的额度。请勿提交商业秘密或受保密协议约束的资料。方案和降本估算是工程评审的起点，不是已验证的结果。",
+    "defaultPrompt": [
+      "为电动车冬季采暖生成 TRIZ 方案：降低能耗，不牺牲续航。",
+      "注塑壳体零件太多，在保持刚度和密封的前提下给出降本方案。",
+      "找重型旋转设备支撑平台隔离振动的 TRIZ 案例。"
+    ],
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://open.zhihuiya.com/marketplace/mcp-servers/patsnap-rd-engineering-innovation",
+    "supportURL": "https://help.zhihuiya.com/help/",
+    "privacyPolicyURL": "https://www.zhihuiya.com/legal/privacy",
+    "termsOfServiceURL": "https://www.zhihuiya.com/legal/terms",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
+    "composerIconDark": "./assets/logo.png"
   }
 }

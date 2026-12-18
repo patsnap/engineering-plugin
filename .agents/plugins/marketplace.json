@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugins",
   "interface": {
-    "displayName": "智慧芽插件市场"
+    "displayName": "智慧芽研发插件市场"
   },
   "plugins": [
     {
@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./plugins/patsnap-rd"
       },
-      "description": "面向研发团队的创新攻关与产品降本，提供 TRIZ 概念方案、跨领域案例和降本案例。",
+      "description": "在常用的 AI 助手里解决技术难题、降低产品成本：用 TRIZ 和 DFMA 生成方案，查找案例。",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_USE"

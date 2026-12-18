@@ -1,428 +1,345 @@
-# 智慧芽插件市场
+<div align="center">
 
-面向研发团队的插件市场，提供研发创新、产品降本与案例检索工作流。
+<img src="assets/logo.png" alt="智慧芽" height="72">
 
-## 目录结构
+# 智慧芽研发专家套件
 
-```text
-engineering-plugin/
-├── .codebuddy-plugin/marketplace.json # WorkBuddy / CodeBuddy 市场
-├── .claude-plugin/marketplace.json    # Claude Code 市场
-├── .agents/plugins/marketplace.json   # Codex 市场
-├── plugins/
-│   └── patsnap-rd/
-│       ├── plugin.json              # 标准插件清单，供 ZIP 上传及兼容客户端读取
-│       ├── mcp.json                 # 标准 MCP 配置
-│       ├── .codebuddy-plugin/plugin.json # WorkBuddy / CodeBuddy 插件清单
-│       ├── .claude-plugin/plugin.json    # Claude Code 插件清单
-│       ├── .codex-plugin/plugin.json     # Codex 插件清单
-│       ├── .mcp.json                 # 兼容客户端的 MCP 配置
-│       └── skills/
-│           ├── cost-case-apps/  # 研发降本案例库
-│           ├── triz-solution-engine/  # TRIZ概念方案生成
-│           └── patsnap-triz-case-library/  # TRIZ案例库
-├── .gitignore
-├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
-└── README.md
+### 在 AI 助手中解决技术难题，降低产品成本
+
+描述技术问题、目标和设计约束，获得可供比较的候选方案。<br>
+选定方案后，可查看详细思路、相关专利和验证建议。<br>
+也可以检索同类零部件的降本案例。
+
+<p>
+  <a href="#安装"><img src="https://img.shields.io/badge/安装到-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="安装到 Claude Code"></a>
+  <a href="#安装"><img src="https://img.shields.io/badge/安装到-Codex-1F2328?style=for-the-badge" alt="安装到 Codex"></a>
+</p>
+
+<p>
+  <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.1--cn-0A5BFF" alt="版本 v1.1.1-cn"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
+  <a href="https://github.com/patsnap/engineering-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
+</p>
+
+[适用场景](#适用场景) · [效果演示](#效果演示) · [安装](#安装) · [选择 Skill](#如何选择-skill) · [常见问题](#常见问题) · [TRIZ 和 DFMA](#trizdfma-和价值工程) · [数据与安全](#数据与安全) · [故障排查](#故障排查)
+
+</div>
+
+<br>
+
+**最快的安装方法：** 打开 Claude Code 或 Codex，将以下内容发送给 AI：
+
+```
+帮我安装 https://github.com/patsnap/engineering-plugin 的中文版（release-cn 分支），然后引导我登录智慧芽账号。
 ```
 
-插件标识统一为 `patsnap-rd-plugin`。
+使用前需注册智慧芽账号。其他安装方式见[安装](#安装)。
 
-## MCP 连接
+## 适用场景
 
-三个 Skill 共用一个服务。[标准配置](plugins/patsnap-rd/mcp.json) 使用 `streamable-http`，[兼容配置](plugins/patsnap-rd/.mcp.json) 使用 `http`。认证由宿主管理，工具参数以运行时声明为准。
+| 适用任务 | 插件提供的帮助 |
+|-|-|
+| <img src="https://api.iconify.design/lucide/scale.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **解决相互冲突的性能要求。** 例如，加强散热会增大噪声，提高刚度会增加重量。 | 用 TRIZ（一套解决工程矛盾的方法）分析冲突，结合你给出的设计约束生成候选方案。 |
+| <img src="https://api.iconify.design/lucide/piggy-bank.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **在保留必要功能的前提下降本。** | 用 DFMA（面向制造和装配的设计）分析必须保留的功能，提出可以取消或合并的零件、紧固件和工序。 |
+| <img src="https://api.iconify.design/lucide/wrench.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **在改模之前评估其他方案。** | 提供多种可比较的技术路线，包括更保守的备选方案。 |
+| <img src="https://api.iconify.design/lucide/users.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **为降本评审寻找新思路。** | 检索同类零部件的降本案例，以及其他行业的 TRIZ 案例。 |
 
-| 服务 | 连接地址 |
-|---|---|
-| `patsnap-rd` | `https://connect.zhihuiya.com/cfbe24/logic-mcp` |
+**适合使用的阶段：** 设计评审或成本评审前、投入改模前，或已有改进措施未达到预期、需要重新寻找方向时。
 
-## Skill 说明
+**在价值工程（VA/VE）工作中，** 插件辅助提出方案、查找案例。成本核算和最终决策仍由团队完成。
 
-MCP 提供工具，Skill 定义业务流程。两者随插件一起分发。
+## 使用流程
 
-当前插件版本 **1.1.0**。
-`main` 为默认英文版，`release-cn` 为中文版。每个客户端只安装一个版本。
+```mermaid
+graph LR;
+  A["描述任务"] --> B["AI 选择合适的 Skill"];
+  B --> C["生成解决方案"];
+  C --> D["比较候选方案"];
+  D --> E["选定方案，查看详情和验证建议"];
+  B --> F["检索案例"];
+  F --> G["比较优化前后的设计"];
+  G --> H["借鉴适用的做法"];
+```
 
-### cost-case-apps：研发降本案例库
+## 效果演示
 
-文件：[SKILL.md](plugins/patsnap-rd/skills/cost-case-apps/SKILL.md)
+### 生成解决方案
 
-围绕功能、零部件或现有设计检索降本案例，比较优化前后的结构、材料和制造工艺，提供可借鉴点、适用边界与来源。
+描述问题，比较候选方案，再选定一个查看详情。
 
-### triz-solution-engine：TRIZ概念方案生成
+#### 1,000 W 芯片冷板：提高散热能力，降低堵塞风险
 
-文件：[SKILL.md](plugins/patsnap-rd/skills/triz-solution-engine/SKILL.md)
+<p align="center"><img src="assets/example-cold-plate.png" alt="冷板堵塞，插件的分析过程：识别矛盾，应用 TRIZ 第 1 条原理，查找相关专利，给出优先验证项。3 个方案中的首选：采用分支流道" width="800"></p>
 
-根据研发创新或产品降本目标，生成 TRIZ／DFMA 概念方案，跟踪任务进度，展示候选方案并查询选定方案详情。
+#### 另外两个示例
 
-### patsnap-triz-case-library：TRIZ案例库
+| 不改模具，改善外壳翘曲 | 100 W 路灯降本 15% |
+|-|-|
+| <img src="assets/example-housing.png" alt="10 个方案之一：使用托架冷却外壳" width="400"> | <img src="assets/example-street-light.png" alt="64 个候选中的首选：取消冗余翅片" width="400"> |
+| 冷却时对法兰施加少量反向预弯，利用收缩抵消翘曲。 | 加厚底座以分散热量，并取消可能冗余的散热翅片。 |
+| **优先验证：** 合适的反向预弯量 | **优先验证：** 最高温工况下 LED 和驱动电源的温度 |
 
-文件：[SKILL.md](plugins/patsnap-rd/skills/patsnap-triz-case-library/SKILL.md)
+<details>
+<summary><b>三个示例的完整提问、TRIZ 思路和相关专利</b></summary>
 
-按技术矛盾、功能关系、技术功效、科学效应或关键词检索跨领域专利案例，整理可迁移的创新机制与证据。
+<br>
 
-### 文件职责
+| | 冷板 | 外壳 | 路灯 |
+|-|-|-|-|
+| **提问** | *单颗芯片功耗 1,000 W，现有冷板散热能力不足。减小流道宽度可以改善散热，但容易堵塞，有哪些解决方案？* | *玻纤增强尼龙外壳的密封法兰翘曲 0.8 mm，修改模具之前可以尝试哪些方案？* | *100 W LED 路灯要降本 15%，同时保持 IP66 防护等级，应从哪里入手？* |
+| **TRIZ 思路** | 分割（第 1 条原理） | 预先反作用（第 9 条原理） | 参数变化（第 35 条原理）和局部质量（第 3 条原理） |
+| **相关专利** | US20260293042A1，一种采用分支流道的冷却块。该设计针对洁净冷却液，堵塞风险需要另行测试。 | 排名第一的是另一个方案：用扁平玻纤替代部分圆形玻纤。该方案引用 CN122958850A，专利在尼龙 6 中混用两种玻纤，而本次分析假设外壳材料为尼龙 66。 | EP4852635A1，一种车载电子设备的散热器。思路可能适用，但尺寸和温度参数不能直接套用。 |
+| **其他建议** | 采用锥形针翅，使间隙向翅尖方向逐渐增大；或在入口增设带旁路的过滤器 | 降低充模过程中的剪切，或用加热夹具校平法兰 | 由驱动电源承担光控功能，或选用更小规格的驱动电源 |
 
-- 根目录 `plugin.json` 使用 Agent Plugins 1.0 格式，自动发现 `skills/` 和 `mcp.json`。三份客户端兼容清单共享 `./skills/` 与 `./.mcp.json`，共用同一个 `patsnap-rd` 服务。
-- 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
-- `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
-- Skill 目录名与 `SKILL.md` 中的 `name` 保持一致，作为调用标识；`agents/openai.yaml` 的 `interface.display_name` 配置本分支语言的展示名称，并按需保留调用策略。`evals/` 保存业务审核用例，不参与正常报告生成。
+</details>
 
-### 交付格式
+<sub>以上为 2026 年 12 月以英文提问得到的实际结果，此处为中文摘要。方案尚未经过工程师评审或测试。15% 为降本目标，不代表已实现的降幅。重新生成时，方案排名可能不同。</sub>
 
-| Skill | 交付产物 |
-|---|---|
-| `cost-case-apps` | 真实检索条件、精选案例及优化前后对比，附案例展示与来源。 |
-| `triz-solution-engine` | 候选概念方案与比较；用户选定后交付该方案的详细结果。 |
-| `patsnap-triz-case-library` | 问题映射、代表案例、TRIZ 标注、跨领域借鉴点和可追溯来源。 |
+### 检索降本案例
 
-## 安装方式
+说明零部件及其功能，比较优化前后的设计。以压缩机隔振底板为例，检索返回 5 个案例，其中最接近的来自冰箱：
 
-[豆包](#豆包) · [WorkBuddy](#workbuddy国内版) · [WorkBuddy AI](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
+| | 优化前 | 优化后 |
+|-|-|-|
+| **设计** | 冲压钢托盘，接水盘为独立零件 | 整体模塑成型，集成接水盘 |
+| **材料** | 1 mm 低碳钢板 | 玻纤织物增强聚氨酯 |
+| **重量** | 约 1.3 kg | 约 0.95 kg |
 
-- 中文版使用 `release-cn`，对话和交付默认中文；用户明确指定语种时优先。检索语言和证据原文独立保留。
-- 同一客户端选择一种方式安装同一插件，避免重复加载。
-- 本地安装使用已有仓库目录；示例中的 `/absolute/path/...` 替换为实际路径。从 GitHub 获取中文版可运行 `git clone --branch release-cn https://github.com/patsnap/engineering-plugin.git`。
-- 命令在终端执行，示例适用于 macOS / Linux / Git Bash。本地开发打包方式见下文；真实客户端安装与认证需在目标环境验证。
+<sub>以上为 2026 年 12 月以英文检索得到的实际结果，此处为中文摘要。该案例来自专利，重量数据描述的是专利中的设计，并非我们对产品的实测值。</sub>
 
-# 豆包
+### 如何核对结果
 
-## ZIP 安装
+- **相关专利：** 每个方案的详情都会引用一件相关专利。可以查阅原文，对比其适用条件与你的设计。
+- **尚未证实的内容：** 方案详情会说明哪些内容仍需证实，以及优先验证项。
+- **案例的适用条件：** 降本案例会说明原设计的使用条件，借鉴前请与你的零件核对。
 
-在插件目录中打包豆包 ZIP，使用同一份标准清单、MCP 配置、Skills 和图标，插件标识统一为 `patsnap-rd-plugin`：
+## 安装
+
+最快的方法是[将安装提示发送给 AI](#智慧芽研发专家套件)，由它完成安装。如需手动安装，请按所用客户端的步骤操作。
+
+### 开始之前
+
+- 注册智慧芽账号。
+- 可用工具取决于所在组织和成员权限。
+- 中文版在 `release-cn` 分支，英文版在 `main` 分支。同一个客户端只安装一个版本。
+- 对话和结果默认使用中文，需要其他语言时可在提问中说明。引用的原文保留原语言。
+
+### <img src="https://cdn.simpleicons.org/claude" width="18" alt="" align="top"> Claude Code
+
+**在 Claude 桌面应用中**
+
+1. 打开 **Customize → Plugins → Discover**，点击 **＋（Add marketplace）→ Add from a repository**。
+2. 在 **URL** 中填入 `patsnap/engineering-plugin#release-cn`，点击 **Sync**。
+3. 在 **Personal → patsnap-rd-plugins** 中找到发布者为 **Patsnap** 的插件，点击 **Install**。
+
+如果安装后显示的是英文版，请改用下面的终端命令，或[用 ZIP 安装](#用-zip-安装)。
+
+**在终端中**
 
 ```bash
-cd /absolute/path/engineering-plugin
-git switch release-cn
-cd plugins/patsnap-rd
-zip -r ../../patsnap-rd-plugin-1.1.0-cn-doubao.zip plugin.json mcp.json skills com.doubao -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
-```
-
-在支持插件 ZIP 导入的豆包入口上传 `patsnap-rd-plugin-1.1.0-cn-doubao.zip`，按提示完成服务连接与授权。
-
-# WorkBuddy（国内版）
-
-## 本地安装
-
-### 界面：Marketplace → 插件
-
-在已有仓库中选择当前分支：
-
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git switch "$branch"
-pwd
-```
-
-1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
-2. 在 **市场源** 填入 `pwd` 输出的仓库根目录，点击 **提交**。
-3. 选择 `patsnap-rd-plugins → patsnap-rd-plugin → 安装`，启用后新建任务。
-
-## GitHub 安装
-
-### 界面：Marketplace → 插件
-
-1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
-2. 在 **市场源** 填入以下仓库地址，点击 **提交**。
-3. 选择 `patsnap-rd-plugins → patsnap-rd-plugin → 安装`，启用后新建任务。
-
-```text
-https://github.com/patsnap/engineering-plugin.git
-```
-
-直接添加仓库会安装默认分支 `main` 的英文版。安装中文版时，请按上面的本地安装步骤切换到 `release-cn` 后添加目录。
-
-# WorkBuddy AI（国际版）
-
-## 本地安装
-
-### 界面：Marketplace → 插件
-
-在已有仓库中选择当前分支：
-
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git switch "$branch"
-pwd
-```
-
-1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 在 **Marketplace Source** 填入 `pwd` 输出的仓库根目录，点击 **Submit**。
-3. 选择 `patsnap-rd-plugins → patsnap-rd-plugin → Install`，启用后新建任务。
-
-## GitHub 安装
-
-### 界面：Marketplace → 插件
-
-1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 在 **Marketplace Source** 填入以下仓库地址，点击 **Submit**。
-3. 选择 `patsnap-rd-plugins → patsnap-rd-plugin → Install`，启用后新建任务。
-
-```text
-https://github.com/patsnap/engineering-plugin.git
-```
-
-直接添加仓库会安装默认分支 `main` 的英文版。安装中文版时，请按上面的本地安装步骤切换到 `release-cn` 后添加目录。
-
-# Codex（ChatGPT 桌面端）
-
-## 本地安装
-
-### 界面：Marketplace → 插件
-
-市场和插件分别显示为 **智慧芽插件市场**、**智慧芽研发专家套件**。
-
-在已有仓库中选择当前分支：
-
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git switch "$branch"
-pwd
-```
-
-1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
-2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
-3. 在 **Git ref / 分支** 中填写 `release-cn`，与上方切换的本地分支保持一致。
-4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 在市场列表选择 **智慧芽插件市场**，找到 **智慧芽研发专家套件**，点击 **＋ / Install** 安装。
-6. 完成连接提示，确认插件已安装并启用，然后新建对话。
-
-### CLI：Marketplace → 插件
-
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git switch "$branch"
-codex plugin marketplace add "$(pwd)"
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
-```
-
-安装完成后重启桌面端并新建对话。
-
-## GitHub 安装
-
-### 界面：Marketplace → 插件
-
-1. 打开 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
-2. 在 **Source / 来源** 中填写以下 GitHub 仓库地址。
-3. 在 **Git ref** 中填写 `release-cn`。
-4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 选择 **智慧芽插件市场 → 智慧芽研发专家套件 → ＋ / Install**，完成连接提示后新建对话。
-
-```text
-https://github.com/patsnap/engineering-plugin.git
-```
-
-### CLI：Marketplace → 插件
-
-```bash
-branch=release-cn
-codex plugin marketplace add 'https://github.com/patsnap/engineering-plugin.git' --ref "$branch"
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
-```
-
-安装完成后重启桌面端并新建对话。
-
-## ZIP 安装
-
-### 界面：上传单插件 ZIP
-
-在仓库根目录打包单插件。目标分支须已提交所需的插件清单和 MCP 配置；`git archive` 不包含暂存区或未提交修改。
-
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
-```
-
-本仓库同时保留两种受支持的格式：Agent Plugins 格式使用根目录 `plugin.json`、`mcp.json` 和 `skills/`；Codex 兼容格式使用 `.codex-plugin/plugin.json` 引用 `skills/` 和 `.mcp.json`。前者的根清单须声明 Agent Plugins 1.0 schema；兼容格式不要求额外的根清单。打包整个插件目录即可，无需包含仓库级 Marketplace 清单，也无需手动解压。
-
-1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Upload plugin archive / 上传插件压缩包**。
-2. 选择生成的 `patsnap-rd-release-cn.zip`，点击 **Add plugin / 添加插件**。
-3. 上传完成后，在插件详情中安装或确认已安装，按提示连接 MCP，然后新建对话。
-
-工作空间需允许上传插件及包含自定义 MCP 的插件。
-
-# Claude Code（CC）
-
-## 本地安装
-
-### CLI：直接加载插件（开发调试）
-
-在已有仓库中切换分支，直接加载插件目录，无需添加 Marketplace：
-
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git switch "$branch"
-claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
-```
-
-插件仅在本次终端会话生效，不会持久安装到桌面端。
-
-### CLI：安装插件（供后续本地会话使用）
-
-此方式通过本地 Marketplace 安装，需要先登记市场，再安装插件：
-
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git switch "$branch"
-claude plugin marketplace add "$(pwd)"
+claude plugin marketplace add "patsnap/engineering-plugin#release-cn"
 claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 ```
 
-安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
+**登录：** 打开插件详情 **Connectors → patsnap-rd**。如果显示 **Not connected**，点击 **Connect**，在浏览器中登录智慧芽并授权。在终端中，运行 `/mcp`，选择 `patsnap-rd`。看到 **Connected** 后新建会话。
 
-## GitHub 安装
+### <img src="https://api.iconify.design/logos/openai-icon.svg?height=18" width="18" alt="" align="top"> Codex
 
-### 界面：从仓库安装插件
+Codex 应用、Codex 命令行和 ChatGPT 桌面端的 Codex 模式均可使用。
 
-此方式先同步仓库中的 Marketplace，再选择插件安装。同步环境需能访问 `github.com`。此界面使用默认分支 `main`，会安装英文版。安装中文版请使用下方 CLI 指定 `release-cn`，或上传中文版 ZIP。
+**在应用中**
 
-1. 打开 **Claude 桌面应用 → Code**，点击输入框旁 **＋ → Add plugins**，进入 **Directory → Plugins**。
-2. 点击 **Filter by** 右侧的 **＋（Add marketplace）**，选择 **Add from a repository**。
-3. 展开 **URL / Select a repository**，在 **Search GitHub or paste a repository URL** 中粘贴以下 GitHub 仓库地址，并选中该地址：
+1. 打开 **Plugins → Add → Add a marketplace**。
+2. 在 **Source** 中填入 `patsnap/engineering-plugin`，**Git ref** 填 `release-cn`，**Sparse paths** 留空，点击 **Add marketplace**。
+3. 打开 **智慧芽研发插件市场**，选择**智慧芽研发专家套件**，点击 **Install**。
 
-   ```text
-   https://github.com/patsnap/engineering-plugin.git
-   ```
-
-4. 点击 **Sync**，等待市场同步完成；此页面没有单独的分支选择字段。
-5. 在插件目录中搜索 `patsnap-rd-plugin`，确认来源为 `patsnap-rd-plugins`，点击 **＋ / Install**，按提示完成安装。
-6. 完成 MCP 连接提示后，在 **Code** 页新建会话。
-
-若 **Sync** 提示出站网络受限，请检查同步环境对 `github.com` 的访问权限，也可使用下方的 CLI 或 ZIP 安装方式。
-
-### CLI：从 GitHub 安装插件
-
-在能访问 GitHub 的终端中，先登记中文版市场，再安装插件。
+**在终端中**
 
 ```bash
-branch=release-cn
-claude plugin marketplace add "https://github.com/patsnap/engineering-plugin.git#$branch"
-claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
+codex plugin marketplace add patsnap/engineering-plugin --ref release-cn
+codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 ```
 
-安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
+**登录：** 按提示在浏览器中登录并授权。如果没有自动打开，在插件详情页找到 **MCP servers → patsnap-rd**，点击设置齿轮，再点 **Authenticate**。完成后新建对话。
 
-## ZIP 安装
+### WorkBuddy
 
-### 界面：上传单插件 ZIP
+1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。国际版入口为 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
+2. 将中文版 ZIP 链接（`https://github.com/patsnap/engineering-plugin/archive/refs/tags/v1.1.1-cn.zip`）粘贴到 **市场源** 并提交。
+3. 在 `patsnap-rd-plugins` 中安装并启用 `patsnap-rd-plugin`。
+4. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-rd`，点击**连接**并在浏览器中授权，然后新建任务。
 
-在仓库根目录打包单插件，无需打包或添加 Marketplace。目标分支须已提交 `.claude-plugin/plugin.json`、Skills 和 MCP 配置；`git archive` 不包含未提交修改。
+### 用 ZIP 安装
+
+适用于无法访问 GitHub，或需要先检查文件的情况。
+
+1. 下载 [patsnap-rd-v1.1.1-cn.zip](https://github.com/patsnap/engineering-plugin/releases/download/v1.1.1-cn/patsnap-rd-v1.1.1-cn.zip)。也可以在其他电脑上下载后再传输。
+2. 上传 ZIP。Claude 桌面应用：**Customize → Plugins → Add → Upload plugin**；在 Cowork 布局中先选 **Cowork**，再打开 **Customize**。Codex：**Plugins → Add → Upload plugin archive**。
+3. 启用插件，登录智慧芽账号，然后新建会话。
+
+工作空间需要允许上传插件和使用自定义 MCP。在 Claude 中，插件会保存到你的账号；同步到 Claude Code 需要 v2.1.273 或更高版本。
+
+### 其他 AI 客户端
+
+如果客户端不支持安装插件，可以直接连接插件使用的 MCP 服务「**智慧芽研发工程创新**」。这种方式提供全部 10 个工具，不包含 3 个 Skill。插件已内置该服务，安装插件后无需重复添加。
+
+**Claude.ai 和 ChatGPT：** 在 connector 设置中添加自定义 connector，填入以下地址：
+
+```
+https://connect.zhihuiya.com/cfbe24/logic-mcp
+```
+
+**其他 MCP 客户端**（Cursor、VS Code、Windsurf 等）：在客户端的 MCP 配置中添加：
+
+```json
+{
+  "mcpServers": {
+    "patsnap-rd": {
+      "type": "http",
+      "url": "https://connect.zhihuiya.com/cfbe24/logic-mcp"
+    }
+  }
+}
+```
+
+### <img src="https://api.iconify.design/lucide/circle-check.svg?color=%231F2328&height=18" width="18" alt="" align="top"> 验证安装
+
+新建一个对话，发送：
+
+```
+请确认 patsnap-rd-plugin 已启用、Skill 已加载，并调用 list_triz_search_terms 验证连接；如果需要登录，请提示我，登录后继续验证。
+```
+
+### 更新和卸载
 
 ```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
+claude plugin update patsnap-rd-plugin@patsnap-rd-plugins      # 更新后重启 Claude Code 生效
+claude plugin uninstall patsnap-rd-plugin@patsnap-rd-plugins
 ```
 
-1. 打开 **Claude 桌面应用 → Customize → Plugins → Add → Upload plugin**；在 Cowork 布局中先选择 **Cowork**，再打开 **Customize**。
-2. 选择 `patsnap-rd-release-cn.zip`，按提示完成上传并启用插件。
-3. 在同一 Claude 账号下启动新的 Code 会话，确认插件已同步并可用，再按提示连接服务。
+## 如何选择 Skill
 
-此入口将插件保存到 Claude 账号。同步到 Claude Code 需 v2.1.273 或更高版本、使用 Claude 账号登录，且组织允许插件同步。上传成功不等于已在 Code 中加载，需在目标会话确认。
+描述任务后，AI 会自动选择合适的 Skill，也可以在提问中指定。
 
-### CLI：直接加载插件 ZIP（仅当前会话）
+| 任务 | Skill | 提问示例 | 获得的结果 |
+|-|-|-|-|
+| 解决技术难题，同时兼顾其他性能 | `triz-solution-engine` | *为电动车冬季采暖生成 TRIZ 方案：降低能耗，不牺牲续航。* | 可供比较的候选方案，选定后可查看完整详情 |
+| 降低产品或零部件成本 | `triz-solution-engine` | *注塑壳体零件太多，在保持刚度和密封的前提下给出降本方案。* | 减少零件、简化装配或改进工艺的候选方案 |
+| 了解同类零部件的降本方法 | `cost-case-apps` | *为压缩机底板找降本案例，它负责承载机组并隔离振动。* | 优化前后的结构、材料和工艺对比，可按行业、产品品类或降本方法筛选 |
+| 借鉴其他行业的解决方法 | `patsnap-triz-case-library` | *找重型旋转设备支撑平台隔离振动的 TRIZ 案例。* | TRIZ 案例，以及可借鉴的内容和仍需验证的内容 |
 
-在仓库根目录打包单插件。目标分支须已提交 `.claude-plugin/plugin.json`、Skills 和 MCP 配置；`git archive` 不包含未提交修改。
+生成一次方案通常需要 5 到 10 分钟。两个案例库都会列出实际使用的检索条件，便于核对和调整。
 
-```bash
-cd /absolute/path/engineering-plugin
-branch=release-cn
-git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
-```
+<details>
+<summary><b>全部 10 个工具</b></summary>
 
-将 ZIP 手动传到安装机器，在终端直接加载，无需解压或添加 Marketplace：
+<br>
 
-```bash
-branch=release-cn
-claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
-```
+| 分组 | 工具 | 用途 |
+|-|-|-|
+| 技术难题 | `run_triz_innovation_task` | 为技术难题、产品改进或工程矛盾发起一次方案生成 |
+| 技术难题 | `fetch_triz_innovation_task_stream` | 获取进度、分析过程和候选方案 |
+| 技术难题 | `fetch_triz_innovation_solution_detail` | 获取选定方案的详情 |
+| 产品降本 | `run_triz_reduction_task` | 用 TRIZ 和 DFMA 为产品或零部件发起一次降本方案生成 |
+| 产品降本 | `fetch_triz_reduction_task_stream` | 获取进度、成本分析和候选方案 |
+| 产品降本 | `fetch_triz_reduction_solution_detail` | 获取选定降本方案的详情 |
+| 案例 | `search_cost_cases` | 按功能、零部件或现有设计检索降本案例 |
+| 案例 | `render_cost_cases` | 以卡片形式展示选中的降本案例 |
+| 案例 | `search_triz_case` | 按技术矛盾、功能、效应或关键词检索 TRIZ 案例 |
+| 案例 | `list_triz_search_terms` | 列出检索 TRIZ 案例时可用的标准词 |
 
-插件仅在本次终端会话生效，不会持久安装到桌面端。
+</details>
 
-# 验证与维护
+## 常见问题
 
-## 验证
+**与直接向 AI 提问有什么区别？**<br>
+通用 AI 也能提出思路，并可能了解 TRIZ。插件的区别在于：方案详情会列出相关专利和优先验证项，还可以检索降本案例和 TRIZ 案例。核对方法见[如何核对结果](#如何核对结果)。
 
-安装后检查插件、Skills 和 MCP 工具是否可用。
+**不了解 TRIZ，可以使用吗？**<br>
+可以。用日常的技术语言描述问题即可。结果中的 TRIZ 术语可参见 [TRIZ 概念说明](#trizdfma-和价值工程)。
 
-### 安装与能力加载
+**可以读取 CAD 文件或图纸吗？**<br>
+不可以。智慧芽的方案生成工具只接收文字描述，最多 1,000 个字符。请用文字说明零件、材料和设计约束。
 
-1. 在插件管理中确认`patsnap-rd-plugin` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-rd-plugins`。
-2. 升级后刷新插件，按提示授权 `patsnap-rd`。新建对话，确认三个 Skill 均可用，且本插件仅连接上表中的一个服务。如仍有旧连接，先核对来源，再停用重复的手动配置。
-3. 确认[维护清单](SKILL_MAINTENANCE.md#必需工具)中的 10 个工具均来自该服务。分别验证创新和降本任务的流式调用及选定方案详情。
+**如何收费？**<br>
+插件可免费安装。生成方案、查看方案详情和检索案例会消耗额度，定价和免费额度以智慧芽官网为准。
 
-### MCP 与 Skill 联动
+## TRIZ、DFMA 和价值工程
 
-分别验证三个流程：
+| 方法 | 关注的问题 | 插件提供的帮助 |
+|-|-|-|
+| **TRIZ**（发明问题解决理论） | 如何改善一项性能，同时避免另一项性能下降？ | 针对矛盾生成候选方案，并检索其他行业的 TRIZ 案例 |
+| **DFMA**（面向制造和装配的设计，即 DFM 加 DFA） | 哪些零件、紧固件或工序可以取消或简化？ | 根据设计描述，提出可以取消、合并或改进工艺的部分 |
+| **价值工程**（VA/VE） | 零件需要实现什么功能，能否以更低成本实现？ | 辅助提出方案、查找案例。成本核算和最终决策仍由团队完成 |
 
-> 使用 cost-case-apps，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
+<details>
+<summary><b>TRIZ 概念说明</b></summary>
 
-> 使用 triz-solution-engine，针对我提供的工程问题生成创新或降本候选方案；我选定方案后再展开详情，复用原任务与方案 ID。
+<br>
 
-> 使用 patsnap-triz-case-library，根据我提供的技术矛盾寻找跨领域案例，说明检索条件、可迁移机制与适用边界。
+TRIZ 是从大量专利中总结出的方法。其主要发现是，不同行业的技术问题往往包含相同的矛盾，可以用相同的原理解决。使用插件无需掌握这些术语，但结果中会出现。
 
-检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；方案生成应保留任务分支及 ID。补充网页材料须记录来源、时点和实际读取范围。
+| 概念 | 含义 | 示例 |
+|-|-|-|
+| **技术矛盾** | 改善一项性能，导致另一项性能下降 | 流道越细，散热能力越强，但越容易堵塞 |
+| **物理矛盾** | 同一个零件需要具备两种相反的特性 | 流道要窄以利于散热，又要宽以便颗粒通过 |
+| **分离原理** | 让两种特性出现在不同的位置、时间或条件下 | 仅在芯片上方采用窄流道，其他位置采用宽流道 |
+| **40 个发明原理** | 解决矛盾的一套标准思路 | 分割（第 1 条）：将一条长流道拆分为多段短流道 |
+| **功能分析** | 分析零件之间的相互作用，识别有害、不足或缺失的作用 | 外侧翅片可能增加了重量，但散热作用有限 |
+| **裁剪** | 取消一个零件，由其他零件承担其功能 | 取消光控器，由驱动电源控制开关灯 |
 
-### 常见问题
+**熟悉 TRIZ？** 可以在提问中写明需要改善的参数和随之恶化的参数，或指定发明原理，AI 可按这些条件检索案例。
 
-- **市场添加失败**：确认本地路径指向仓库根目录，或确认 GitHub 仓库地址和分支可访问。
-- **Skill 未加载**：检查插件启用状态及 `plugin.json` 中的 `skills` 路径；刷新市场、更新插件后重新打开对话，仍未加载时重启客户端。
-- **MCP 连接或调用失败**：检查 MCP 配置中的服务地址与网络连通性，依据实际错误定位问题。
+</details>
 
-## 维护
+## 使用技巧
 
-客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` 和 `release-cn` 保持相同的交付契约。
+- 说明产品类型、当前问题和改进目标。
+- 列出设计约束，例如尺寸、密封、强度或现有模具。
+- 给出量化目标，例如温度、噪声或成本。
+- 降本任务还需说明主要零件、材料、工艺和年产量。
+- 问题描述尽量简洁，每次最多 1,000 个字符。
 
-Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维护说明](SKILL_MAINTENANCE.md)。
+## 数据与安全
 
-- **修改 MCP**：同步编辑 `plugins/patsnap-rd/mcp.json` 和 `.mcp.json`，同步核对 `plugin.json` 中的豆包服务标识。两份配置使用同一地址，各自保留原传输类型。
-- **修改 Skill**：编辑 `plugins/patsnap-rd/skills/<skill-name>/SKILL.md` 及其引用资源，更新工具使用流程和结果要求。
-- **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
-- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`；再同步到 `release-cn`，并维护对应 README 的安装说明和交付规则。提交并推送后，再让用户刷新市场、更新插件。
+- 插件连接一个智慧芽 MCP 服务：`https://connect.zhihuiya.com/cfbe24/logic-mcp`。客户端调用工具时，会通过 HTTPS 发送你的问题描述或检索词。方案由智慧芽 Eureka RD 生成。
+- **请勿提交商业秘密、受保密协议约束或受出口管制的资料。** 请改用概括性描述。
+- 登录在浏览器中通过智慧芽账号完成，插件不保存任何凭证。
+- Skill 为 Markdown 格式的说明文件。插件不包含脚本或 hook。
+- 智慧芽的数据处理说明见[信任中心](https://trust.patsnap.com/)和[隐私政策](https://www.zhihuiya.com/legal/privacy)。
 
-## 发布标签
+## 局限
 
-每次向 GitHub 发布插件更新，都在对应语种的发布提交上创建附注标签，并将标签推送到 `patsnap/engineering-plugin`。标签中的版本号取自该提交的 `plugins/patsnap-rd/plugin.json`，与三份客户端清单一致。附注中简述本次更新，方便查阅[版本记录](https://github.com/patsnap/engineering-plugin/tags)。
+- 方案和降本估算用于支持工程评审，不是已验证的结果。修改设计前请先测试。
+- 相关专利仅供参考，不能证明方案适用于你的零件，也不代表可以自由实施。专利风险需要另行排查。
+- 案例检索返回的是最接近的结果，返回数量不等于案例库总量。
 
-| 发布版本 | 标签格式 | 示例 |
-|---|---|---|
-| 中文版（`release-cn`） | `v<版本号>-cn` | `v1.1.0-cn` |
-| 英文版（`main`） | `v<版本号>-en` | `v1.1.0-en` |
+## 故障排查
 
-中英文分别在各自发布时打标签。已发布的标签始终指向原提交，后续更新使用新版本号。
+| 问题 | 处理方法 |
+|-|-|
+| 工具未显示 | 安装后重启 AI 客户端，并确认 MCP 服务已启用。 |
+| 无法连接 | 检查 MCP 地址是否和[其他 AI 客户端](#其他-ai-客户端)中的一致，以及网络是否允许访问。 |
+| 点 **Sync** 时提示网络受限 | Claude 桌面应用无法访问 GitHub。改用终端命令，或[用 ZIP 安装](#用-zip-安装)。 |
+| 在终端安装后，桌面端未显示插件 | 重启桌面端并新建会话，确认使用同一个系统用户。 |
+| 同一工具重复出现 | 仍有旧连接或手动添加的连接。核对来源后，停用重复的连接。 |
+| 登录失败 | 在客户端中重新打开 patsnap-rd 连接，再次点击 **Connect** 或 **Authenticate**，并在浏览器中完成登录。 |
+| 找不到 Skill | 确认插件已启用，更新插件市场和插件后新建对话，必要时重启客户端。 |
+| 提示问题描述过长 | 缩短到 1,000 个字符以内，保留目标和设计约束，精简背景介绍。 |
+| 生成过程中断 | 让 AI 继续原任务。重新发起会再次消耗额度。 |
 
-## 按发布标签打包
+## 支持
 
-从对应语种的发布标签导出单插件。以下以中文版 `v1.1.0-cn` 为例。
+- 问题反馈和功能建议请提交 [issue](https://github.com/patsnap/engineering-plugin/issues)。
+- 打包、测试和发布方法见 [Skill 维护说明](SKILL_MAINTENANCE.md#打包与发布)。
+- 报告安全问题请参阅[安全问题报告方式](SECURITY.md)。
+- [帮助中心](https://help.zhihuiya.com/help/) · [隐私政策](https://www.zhihuiya.com/legal/privacy) · [服务条款](https://www.zhihuiya.com/legal/terms) · [版本记录](CHANGELOG.md)
 
-```bash
-release_tag=v1.1.0-cn
-mkdir -p outputs/releases
-git archive --format=zip --output="outputs/releases/patsnap-rd-$release_tag.zip" "$release_tag:plugins/patsnap-rd"
-(cd outputs/releases && shasum -a 256 "patsnap-rd-$release_tag.zip" > "patsnap-rd-$release_tag.zip.sha256")
-unzip -t "outputs/releases/patsnap-rd-$release_tag.zip"
-```
+## 许可证
 
-ZIP 根目录包含标准清单、三份隐藏客户端清单、两份 MCP 配置及三个 Skill；不包含仓库市场清单、发布文档或工作区临时文件。将 ZIP 和 `.sha256` 校验文件一起分发。上文按分支打包的方式适合本地开发，正式发布使用此处的标签包。
+[Apache 2.0 许可证](LICENSE)
 
-## 参考
+---
 
-- [WorkBuddy：插件](https://www.workbuddy.cn/docs/workbuddy/Plugins)
-- [WorkBuddy AI：快速开始](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
-- [Codex（ChatGPT 桌面端）：插件结构与本地市场](https://developers.openai.com/plugins/build/plugins)
-- [Codex（ChatGPT 桌面端）：插件界面](https://learn.chatgpt.com/docs/plugins)
-- [Codex / ChatGPT：插件上传权限](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
-- [Codex：CLI 命令](https://learn.chatgpt.com/docs/developer-commands)
-- [Claude Code：桌面端插件安装](https://code.claude.com/docs/en/desktop#install-plugins)
-- [Claude：上传插件与账号同步要求](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
-- [Claude Code：插件安装与私有市场](https://code.claude.com/docs/en/plugins/install)
-- [Claude Code：托管插件市场](https://code.claude.com/docs/en/plugins/host-marketplace)
-- [Claude Code：CLI 参考](https://code.claude.com/docs/en/plugins/cli-reference)
-- [Git：git archive](https://git-scm.com/docs/git-archive)
+<p align="center">如果智慧芽研发专家套件对你有帮助，欢迎为仓库点 Star。</p>

@@ -1,10 +1,10 @@
 ---
 name: patsnap-triz-case-library
-description: 面向研发创新的 TRIZ 跨领域案例检索技能。支持按技术矛盾、功能关系、技术功效、科学效应和关键词，从 4500 万+结构化专利案例中匹配可借鉴解法，返回案例摘要、创新点及 TRIZ 标注，为企业 Agent 提供有出处的创新启发和方案依据。
-license: Proprietary
+description: "按技术矛盾、功能关系、技术功效、科学效应或关键词检索跨领域专利案例，说明 TRIZ 解法、可迁移机制与适用边界。适合查找已有案例，不生成新方案或提供法律意见。"
+license: Apache-2.0
 metadata:
   display_name: TRIZ案例库
-  display_description: 面向研发创新的 TRIZ 跨领域案例检索技能。支持按技术矛盾、功能关系、技术功效、科学效应和关键词，从 4500 万+结构化专利案例中匹配可借鉴解法，返回案例摘要、创新点及 TRIZ 标注，为企业 Agent 提供有出处的创新启发和方案依据。
+  display_description: "按技术矛盾、功能关系、技术功效、科学效应或关键词检索跨领域专利案例，说明 TRIZ 解法、可迁移机制与适用边界。适合查找已有案例，不生成新方案或提供法律意见。"
   icon: ../../com.doubao/assets/icon.png
 ---
 

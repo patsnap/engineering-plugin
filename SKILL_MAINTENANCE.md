@@ -45,7 +45,7 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 品牌展示按文本和交付语言统一：中文使用“智慧芽”，英文使用“Patsnap”；双语文档按段落语言处理，报告中的品牌文字随交付语言调整。插件标识、目录名、工具名、URL 和 `APP_ID` 等连接参数保留原值。
 
-插件正式展示名为“智慧芽研发专家套件”，开发者／作者为“Patsnap”。市场名为“智慧芽插件市场”；候选标识不替代当前插件标识。
+插件正式展示名为“智慧芽研发专家套件”，开发者／作者为“Patsnap”。市场名为“智慧芽研发插件市场”；候选标识不替代当前插件标识。
 
 `main` 默认英文，`release-cn` 默认中文。用户明确指定的交付语种优先。对话、正文、模板标签、表头、图例与网页 `lang` 随交付语种调整。检索语种和法域独立确定，保留证据原文与定位，必要时标注译文。
 
@@ -115,4 +115,126 @@ Skill 中保留三类内容：
 
 可使用当前环境提供的 Skill 校验工具检查结构，并运行 `git diff --check` 检查补丁格式。验证应针对实际改动；仅修改描述或链接时，无需重跑全部业务检索。
 
-发布时更新插件版本，确认市场描述、README 和实际内容一致。每次向 GitHub 发布更新时，按 README 的[发布标签约定](README.md#发布标签)为对应语种的发布提交打标签并推送。普通本地文档整理无需逐次递增版本；真实凭据和个人客户端配置不提交到仓库。
+发布时更新插件版本，确认市场描述、README 和实际内容一致，再按仓库发布流程提交并分发。普通本地文档整理无需逐次递增版本；真实凭据和个人客户端配置不提交到仓库。
+
+## 本地安装
+
+### WorkBuddy
+
+在已有仓库中选择当前分支：
+
+```bash
+cd /absolute/path/rd-plugin
+branch=release-cn
+git switch "$branch"
+pwd
+```
+
+1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
+2. 在 **市场源** 填入 `pwd` 输出的仓库根目录，点击 **提交**。
+3. 选择 `patsnap-rd-plugins → patsnap-rd-plugin → 安装`，启用后新建任务。
+
+### Codex
+
+市场和插件分别显示为 **智慧芽研发插件市场**、**智慧芽研发专家套件**。
+
+在已有仓库中选择当前分支：
+
+```bash
+cd /absolute/path/rd-plugin
+branch=release-cn
+git switch "$branch"
+pwd
+```
+
+1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
+2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
+3. 在 **Git ref / 分支** 中填写 `release-cn`，与上方切换的本地分支保持一致。
+4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
+5. 在市场列表选择 **智慧芽研发插件市场**，找到 **智慧芽研发专家套件**，点击 **＋ / Install** 安装。
+6. 完成连接提示，确认插件已安装并启用，然后新建对话。
+
+#### CLI：Marketplace → 插件
+
+```bash
+cd /absolute/path/rd-plugin
+branch=release-cn
+git switch "$branch"
+codex plugin marketplace add "$(pwd)"
+codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
+```
+
+安装完成后重启桌面端并新建对话。
+
+### Claude Code
+
+在已有仓库中切换分支，直接加载插件目录，无需添加 Marketplace：
+
+```bash
+cd /absolute/path/rd-plugin
+branch=release-cn
+git switch "$branch"
+claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
+```
+
+插件仅在本次终端会话生效，不会持久安装到桌面端。
+
+#### CLI：安装插件（供后续本地会话使用）
+
+此方式通过本地 Marketplace 安装，需要先登记市场，再安装插件：
+
+```bash
+cd /absolute/path/rd-plugin
+branch=release-cn
+git switch "$branch"
+claude plugin marketplace add "$(pwd)"
+claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
+```
+
+安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
+
+## 验证
+
+安装后检查插件、Skills 和 MCP 工具是否可用。
+
+### 安装与能力加载
+
+1. 在插件管理中确认 `patsnap-rd-plugin` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-rd-plugins`。
+2. 升级后刷新插件，按提示授权 `patsnap-rd`。新建对话，确认三个 Skill 均可用，且本插件仅连接配置中的一个服务。如仍有旧连接，先核对来源，再停用重复的手动配置。
+3. 确认[维护清单](SKILL_MAINTENANCE.md#必需工具)中的 10 个工具均来自该服务。分别验证创新和降本任务的流式调用及选定方案详情。
+
+### MCP 与 Skill 联动
+
+分别验证三个流程：
+
+> 使用 cost-case-apps，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
+
+> 使用 triz-solution-engine，针对我提供的工程问题生成创新或降本候选方案；我选定方案后再展开详情，复用原任务与方案 ID。
+
+> 使用 patsnap-triz-case-library，根据我提供的技术矛盾寻找跨领域案例，说明检索条件、可迁移机制与适用边界。
+
+检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；方案生成应保留任务分支及 ID。补充网页材料须记录来源、时点和实际读取范围。
+
+### 常见问题
+
+- **市场添加失败**：确认本地路径指向仓库根目录，或确认 Git 地址可访问、SSH 权限已配置且文件已推送。
+- **Skill 未加载**：检查插件启用状态及 `plugin.json` 中的 `skills` 路径；刷新市场、更新插件后重新打开对话，仍未加载时重启客户端。
+- **MCP 连接或调用失败**：检查 MCP 配置中的服务地址与网络连通性，依据实际错误定位问题。
+
+## 打包与发布
+
+验证 `release-cn` 的发布提交后，在仓库根目录从对应标签生成单插件包和豆包专用包。
+
+```bash
+tag=v1.1.1-cn
+mkdir -p dist
+git archive --format=zip -o "dist/patsnap-rd-$tag.zip" "$tag:plugins/patsnap-rd"
+unzip -t "dist/patsnap-rd-$tag.zip"
+shasum -a 256 "dist/patsnap-rd-$tag.zip"
+doubao="dist/patsnap-rd-plugin-${tag#v}-doubao.zip"
+git archive --format=zip -o "$doubao" "$tag:plugins/patsnap-rd" plugin.json mcp.json skills com.doubao assets LICENSE
+unzip -t "$doubao"
+shasum -a 256 "$doubao"
+```
+
+为 `v1.1.1-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用 GitHub 按标签生成的完整仓库压缩包。与 `v1.1.1-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。

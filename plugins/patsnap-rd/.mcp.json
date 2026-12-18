@@ -2,7 +2,10 @@
   "mcpServers": {
     "patsnap-rd": {
       "type": "http",
-      "url": "https://connect.zhihuiya.com/cfbe24/logic-mcp"
+      "url": "https://connect.zhihuiya.com/cfbe24/logic-mcp",
+      "_setup": {
+        "description": "如需手动连接，请添加以下 MCP 配置，按提示在浏览器中登录智慧芽并完成授权。请勿在配置中填写账号、密码或令牌。\n\n```json\n{\n  \"mcpServers\": {\n    \"patsnap-rd\": {\n      \"type\": \"http\",\n      \"url\": \"https://connect.zhihuiya.com/cfbe24/logic-mcp\"\n    }\n  }\n}\n```"
+      }
     }
   }
 }
