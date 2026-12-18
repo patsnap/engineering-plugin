@@ -166,16 +166,6 @@ codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 
 Add `https://github.com/patsnap/engineering-plugin.git` as a plugin marketplace, then install **patsnap-rd-plugin**.
 
-### <img src="https://api.iconify.design/lucide/package.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Install from a ZIP
-
-Use this when your network blocks GitHub, or you want to check the files first.
-
-1. Download [patsnap-rd-v1.1.1-en.zip](https://github.com/patsnap/engineering-plugin/releases/download/v1.1.1-en/patsnap-rd-v1.1.1-en.zip). You can download it on another machine and transfer the file.
-2. Upload it. In the Claude desktop app, open **Customize → Plugins → Add → Upload plugin**. In Cowork, open **Cowork → Customize** first. In Codex, open **Plugins → Add → Upload plugin archive**.
-3. Enable the plugin, sign in to Patsnap and start a new session.
-
-Your workspace must allow plugin uploads and custom MCP servers. In Claude, the plugin is saved to your account. Claude Code needs v2.1.273 or later to sync it.
-
 ### <img src="https://api.iconify.design/lucide/blocks.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Other AI clients
 
 If your client can't install plugins, connect it to **Patsnap R&D Connector**, the MCP server behind this plugin. Your AI gets the 10 tools without the 3 skills. The plugin already includes this server, so don't add both.
@@ -317,7 +307,7 @@ TRIZ grew out of studying large numbers of patents. The main finding is that pro
 |-|-|
 | Tools don't show up | Restart your AI client after installing, and check that the MCP server is enabled. |
 | Can't connect | Check that the MCP URL matches the one under [Other AI clients](#-other-ai-clients) and that your network allows it. |
-| `Network access to "github.com" is blocked by egress settings.` | The Claude desktop app can't reach GitHub to sync. Install from the terminal, or [from a ZIP](#-install-from-a-zip). |
+| `Network access to "github.com" is blocked by egress settings.` | The Claude desktop app can't reach GitHub to sync. Install from the terminal. |
 | The plugin is missing from the desktop app after a terminal install | Restart the desktop app and start a new session, using the same system user. |
 | The same tools appear twice | An older or manual connection is still active. Check where it came from, then turn off the duplicate. |
 | Sign-in failed | Open the patsnap-rd connector in your client, click **Connect** or **Authenticate** again, and finish signing in from the browser. |
