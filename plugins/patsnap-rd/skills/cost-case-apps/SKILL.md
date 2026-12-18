@@ -1,10 +1,10 @@
 ---
 name: cost-case-apps
-description: "A skill for retrieving product-development and cost-reduction cases. Search semantically by function, component, or current design; filter by industry, product category, and cost-reduction method; and return before-and-after structures, materials, manufacturing and fastening processes, applicability boundaries, and source information. It helps R&D agents quickly identify transferable cost-reduction references backed by traceable sources."
-license: Proprietary
+description: "Find existing cost reduction cases by function, component or current design. Compare structures, materials and processes before and after. Use for precedents, not new concept generation or verified cost estimates."
+license: Apache-2.0
 metadata:
   display_name: "R&D Cost-Reduction Case Library"
-  display_description: "A skill for retrieving product-development and cost-reduction cases. Search semantically by function, component, or current design; filter by industry, product category, and cost-reduction method; and return before-and-after structures, materials, manufacturing and fastening processes, applicability boundaries, and source information. It helps R&D agents quickly identify transferable cost-reduction references backed by traceable sources."
+  display_description: "Find existing cost reduction cases by function, component or current design. Compare structures, materials and processes before and after. Use for precedents, not new concept generation or verified cost estimates."
   icon: ../../com.doubao/assets/icon.png
 ---
 

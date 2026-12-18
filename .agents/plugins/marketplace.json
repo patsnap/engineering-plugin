@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugins",
   "interface": {
-    "displayName": "Patsnap Plugins"
+    "displayName": "Patsnap R&D Plugins"
   },
   "plugins": [
     {
@@ -10,7 +10,7 @@
         "source": "local",
         "path": "./plugins/patsnap-rd"
       },
-      "description": "R&D innovation and product cost reduction in your AI assistant. Generate TRIZ concepts and find cross-industry and cost reduction cases.",
+      "description": "Tackle engineering problems and reduce product cost with TRIZ, DFMA and value engineering. Helps R&D, design and manufacturing teams compare concepts, find existing cases and plan tests.",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_USE"

@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugin",
-  "version": "1.1.0",
-  "description": "R&D innovation and product cost reduction in your AI assistant. Generate TRIZ concepts and find cross-industry and cost reduction cases.",
+  "version": "1.1.1",
+  "description": "Tackle engineering problems and reduce product cost with TRIZ, DFMA and value engineering. Helps R&D, design and manufacturing teams compare concepts, find existing cases and plan tests.",
   "extensions": {
     "com.doubao": {
       "displayName": {
@@ -10,7 +10,7 @@
       },
       "displayDescription": {
         "zh": "融合 TRIZ 创新与降本方案及案例检索",
-        "en": "R&D innovation and product cost reduction in your AI assistant. Generate TRIZ concepts and find cross-industry and cost reduction cases."
+        "en": "Tackle engineering problems and reduce product cost with TRIZ, DFMA and value engineering. Helps R&D, design and manufacturing teams compare concepts, find existing cases and plan tests."
       },
       "icon": "./com.doubao/assets/icon.png",
       "mcpServers": {
@@ -30,7 +30,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Patsnap R&D Plugin",
-        "shortDescription": "R&D Innovation & Cost Reduction",
+        "shortDescription": "TRIZ, DFMA & value engineering",
         "developerName": "Patsnap",
         "category": "Productivity"
       }
@@ -39,5 +39,32 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "author": {
     "name": "Patsnap"
-  }
+  },
+  "keywords": [
+    "Patsnap",
+    "TRIZ",
+    "DFMA",
+    "DFM",
+    "value engineering",
+    "VAVE",
+    "value analysis",
+    "product cost reduction",
+    "manufacturing cost reduction",
+    "cost reduction",
+    "design to cost",
+    "part count reduction",
+    "design for manufacturing",
+    "design for assembly",
+    "engineering problem solving",
+    "technical contradiction",
+    "inventive problem solving",
+    "concept generation",
+    "cost reduction cases",
+    "R&D",
+    "product design",
+    "product development",
+    "mechanical engineering",
+    "manufacturing engineering",
+    "design review"
+  ]
 }

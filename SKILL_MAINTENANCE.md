@@ -34,7 +34,7 @@ Use `agents/openai.yaml` for business display names in the branch language. The 
 
 ## Language editions and deliverables
 
-Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap Plugins** and the plugin is **Patsnap R&D Plugin**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
+Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap R&D Plugins** and the plugin is **Patsnap R&D Plugin**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
 
 Use `main` for English and `release-cn` for Chinese. Explicit output-language requests take precedence. Localize dialogue, authored prose, headings, template labels, chart legends, accessibility strings, and the HTML `lang`. Determine search languages and jurisdictions independently. Preserve original evidence, terms, and source locations, and label translations. Keep native UI labels and accepted aliases where needed to follow actual client menus or use existing configurations. Keep the service's required locale header independent of authored output.
 
@@ -83,4 +83,82 @@ Evaluate invocation, confirmation, missing inputs, tool execution, and delivery 
 - **Resources**. Run representative inputs for changed scripts, inspect generated outputs for template changes, and exercise affected review rules. To check localization, inspect all distributed text, document language, headings, labels, controls, navigation, and source references. Classify any remaining original-language strings by their purpose.
 - **Client behavior**. Before release, follow the README to verify skill discovery, tool loading, and affected workflows on target clients. Record what was verified with the real service.
 
-Use skill validation tools where available and run `git diff --check`. Match checks to the change. Update all manifest versions for a release, verify marketplace descriptions against the README and actual content, and follow the [GitHub release tag convention](README.md#release-tags). Routine local edits do not require a version bump. Keep personal client settings and credentials out of the repository.
+Use skill validation tools where available and run `git diff --check`. Match checks to the change. Update all manifest versions for a release, verify marketplace descriptions against the README and actual content, and use the repository's release process. Routine local edits do not require a version bump. Keep personal client settings and credentials out of the repository.
+
+## Local installation
+
+### WorkBuddy
+
+1. Switch your local clone to `main` and run `pwd` at the repository root.
+2. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
+3. Enter the repository root in **Marketplace Source** and click **Submit**.
+4. In `patsnap-rd-plugins`, install and enable `patsnap-rd-plugin` and start a new task.
+
+### Codex
+
+1. Switch the local clone to `main`. Open **Plugins → Add → Add a marketplace**.
+2. In **Source**, enter the absolute path to the repository root containing `.agents/plugins/marketplace.json`. Use `main` in **Git ref** to match the checkout.
+3. Click **Add marketplace**, select **Patsnap R&D Plugins**, and install **Patsnap R&D Plugin**.
+4. Follow connection prompts and start a new chat.
+
+CLI equivalent:
+
+```bash
+cd /absolute/path/rd-plugin
+git switch main
+codex plugin marketplace add "$(pwd)"
+codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
+```
+
+Restart the desktop app and start a new chat after installation.
+
+### Claude Code
+
+For a single terminal session, load the source directory directly.
+
+```bash
+cd /absolute/path/rd-plugin
+git switch main
+claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
+```
+
+For subsequent sessions, add the marketplace and install the plugin.
+
+```bash
+cd /absolute/path/rd-plugin
+git switch main
+claude plugin marketplace add "$(pwd)"
+claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
+```
+
+Open **Claude desktop → Code** as the same system user. Start a local project session and follow the connection prompts.
+
+## Verification and maintenance
+
+1. Verify that `patsnap-rd-plugin` is enabled and its installed version matches `plugin.json`. Marketplace installations should show `patsnap-rd-plugins` as the source.
+2. After upgrading, refresh the plugin and authorize `patsnap-rd` if prompted. Start a new chat. Confirm that this plugin exposes one server at the configured endpoint and all three skills. If legacy connections remain, check their source before disabling any manual duplicates.
+3. Verify that all 10 tools listed in [Skill maintenance](SKILL_MAINTENANCE.md#required-tools) come from this server. Test both innovation and cost reduction, including streaming and retrieval of the selected idea.
+
+> Use cost-case-apps to find examples for this component and function. Compare designs before and after cost reduction and keep the sources.
+
+> Use triz-solution-engine to generate concepts for my engineering problem. When I select a concept, retrieve its details using the original job and idea IDs.
+
+> Use patsnap-triz-case-library to find cross-industry cases for my technical contradiction. Explain the actual search criteria, transferable mechanisms, and applicability limits.
+
+Check actual tool parameters and source traceability. Distinguish returned count from corpus-wide results. Verify solution branches and IDs. Include sources, dates, and viewed scope for supplementary web material.
+
+For marketplace issues, verify the repository root or SSH access and branch publication. If skills are missing, verify the manifest and enabled status, refresh the marketplace, and start a new chat or restart the client. For connection failures, check the actual configured service and network access.
+
+## Package and release
+
+After testing the release commit on `main`, build the single-plugin archive from its matching tag at the repository root.
+
+```bash
+tag=v1.1.1-en
+mkdir -p dist
+git archive --format=zip -o "dist/patsnap-rd-$tag.zip" "$tag:plugins/patsnap-rd"
+unzip -t "dist/patsnap-rd-$tag.zip"
+shasum -a 256 "dist/patsnap-rd-$tag.zip"
+```
+
+Create the GitHub Release for `v1.1.1-en` and attach the single-plugin ZIP. WorkBuddy needs the full repository archive generated by GitHub for that tag. Coordinate with `v1.1.1-cn`, verify every README download and test a clean install before announcing the release.

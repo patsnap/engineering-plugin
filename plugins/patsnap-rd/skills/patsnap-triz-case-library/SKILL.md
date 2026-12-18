@@ -1,10 +1,10 @@
 ---
 name: patsnap-triz-case-library
-description: "Find cross-industry solutions in more than 45 million structured patent cases. Search by technical contradiction, functional relationship, technical effect, scientific effect, or keyword. Use case summaries, innovations, and TRIZ annotations to identify transferable mechanisms and trace them to their sources."
-license: Proprietary
+description: "Find cross-industry patent cases by technical contradiction, function, effect or keyword. Explain transferable TRIZ mechanisms and their limits. Use for precedents, not new concept generation or legal opinions."
+license: Apache-2.0
 metadata:
   display_name: "TRIZ Case Library"
-  display_description: "Find cross-industry solutions in more than 45 million structured patent cases. Search by technical contradiction, functional relationship, technical effect, scientific effect, or keyword. Use case summaries, innovations, and TRIZ annotations to identify transferable mechanisms and trace them to their sources."
+  display_description: "Find cross-industry patent cases by technical contradiction, function, effect or keyword. Explain transferable TRIZ mechanisms and their limits. Use for precedents, not new concept generation or legal opinions."
   icon: ../../com.doubao/assets/icon.png
 ---
 

@@ -1,250 +1,346 @@
-# Patsnap Plugins
+<div align="center">
 
-A plugin marketplace for R&D teams. Use the Patsnap R&D Plugin to generate concepts for engineering challenges and find cost reduction and cross-industry TRIZ cases.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img src="assets/logo-light.svg" alt="Patsnap" height="48">
+</picture>
 
-## Repository structure
+# Patsnap R&D Plugin
 
-```text
-engineering-plugin/
-├── .codebuddy-plugin/marketplace.json # WorkBuddy / CodeBuddy marketplace
-├── .claude-plugin/marketplace.json    # Claude Code marketplace
-├── .agents/plugins/marketplace.json   # Codex marketplace
-├── plugins/
-│   └── patsnap-rd/
-│       ├── plugin.json                  # Agent Plugins manifest
-│       ├── mcp.json                     # Standard MCP configuration
-│       ├── .codebuddy-plugin/plugin.json
-│       ├── .claude-plugin/plugin.json
-│       ├── .codex-plugin/plugin.json
-│       ├── .mcp.json                    # Compatibility MCP configuration
-│       └── skills/
-│           ├── cost-case-apps/           # R&D Cost-Reduction Case Library
-│           ├── triz-solution-engine/     # TRIZ Solution Engine
-│           └── patsnap-triz-case-library/ # TRIZ Case Library
-├── .gitignore
-├── SKILL_MAINTENANCE.md
-└── README.md
+### Tackle engineering problems and reduce product cost with your AI agent
+
+Describe the problem, your goal and your design constraints. Get solution concepts to compare,<br>
+with a related patent and suggested tests for the one you choose.<br>
+You can also search cost reduction cases for similar parts.
+
+<p>
+  <a href="#installation"><img src="https://img.shields.io/badge/Install_in-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Install in Claude Code"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/Install_in-Codex-1F2328?style=for-the-badge" alt="Install in Codex"></a>
+</p>
+
+<p>
+  <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.1-0A5BFF" alt="Version 1.1.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
+  <a href="https://github.com/patsnap/engineering-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-Chinese-555" alt="Chinese documentation"></a>
+</p>
+
+[Where it helps](#where-it-helps) · [Examples](#see-it-in-action) · [Install](#installation) · [Skills](#which-skill-should-i-use) · [FAQ](#faq) · [TRIZ & DFMA](#triz-dfma-and-value-engineering) · [Data & trust](#data--trust) · [Troubleshooting](#troubleshooting)
+
+</div>
+
+<br>
+
+**Quickest way to install:** open Claude Code or Codex and paste this:
+
+```
+Install the Patsnap R&D Plugin from https://github.com/patsnap/engineering-plugin, then help me sign in to Patsnap.
 ```
 
-The plugin ID is `patsnap-rd-plugin` and the marketplace ID is `patsnap-rd-plugins` across clients. Version **1.1.0** is available in English (`main`) and Chinese (`release-cn`). Install one edition per client.
+You need a Patsnap account. New accounts get 10,000 free credits for 14 days, no credit card needed. For other ways to install, see [Installation](#installation).
 
-## MCP connection
+## Where it helps
 
-All three skills share one server. [mcp.json](plugins/patsnap-rd/mcp.json) uses `streamable-http` and [.mcp.json](plugins/patsnap-rd/.mcp.json) uses `http` for compatibility. The host handles authentication. Use the runtime tool schemas for parameters.
+| Your task | What the plugin does |
+|-|-|
+| <img src="https://api.iconify.design/lucide/scale.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Resolve a design trade-off.** Better cooling adds noise. A stiffer part adds weight. | Uses TRIZ, a method for resolving engineering trade-offs, to generate concepts that take your constraints into account. |
+| <img src="https://api.iconify.design/lucide/piggy-bank.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Reduce cost without losing function.** | Uses DFMA (design for manufacturing and assembly) to suggest parts, fasteners and steps to remove or combine, starting from the functions you need to keep. |
+| <img src="https://api.iconify.design/lucide/wrench.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Look for alternatives to a tool change.** | Gives you other approaches to compare before you commit, including a more conservative one. |
+| <img src="https://api.iconify.design/lucide/users.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Find new ideas for a cost review.** | Finds cost reduction cases for similar parts, and TRIZ cases from other industries. |
 
-| Server | Endpoint |
-|---|---|
-| `patsnap-rd` | `https://connect.patsnap.com/cfbe24/logic-mcp` |
+**When to use it:** before a design or cost review, before paying for a tool change, or when a fix has failed and the team needs another direction.
 
-## Skills
+**In value engineering (VA/VE) work,** the plugin helps you propose concepts and find cases. Your team still does the costing and makes the decision.
 
-### R&D Cost-Reduction Case Library
+## How it works
 
-A skill for retrieving product-development and cost-reduction cases. Search semantically by function, component, or current design; filter by industry, product category, and cost-reduction method; and return before-and-after structures, materials, manufacturing and fastening processes, applicability boundaries, and source information. It helps R&D agents quickly identify transferable cost-reduction references backed by traceable sources. [`cost-case-apps`](plugins/patsnap-rd/skills/cost-case-apps/SKILL.md)
+```mermaid
+graph LR;
+  A["Describe your task"] --> B["Your AI picks a skill"];
+  B --> C["Generate solution concepts"];
+  C --> D["Compare the concepts"];
+  D --> E["Open one for details and suggested tests"];
+  B --> F["Search cases"];
+  F --> G["Compare the original and improved designs"];
+  G --> H["Adapt what fits your part"];
+```
 
-### TRIZ Solution Engine
+## See it in action
 
-Generate TRIZ or DFMA concepts for engineering improvements or cost targets. Track the job, compare candidates, and retrieve full details after selecting an idea. [`triz-solution-engine`](plugins/patsnap-rd/skills/triz-solution-engine/SKILL.md)
+### Generate solution concepts
 
-### TRIZ Case Library
+Describe a problem and compare the concepts. Then open one for the details.
 
-Find cross-industry patent cases by technical contradiction, functional relationship, technical or scientific effect, or keyword. Identify transferable mechanisms and cite their sources. [`patsnap-triz-case-library`](plugins/patsnap-rd/skills/patsnap-triz-case-library/SKILL.md)
+#### Cool a 1,000 W chip without clogging the cold plate
 
-### Files and deliverables
+<p align="center"><img src="assets/example-cold-plate.png" alt="What the plugin did for a cold plate that clogs: found the conflict, applied TRIZ principle 1, found a related patent and set the first test. Top concept of 3: branch the channels" width="800"></p>
 
-- The Agent Plugins 1.0 manifest discovers `skills/` and `mcp.json`. The three compatibility manifests reference `./skills/` and `./.mcp.json`.
-- A `SKILL.md` defines scenarios, inputs, workflow, tools, and delivery. Detailed methods may live in `references/`. `assets/` holds templates and `scripts/` holds local processors. The skill directory and frontmatter `name` are invocation identifiers. `agents/openai.yaml` supplies localized display names and prompts. Any `evals/` files support maintenance checks.
+#### Two more examples
 
-| Skill | Deliverable |
-|---|---|
-| `cost-case-apps` | Actual search criteria, selected cases, before-and-after comparisons, and sourced case displays |
-| `triz-solution-engine` | Candidate concepts and comparisons, followed by details for the selected concept |
-| `patsnap-triz-case-library` | Problem mapping, representative cases, TRIZ annotations, transferable mechanisms, and traceable sources |
+| Fix a warped housing without changing the mold | Find where to save 15% on a street light |
+|-|-|
+| <img src="assets/example-housing.png" alt="One of 10 concepts: cool the housing in a cradle" width="400"> | <img src="assets/example-street-light.png" alt="Top idea of 64: trim the extra fins" width="400"> |
+| Hold the flange slightly bent the other way while it cools, so shrinkage pulls it flat. | Remove fins the lamp may not need. Thicken the base to spread the heat. |
+| **Test first:** how far to bend it | **Test first:** LED and driver temperatures in the hottest conditions |
+
+<details>
+<summary><b>Questions, TRIZ ideas and related patents for all three</b></summary>
+
+<br>
+
+| | Cold plate | Warped housing | Street light |
+|-|-|-|-|
+| **Question** | *Our cold plate can't keep up at 1,000 W per chip. Finer channels help, but they clog. What are our options?* | *Our glass-filled nylon housing bows 0.8 mm across the gasket flange. What can we try before changing the tool?* | *We need to take 15% out of a 100 W LED street light and keep it IP66. Where would you start?* |
+| **TRIZ idea** | Segmentation (principle 1) | Prior Counteraction (principle 9) | Parameter Changes (principle 35) and Local Quality (principle 3) |
+| **Related patent** | US20260293042A1, a cooling block with branching flow paths. It was designed for clean coolant, so clogging needs its own test. | The top-ranked concept was a different one: swap some round glass fibers for flat ones. It cites CN122958850A, which uses both in nylon 6. The run assumed nylon 66. | EP4852635A1, a heat sink for vehicle electronics. The idea may carry over, but its sizes and temperatures do not. |
+| **Also suggested** | Tapered pin fins with wider gaps, or a filter with a bypass at the inlet | Fill the mold with less shear, or flatten the flange in a heated fixture | Let the driver do the job of the photocell, or choose a smaller driver |
+
+</details>
+
+<sub>Real runs from December 2026, shortened. No engineer has reviewed or tested these concepts. The 15% is a target, not a confirmed saving. Another run may rank concepts differently.</sub>
+
+### Search cost reduction cases
+
+Name a part and what it has to do, then compare designs before and after the change. We searched for a compressor base plate that isolates vibration. The search returned 5 cases, and the closest was from a refrigerator:
+
+| | Before | After |
+|-|-|-|
+| **Design** | Stamped steel tray with a separate drip tray | One molded part with the drip tray built in |
+| **Material** | 1 mm mild steel | Polyurethane reinforced with woven glass fiber |
+| **Weight** | About 1.3 kg | About 0.95 kg |
+
+<sub>Real search from December 2026, shortened. This case comes from a patent. The weights describe the patented design, not a product we measured.</sub>
+
+### How to check the results
+
+- **Related patent:** each concept you open cites one. Read it and compare its conditions with yours.
+- **What is unproven:** the details say what still needs proof and what to test first.
+- **Where a case applies:** cost reduction cases describe the conditions the design was made for. Check them against your part.
 
 ## Installation
 
-[Doubao](#doubao) · [WorkBuddy](#workbuddy-domestic-edition) · [WorkBuddy AI](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code)
+The quickest way is to [paste one prompt](#patsnap-rd-plugin) and let your AI install it. To do it yourself, follow the steps for your client.
 
-The English edition defaults to English dialogue and deliverables and honors explicit language requests. Search language is independent of delivery language. Keep original evidence and identify translated passages.
+### Before you start
 
-Run terminal examples on macOS, Linux, or Git Bash and replace `/absolute/path/engineering-plugin` with the path to your clone. Clone the English edition with `git clone --branch main https://github.com/patsnap/engineering-plugin.git`. Client installation and authentication are verified in the target environment.
+- Create a Patsnap account at [open.patsnap.com](https://open.patsnap.com/?from=github). The tools you can use depend on your organization and member permissions.
+- Results come back in English by default. Ask for another language if you need one. Quotes from original sources stay in their own language.
 
-### Doubao
+### <img src="https://cdn.simpleicons.org/claude" width="18" alt="" align="top"> Claude Code
 
-From a clone on `main`, package the plugin using the standard manifest, MCP configuration, skills, and icon.
+**In the Claude desktop app**
 
-```bash
-cd /absolute/path/engineering-plugin
-git switch main
-cd plugins/patsnap-rd
-zip -r ../../patsnap-rd-plugin-1.1.0-en-doubao.zip plugin.json mcp.json skills com.doubao -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
-```
+1. Open **Customize → Plugins → Discover**, then click **＋ (Add marketplace) → Add from a repository**.
+2. Enter `patsnap/engineering-plugin` as the URL and click **Sync**.
+3. Under **Personal → patsnap-rd-plugins**, find the plugin published by **Patsnap** and click **Install**.
 
-Upload the ZIP using Doubao's plugin import and authorize the connections as prompted.
-
-### WorkBuddy domestic edition
-
-1. Switch your local clone to `main` and run `pwd` at the repository root.
-2. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
-3. Enter the repository root in **市场源** (Marketplace Source) and click **提交** (Submit).
-4. In `patsnap-rd-plugins`, install and enable `patsnap-rd-plugin` and start a new task.
-
-For GitHub installation, use `https://github.com/patsnap/engineering-plugin.git` as the source. The default branch `main` installs the English edition. For Chinese, add a local checkout of `release-cn`.
-
-### WorkBuddy AI international edition
-
-1. Switch your local clone to `main` and run `pwd` at the repository root.
-2. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-3. Enter the repository root in **Marketplace Source** and click **Submit**.
-4. In `patsnap-rd-plugins`, install and enable `patsnap-rd-plugin` and start a new task.
-
-For GitHub installation, use `https://github.com/patsnap/engineering-plugin.git` as the source. The default branch `main` installs the English edition. For Chinese, add a local checkout of `release-cn`.
-
-### Codex ChatGPT desktop
-
-The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap R&D Plugin**.
-
-#### Local marketplace
-
-1. Switch the local clone to `main`. Open **Plugins → Add → Add a marketplace**.
-2. In **Source**, enter the absolute path to the repository root containing `.agents/plugins/marketplace.json`. Use `main` in **Git ref** to match the checkout.
-3. Click **Add marketplace**, select **Patsnap Plugins**, and install **Patsnap R&D Plugin**.
-4. Follow connection prompts and start a new chat.
-
-CLI equivalent:
+**In the terminal**
 
 ```bash
-cd /absolute/path/engineering-plugin
-git switch main
-codex plugin marketplace add "$(pwd)"
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
-```
-
-Restart the desktop app and start a new chat after installation.
-
-#### GitHub marketplace
-
-In **Plugins → Add → Add a marketplace**, set **Source** to the GitHub URL shown below and **Git ref** to `main`. Add the marketplace, install the plugin, finish connection prompts, and start a new chat.
-
-```bash
-branch=main
-codex plugin marketplace add 'https://github.com/patsnap/engineering-plugin.git' --ref "$branch"
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
-```
-
-#### Codex plugin ZIP
-
-From the repository root, export the plugin directory after the target branch contains the committed manifest and MCP configuration. `git archive` reads the committed tree.
-
-```bash
-branch=main
-git archive --format=zip --output="../patsnap-rd-$branch.zip" "$branch:plugins/patsnap-rd"
-```
-
-The ZIP root includes both supported formats. Agent Plugins uses `plugin.json`, `mcp.json`, and `skills/` with an Agent Plugins 1.0 schema declaration. The Codex compatibility manifest in `.codex-plugin/plugin.json` references `skills/` and `.mcp.json`. Repository marketplace manifests are outside the ZIP.
-
-In a workspace that allows plugin archives and custom MCP servers, open **Plugins → Add → Upload plugin archive**. Select `patsnap-rd-main.zip`, click **Add plugin**, then verify installation and connect MCP before starting a new chat.
-
-### Claude Code
-
-#### Local development and installation
-
-For a single terminal session, load the source directory directly.
-
-```bash
-cd /absolute/path/engineering-plugin
-git switch main
-claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
-```
-
-For subsequent sessions, add the marketplace and install the plugin.
-
-```bash
-cd /absolute/path/engineering-plugin
-git switch main
-claude plugin marketplace add "$(pwd)"
+claude plugin marketplace add patsnap/engineering-plugin
 claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 ```
 
-Open **Claude desktop → Code** as the same system user. Start a local project session and follow the connection prompts.
+**Sign in:** open the plugin details and select **Connectors → patsnap-rd**. If it shows **Not connected**, click **Connect** and sign in to Patsnap in your browser. In the terminal, run `/mcp` and choose `patsnap-rd`. When it shows **Connected**, start a new session.
 
-#### GitHub marketplace
+### <img src="https://api.iconify.design/logos/openai-icon.svg?height=18" width="18" alt="" align="top"> Codex
 
-The repository sync in Claude desktop requires outbound access to `github.com` from the sync environment. The desktop UI installs the English edition from the default branch `main`. For Chinese, use the CLI with `release-cn` or upload the Chinese plugin ZIP.
+Works in the Codex app, the Codex CLI and Codex mode in the ChatGPT desktop app.
 
-1. In **Claude desktop → Code**, open **+ → Add plugins → Directory → Plugins**.
-2. Use **Add marketplace → Add from a repository**.
-3. In **Search GitHub or paste a repository URL**, select `https://github.com/patsnap/engineering-plugin.git` and click **Sync**.
-4. Select `patsnap-rd-plugin` from `patsnap-rd-plugins`, install, connect MCP, and start a new Code session.
+**In the app**
 
-An error reading `Network access to "github.com" is blocked by egress settings.` indicates that the sync environment blocked the request. A local CLI with GitHub access or an allowed plugin ZIP can install separately.
+1. Open **Plugins → Add → Add a marketplace**.
+2. Enter `patsnap/engineering-plugin` as the **Source**, leave **Git ref** and **Sparse paths** blank, and click **Add marketplace**.
+3. Open **Patsnap R&D Plugins**, select **Patsnap R&D Plugin** and click **Install**.
 
-To install over HTTPS from the English branch:
-
-```bash
-branch=main
-claude plugin marketplace add "https://github.com/patsnap/engineering-plugin.git#$branch"
-claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
-```
-
-#### Plugin ZIP
-
-Use the archive command in [Codex plugin ZIP](#codex-plugin-zip) to export the committed plugin directory. For account installation, use **Claude desktop → Customize → Plugins → Add → Upload plugin**. In Cowork, open **Cowork → Customize**. Upload `patsnap-rd-main.zip`, enable it, then open a new Code session under the same account and verify MCP connections. Code sync requires v2.1.273 or later, sign-in, and organization permission. Verify plugin loading in the target session.
-
-For a single terminal session, transfer the ZIP to the install machine and load it directly.
+**In the terminal**
 
 ```bash
-branch=main
-claude --plugin-dir "/absolute/path/packages/patsnap-rd-$branch.zip"
+codex plugin marketplace add patsnap/engineering-plugin
+codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 ```
 
-## Verification and maintenance
+**Sign in:** follow the sign-in prompt in your browser. If it doesn't open, go to the plugin details, find **MCP servers → patsnap-rd**, click the gear and then **Authenticate**. Then start a new chat.
 
-1. Verify that `patsnap-rd-plugin` is enabled and its installed version matches `plugin.json`. Marketplace installations should show `patsnap-rd-plugins` as the source.
-2. After upgrading, refresh the plugin and authorize `patsnap-rd` if prompted. Start a new chat. Confirm that this plugin exposes one server at the endpoint above and all three skills. If legacy connections remain, check their source before disabling any manual duplicates.
-3. Verify that all 10 tools listed in [Skill maintenance](SKILL_MAINTENANCE.md#required-tools) come from this server. Test both innovation and cost reduction, including streaming and retrieval of the selected idea.
+### WorkBuddy AI
 
-> Use cost-case-apps to find examples for this component and function. Compare designs before and after cost reduction and keep the sources.
+Add `https://github.com/patsnap/engineering-plugin.git` as a plugin marketplace, then install **patsnap-rd-plugin**.
 
-> Use triz-solution-engine to generate concepts for my engineering problem. When I select a concept, retrieve its details using the original job and idea IDs.
+### <img src="https://api.iconify.design/lucide/package.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Install from a ZIP
 
-> Use patsnap-triz-case-library to find cross-industry cases for my technical contradiction. Explain the actual search criteria, transferable mechanisms, and applicability limits.
+Use this when your network blocks GitHub, or you want to check the files first.
 
-Check actual tool parameters and source traceability. Distinguish returned count from corpus-wide results. Verify solution branches and IDs. Include sources, dates, and viewed scope for supplementary web material.
+1. Download [patsnap-rd-v1.1.1-en.zip](https://github.com/patsnap/engineering-plugin/releases/download/v1.1.1-en/patsnap-rd-v1.1.1-en.zip). You can download it on another machine and transfer the file.
+2. Upload it. In the Claude desktop app, open **Customize → Plugins → Add → Upload plugin**. In Cowork, open **Cowork → Customize** first. In Codex, open **Plugins → Add → Upload plugin archive**.
+3. Enable the plugin, sign in to Patsnap and start a new session.
 
-For marketplace issues, verify the repository root or access to the GitHub repository and branch. If skills are missing, verify the manifest and enabled status, refresh the marketplace, and start a new chat or restart the client. For connection failures, check the actual configured service and network access.
+Your workspace must allow plugin uploads and custom MCP servers. In Claude, the plugin is saved to your account. Claude Code needs v2.1.273 or later to sync it.
 
-Keep compatibility manifests and MCP config pairs synchronized. Update skill reference files when their workflows or outputs change. Register any new plugin in all three marketplaces. Shared changes land in `main` before synchronization to `release-cn`. Update all four manifest versions together and keep each edition's docs and delivery contracts consistent. [Skill maintenance](SKILL_MAINTENANCE.md)
+### <img src="https://api.iconify.design/lucide/blocks.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Other AI clients
 
-## Release tags
+If your client can't install plugins, connect it to **Patsnap R&D Connector**, the MCP server behind this plugin. Your AI gets the 10 tools without the 3 skills. The plugin already includes this server, so don't add both.
 
-For each GitHub release, push an annotated tag to `patsnap/engineering-plugin` using the version from all four plugin manifests. Use `v1.1.0-en` for English (`main`) and `v1.1.0-cn` for Chinese (`release-cn`) for version 1.1.0. Summarize the changes in the annotation. Keep [published tags](https://github.com/patsnap/engineering-plugin/tags) immutable.
+**Claude.ai and ChatGPT:** add a custom connector with this URL.
 
-## Package a tagged release
+```
+https://connect.patsnap.com/cfbe24/logic-mcp
+```
 
-For formal distribution, tag the release commit after the version, release notes, and docs are ready. Export that fixed tree and include its checksum.
+**Cursor, VS Code, Windsurf and other MCP clients:** add this to the client's MCP configuration.
+
+```json
+{
+  "mcpServers": {
+    "patsnap-rd": {
+      "type": "http",
+      "url": "https://connect.patsnap.com/cfbe24/logic-mcp"
+    }
+  }
+}
+```
+
+### <img src="https://api.iconify.design/lucide/circle-check.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Check it works
+
+Start a new chat and send:
+
+```
+Confirm that patsnap-rd-plugin is enabled and its skills are loaded, then call list_triz_search_terms to check the connection. If I need to sign in, tell me and continue afterwards.
+```
+
+### Update or remove
 
 ```bash
-release_tag=v1.1.0-en
-mkdir -p outputs/releases
-git archive --format=zip --output="outputs/releases/patsnap-rd-$release_tag.zip" "$release_tag:plugins/patsnap-rd"
-(cd outputs/releases && shasum -a 256 "patsnap-rd-$release_tag.zip" > "patsnap-rd-$release_tag.zip.sha256")
-unzip -t "outputs/releases/patsnap-rd-$release_tag.zip"
+claude plugin update patsnap-rd-plugin@patsnap-rd-plugins      # restart Claude Code to apply
+claude plugin uninstall patsnap-rd-plugin@patsnap-rd-plugins
 ```
 
-The ZIP contains the standard manifest, three compatibility manifests, two MCP configurations, and three skills at the expected plugin paths. Distribute the ZIP with its SHA-256 file.
+## Which skill should I use?
 
-## References
+Describe the task in your own words and your AI picks the skill. You can also name one.
 
-- [WorkBuddy plugins](https://www.workbuddy.cn/docs/workbuddy/Plugins)
-- [WorkBuddy AI quickstart](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
-- [Codex plugin structure and marketplaces](https://developers.openai.com/plugins/build/plugins)
-- [Codex plugin interface](https://learn.chatgpt.com/docs/plugins)
-- [Codex and ChatGPT plugin permissions](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
-- [Codex developer commands](https://learn.chatgpt.com/docs/developer-commands)
-- [Claude desktop plugin installation](https://code.claude.com/docs/en/desktop#install-plugins)
-- [Claude plugin upload and account sync](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
-- [Claude Code plugins and private marketplaces](https://code.claude.com/docs/en/plugins/install)
-- [Claude Code hosted marketplaces](https://code.claude.com/docs/en/plugins/host-marketplace)
-- [Claude Code CLI reference](https://code.claude.com/docs/en/plugins/cli-reference)
-- [Git archive](https://git-scm.com/docs/git-archive)
+| I want to… | Skill | Try this | You get |
+|-|-|-|-|
+| Solve a technical problem without giving something else up | `triz-solution-engine` | *Generate TRIZ concepts to cut EV cabin heating energy in cold weather without losing range.* | Concepts to compare, then full details for the one you choose |
+| Reduce the cost of a product or part | `triz-solution-engine` | *Reduce the cost of an injection-molded housing with too many parts. Keep its stiffness and sealing.* | Concepts for fewer parts, simpler assembly or a different process |
+| See how similar parts were made cheaper | `cost-case-apps` | *Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.* | Structure, materials and processes before and after. You can filter by industry, product category or method |
+| See how other industries solved a similar problem | `patsnap-triz-case-library` | *Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment.* | TRIZ cases, with what may transfer and what still needs testing |
+
+A full concept run usually takes 5 to 10 minutes. Both case searches show the criteria they used, so you can check and adjust them.
+
+<details>
+<summary><b>All 10 tools</b></summary>
+
+<br>
+
+| Group | Tool | What it does |
+|-|-|-|
+| Technical problems | `run_triz_innovation_task` | Start a run for a technical problem, product improvement or engineering trade-off |
+| Technical problems | `fetch_triz_innovation_task_stream` | Get progress, analysis and candidate concepts |
+| Technical problems | `fetch_triz_innovation_solution_detail` | Get the details of one selected concept |
+| Cost reduction | `run_triz_reduction_task` | Start a TRIZ and DFMA run to reduce the cost of a product or part |
+| Cost reduction | `fetch_triz_reduction_task_stream` | Get progress, cost analysis and candidate concepts |
+| Cost reduction | `fetch_triz_reduction_solution_detail` | Get the details of one selected cost reduction concept |
+| Cases | `search_cost_cases` | Search cost reduction cases by function, component or current design |
+| Cases | `render_cost_cases` | Show selected cost reduction cases as cards |
+| Cases | `search_triz_case` | Search TRIZ cases by contradiction, function, effect or keyword |
+| Cases | `list_triz_search_terms` | List the standard terms used in TRIZ case searches |
+
+</details>
+
+## FAQ
+
+**Can't my AI do this without the plugin?**<br>
+It can suggest ideas, and it probably knows what TRIZ is. The plugin adds a related patent for each concept you open, suggested tests, and searchable libraries of cost reduction and TRIZ cases. See [how to check the results](#how-to-check-the-results).
+
+**Do I need to know TRIZ?**<br>
+No. Describe the problem in your own words. If a TRIZ term in the results is new to you, see [TRIZ terms](#triz-dfma-and-value-engineering).
+
+**Can it read my CAD files or drawings?**<br>
+No. Patsnap's concept tools take a text description of up to 500 characters. Describe the parts, materials and limits in words.
+
+**How much does it cost?**<br>
+The plugin is free to install. Generating concepts, opening their details and searching cases use Patsnap credits. New accounts get 10,000 free credits for 14 days, no credit card needed. After that, $100 buys 10,000 credits valid for 1 year. There is no subscription. [See pricing](https://open.patsnap.com/pricing?from=github)
+
+## TRIZ, DFMA and value engineering
+
+| Method | The question it asks | How the plugin helps |
+|-|-|-|
+| **TRIZ** (theory of inventive problem solving) | How can we improve one thing without making another worse? | Generates concepts for the trade-off and finds TRIZ cases from other industries |
+| **DFMA** (design for manufacturing and assembly, or DFM plus DFA) | Which parts, fasteners or steps can we remove or simplify? | Reviews the design you describe and suggests what to trim, combine or make differently |
+| **Value engineering** (VA/VE or VAVE) | What does this part need to do, and can it cost less? | Gives you concepts and before-and-after cases to bring to the session. Your team still does the costing and makes the decision |
+
+<details>
+<summary><b>TRIZ terms in plain words</b></summary>
+
+<br>
+
+TRIZ grew out of studying large numbers of patents. The main finding is that problems in different industries often share the same conflict, and the same patterns can solve them. You don't need these terms to use the plugin, but you will see them in the results.
+
+| Term | What it means | Example |
+|-|-|-|
+| **Technical contradiction** | Improving one thing makes another worse | Finer cooling channels remove more heat but clog more easily |
+| **Physical contradiction** | One part needs two opposite properties | Channels should be narrow to remove heat, but wide to let particles through |
+| **Separation** | Give each property its own place, time or condition | Use narrow channels only over the chip and wide ones everywhere else |
+| **40 inventive principles** | A standard list of patterns for resolving contradictions | Segmentation (principle 1): split one long channel into several short ones |
+| **Function analysis** | Map what each part does to the others, and find what is harmful, weak or missing | The outer fins may add weight without removing useful heat |
+| **Trimming** | Remove a part and let another one take over its job | Remove the photocell and let the driver switch the lamp on and off |
+
+**Already use TRIZ?** Name the parameter you want to improve and the one that gets worse, or an inventive principle. Your AI can search TRIZ cases with them.
+
+</details>
+
+## Tips for better results
+
+- Say what the product is, what is wrong today and what you want to improve.
+- List what must stay the same, such as size, sealing, strength or existing tooling.
+- Give a number to aim for, such as a temperature, noise level or cost target.
+- For cost reduction, include the main parts, materials, processes and yearly volume.
+- Keep the problem description short. The service accepts up to 500 characters per run.
+
+## Data & trust
+
+- The plugin connects to one Patsnap MCP server: `https://connect.patsnap.com/cfbe24/logic-mcp`. When your client calls a tool, it sends your problem description or search terms over HTTPS. Concept runs are processed by Patsnap Eureka RD.
+- **Do not submit trade secrets, material under NDA or export-controlled information.** Describe the problem in general terms instead.
+- You sign in with your Patsnap account in the browser. The plugin stores no credentials.
+- The skills are Markdown instructions. The plugin has no scripts or hooks.
+- For details about how Patsnap handles data, see the [Trust Center](https://trust.patsnap.com/) and [privacy policy](https://www.patsnap.com/legal/privacy-policy/).
+
+## Limitations
+
+- Concepts and savings estimates are starting points for engineering review, not verified results. Test them before you change a design.
+- A related patent is a reference. It does not prove that the concept works for your part, or that you are free to use it. Check patent risk separately.
+- Case searches return the closest matches. The number returned is not the size of the library.
+
+## Troubleshooting
+
+| Problem | What to do |
+|-|-|
+| Tools don't show up | Restart your AI client after installing, and check that the MCP server is enabled. |
+| Can't connect | Check that the MCP URL matches the one under [Other AI clients](#-other-ai-clients) and that your network allows it. |
+| `Network access to "github.com" is blocked by egress settings.` | The Claude desktop app can't reach GitHub to sync. Install from the terminal, or [from a ZIP](#-install-from-a-zip). |
+| The plugin is missing from the desktop app after a terminal install | Restart the desktop app and start a new session, using the same system user. |
+| The same tools appear twice | An older or manual connection is still active. Check where it came from, then turn off the duplicate. |
+| Sign-in failed | Open the patsnap-rd connector in your client, click **Connect** or **Authenticate** again, and finish signing in from the browser. |
+| A skill is missing | Check that the plugin is enabled, update the marketplace and the plugin, then start a new chat. |
+| The problem description is rejected | Shorten it to 500 characters or fewer. Keep the goal and limits, and cut the background. |
+| A run stops partway through | Ask your AI to continue the same run. Starting a new one uses more credits. |
+| Out of credits | Add credits at [open.patsnap.com/pricing](https://open.patsnap.com/pricing?from=github). |
+
+## About Patsnap
+
+[Patsnap](https://www.patsnap.com/) is the AI-native innovation intelligence company for IP and R&D teams. For patent work such as novelty or FTO searches, see the [Patsnap IP Plugin](https://github.com/patsnap/ip-plugin).
+
+## Support
+
+- Open an [issue](https://github.com/patsnap/engineering-plugin/issues) for bugs and requests.
+- To package, test or release the plugin, see [Skill maintenance](SKILL_MAINTENANCE.md#package-and-release).
+- To report a security issue, follow the [private reporting instructions](SECURITY.md).
+- [Help center](https://help.patsnap.com/hc/en-us) · [Privacy policy](https://www.patsnap.com/legal/privacy-policy/) · [Terms](https://eureka.patsnap.com/terms-of-service/) · [Changelog](CHANGELOG.md)
+
+## License
+
+[Apache License 2.0](LICENSE)
+
+---
+
+<p align="center">If the Patsnap R&D Plugin helps your work, please star this repository.</p>
