@@ -133,7 +133,7 @@ graph LR;
 2. 在 **URL** 中填入 `patsnap/engineering-plugin#release-cn`，点击 **Sync**。
 3. 在 **Personal → patsnap-rd-plugins** 中找到发布者为 **Patsnap** 的插件，点击 **Install**。
 
-如果安装后显示的是英文版，请改用下面的终端命令，或[用 ZIP 安装](#用-zip-安装)。
+如果安装后显示的是英文版，请改用下面的终端命令。
 
 **在终端中**
 
@@ -169,16 +169,6 @@ codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 2. 将中文版 ZIP 链接（`https://github.com/patsnap/engineering-plugin/archive/refs/tags/v1.1.1-cn.zip`）粘贴到 **市场源** 并提交。
 3. 在 `patsnap-rd-plugins` 中安装并启用 `patsnap-rd-plugin`。
 4. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-rd`，点击**连接**并在浏览器中授权，然后新建任务。
-
-### 用 ZIP 安装
-
-适用于无法访问 GitHub，或需要先检查文件的情况。
-
-1. 下载 [patsnap-rd-v1.1.1-cn.zip](https://github.com/patsnap/engineering-plugin/releases/download/v1.1.1-cn/patsnap-rd-v1.1.1-cn.zip)。也可以在其他电脑上下载后再传输。
-2. 上传 ZIP。Claude 桌面应用：**Customize → Plugins → Add → Upload plugin**；在 Cowork 布局中先选 **Cowork**，再打开 **Customize**。Codex：**Plugins → Add → Upload plugin archive**。
-3. 启用插件，登录智慧芽账号，然后新建会话。
-
-工作空间需要允许上传插件和使用自定义 MCP。在 Claude 中，插件会保存到你的账号；同步到 Claude Code 需要 v2.1.273 或更高版本。
 
 ### 其他 AI 客户端
 
@@ -321,7 +311,7 @@ TRIZ 是从大量专利中总结出的方法。其主要发现是，不同行业
 |-|-|
 | 工具未显示 | 安装后重启 AI 客户端，并确认 MCP 服务已启用。 |
 | 无法连接 | 检查 MCP 地址是否和[其他 AI 客户端](#其他-ai-客户端)中的一致，以及网络是否允许访问。 |
-| 点 **Sync** 时提示网络受限 | Claude 桌面应用无法访问 GitHub。改用终端命令，或[用 ZIP 安装](#用-zip-安装)。 |
+| 点 **Sync** 时提示网络受限 | Claude 桌面应用无法访问 GitHub。改用终端命令。 |
 | 在终端安装后，桌面端未显示插件 | 重启桌面端并新建会话，确认使用同一个系统用户。 |
 | 同一工具重复出现 | 仍有旧连接或手动添加的连接。核对来源后，停用重复的连接。 |
 | 登录失败 | 在客户端中重新打开 patsnap-rd 连接，再次点击 **Connect** 或 **Authenticate**，并在浏览器中完成登录。 |
