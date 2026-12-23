@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugin",
-  "version": "1.1.1",
-  "description": "Tackle engineering problems and reduce product cost with TRIZ, DFMA and value engineering. Helps R&D, design and manufacturing teams compare concepts, find existing cases and plan tests.",
+  "version": "1.1.2",
+  "description": "Help R&D teams develop TRIZ concepts, assess feasibility, reduce product costs with DeepCost and find cost reduction or TRIZ cases.",
   "author": {
     "name": "Patsnap"
   },
@@ -9,14 +9,14 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Patsnap R&D Plugin",
-    "shortDescription": "TRIZ, DFMA & value engineering",
+    "shortDescription": "Engineering design, feasibility and cost reduction",
     "developerName": "Patsnap",
     "category": "Productivity",
-    "longDescription": "Patsnap R&D Plugin helps engineers and R&D teams tackle technical problems and cut product cost, right in their AI assistant. Describe the problem, the goal and what must not change, and get concepts your team can review.\n\nThree built-in workflows guide the work\n• Generate concepts for a technical problem or a cost target using TRIZ, a structured method for resolving engineering trade-offs, and DFMA (design for manufacturing and assembly)\n• Find cost reduction cases by function, component or current design, and compare the design before and after\n• Find TRIZ cases from other industries by contradiction, function, effect or keyword\n\nOpen a concept to see how it works, the patents it draws on, how to implement it, what to test first and a more conservative option. Concepts can include diagrams.\n\nUse it for value engineering, or to prepare for a design or cost review. A full run usually takes 5 to 10 minutes.\n\nSign in with your Patsnap account. Generating concepts and searching cases can use credits from that account. Do not submit trade secrets or material under NDA. Concepts and savings estimates are starting points for engineering review, not verified results.",
+    "longDescription": "Help R&D teams develop TRIZ concepts, assess feasibility, reduce product costs with DeepCost and find cost reduction or TRIZ cases.\n\nCompare designs before and after cost reduction, or look for ways other industries solved a similar conflict. For new concepts, trace causes, review patent evidence and expand a selected design. For an existing proposal, check assumptions and calculations before refining it. For cost reduction, confirm the cost baseline before comparing savings and risks.\n\nSign in with Patsnap. Calls may consume credits. Remove sensitive data before sharing files. Validate designs and estimates before use.",
     "defaultPrompt": [
-      "Generate TRIZ concepts to cut EV cabin heating energy in cold weather without losing range.",
-      "Reduce the cost of an injection-molded housing with too many parts. Keep its stiffness and sealing.",
-      "Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment."
+      "Compare TRIZ concepts for keeping long hair out of a robot vacuum roller shaft.",
+      "Assess whether a 300 W heater can heat 1 kg of water from 20 °C to 60 °C in five minutes.",
+      "Use DeepCost to reduce fan assembly costs while preserving airflow and service life."
     ],
     "capabilities": [
       "Read",

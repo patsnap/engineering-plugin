@@ -1,7 +1,7 @@
 {
   "name": "patsnap-rd-plugin",
-  "version": "1.1.1",
-  "description": "Tackle engineering problems and reduce product cost with TRIZ, DFMA and value engineering. Helps R&D, design and manufacturing teams compare concepts, find existing cases and plan tests.",
+  "version": "1.1.2",
+  "description": "Help R&D teams develop TRIZ concepts, assess feasibility, reduce product costs with DeepCost and find cost reduction or TRIZ cases.",
   "author": {
     "name": "Patsnap"
   },
@@ -33,7 +33,10 @@
     "product development",
     "mechanical engineering",
     "manufacturing engineering",
-    "design review"
+    "design review",
+    "DeepCost",
+    "BOM",
+    "engineering feasibility"
   ],
   "icon": "./assets/logo.png",
   "homepage": "https://open.patsnap.com/marketplace/mcp-servers/patsnap-rd-engineering-innovation",

@@ -42,14 +42,15 @@ Keep capabilities, workflow rules, deliverable formats, sections, fields, templa
 
 ## Required tools
 
-Before release, authenticate against each edition’s endpoint and compare `tools/list` with the dependencies below. Check input schemas, response fields, and `next_tool`. Reuse the original `job_id` and selected `idea_id` for details. Verify fresh installs and upgrades in Codex, Claude Code, CodeBuddy, WorkBuddy, and Doubao.
+Before release, compare both endpoints with the table below. Check schemas, visibility and data passed between steps. Only the App may call `read_export_image`. Skip MCP `readme` when the skill is loaded. Test installation and upgrades in Codex, Claude Code, CodeBuddy, WorkBuddy and Doubao.
 
 | Skill | Required tools |
 |---|---|
 | `cost-case-apps` | `search_cost_cases`, `render_cost_cases` |
 | `patsnap-triz-case-library` | `list_triz_search_terms`, `search_triz_case` |
-| `triz-solution-engine` | `run_triz_innovation_task`, `fetch_triz_innovation_task_stream`, `fetch_triz_innovation_solution_detail` |
-| `triz-solution-engine` | `run_triz_reduction_task`, `fetch_triz_reduction_task_stream`, `fetch_triz_reduction_solution_detail` |
+| `triz-solution-apps` | `analyze_components`, `analyze_causal_chain`, `search_solution_evidence`, `generate_concept_solutions`, `generate_solution_detail`, `read_export_image` |
+| `deepcost-apps` | `upload_file`, `map_component_costs`, `standardize_bom`, `three_dimensional_cross_industry_benchmark`, `three_dimensional_extreme_subtraction`, `three_dimensional_function_search`, `three_dimensional_system_architecture_reconstruction`, `three_dimensional_material_selection`, `three_dimensional_manufacturing_process_selection`, `three_dimensional_fastening_process_selection`, `triz_analyze_trimming`, `triz_retrieve_patents`, `triz_generate_solutions`, `value_engineering`, `first_principles`, `evaluate_solutions`, `generate_report`, `generate_solution_image` |
+| `feasibility-mcpapps` | `decompose_engineering_problem`, `assess_solution_feasibility`, `search_patent`, `search_literature`, `build_patent_boolean_query`, `web_search`, `generate_feasibility_report`, `generate_optimized_solution` |
 
 ## Document tool use
 
@@ -136,16 +137,20 @@ Open **Claude desktop → Code** as the same system user. Start a local project 
 ## Verification and maintenance
 
 1. Verify that `patsnap-rd-plugin` is enabled and its installed version matches `plugin.json`. Marketplace installations should show `patsnap-rd-plugins` as the source.
-2. After upgrading, refresh the plugin and authorize `patsnap-rd` if prompted. Start a new chat. Confirm that this plugin exposes one server at the configured endpoint and all three skills. If legacy connections remain, check their source before disabling any manual duplicates.
-3. Verify that all 10 tools listed in [Skill maintenance](SKILL_MAINTENANCE.md#required-tools) come from this server. Test both innovation and cost reduction, including streaming and retrieval of the selected idea.
+2. After upgrading, refresh the plugin and authorize `patsnap-rd` if prompted. Start a new chat. Confirm that this plugin exposes one server at the configured endpoint and all five skills. If legacy connections remain, check their source before disabling any manual duplicates.
+3. Verify all 36 tool definitions and their visibility. Check concept selection, baseline confirmation and report handoff.
 
 > Use cost-case-apps to find examples for this component and function. Compare designs before and after cost reduction and keep the sources.
 
-> Use triz-solution-engine to generate concepts for my engineering problem. When I select a concept, retrieve its details using the original job and idea IDs.
+> Use triz-solution-apps to compare concepts and expand the one I select.
+
+> Use deepcost-apps to establish the cost baseline for a fan assembly and wait for confirmation.
+
+> Use feasibility-mcpapps to assess my design and report the limiting conditions.
 
 > Use patsnap-triz-case-library to find cross-industry cases for my technical contradiction. Explain the actual search criteria, transferable mechanisms, and applicability limits.
 
-Check actual tool parameters and source traceability. Distinguish returned count from corpus-wide results. Verify solution branches and IDs. Include sources, dates, and viewed scope for supplementary web material.
+Check actual tool parameters and source traceability. Distinguish returned count from corpus-wide results. Verify that the selected concept and its evidence are preserved. Include sources, dates, and viewed scope for supplementary web material.
 
 For marketplace issues, verify the repository root or SSH access and branch publication. If skills are missing, verify the manifest and enabled status, refresh the marketplace, and start a new chat or restart the client. For connection failures, check the actual configured service and network access.
 
@@ -154,11 +159,11 @@ For marketplace issues, verify the repository root or SSH access and branch publ
 After testing the release commit on `main`, build the single-plugin archive from its matching tag at the repository root.
 
 ```bash
-tag=v1.1.1-en
+tag=v1.1.2-en
 mkdir -p dist
 git archive --format=zip -o "dist/patsnap-rd-$tag.zip" "$tag:plugins/patsnap-rd"
 unzip -t "dist/patsnap-rd-$tag.zip"
 shasum -a 256 "dist/patsnap-rd-$tag.zip"
 ```
 
-Create the GitHub Release for `v1.1.1-en` and attach the single-plugin ZIP. WorkBuddy needs the full repository archive generated by GitHub for that tag. Coordinate with `v1.1.1-cn`, verify every README download and test a clean install before announcing the release.
+Create the GitHub Release for `v1.1.2-en` and attach the single-plugin ZIP. WorkBuddy needs the full repository archive generated by GitHub for that tag. Coordinate with `v1.1.2-cn`, verify every README download and test a clean install before announcing the release.

@@ -1,6 +1,15 @@
 # Changelog
 
-## 1.1.1 (unreleased)
+## 1.1.2 (unreleased)
+
+- Added DeepCost to analyze product costs, classify bill of materials (BOM) items by cost, and generate and evaluate cost reduction proposals.
+- Added engineering feasibility assessments, reports, and recommendations for improving a design.
+- Replaced `triz-solution-engine` with `triz-solution-apps` for TRIZ concept generation. You can now confirm the component model, analyze causal chains, and search for supporting evidence.
+- Expanded the plugin from 3 to 5 skills and the MCP service from 10 to 36 tools. One tool is available only to the app.
+
+After upgrading, replace `triz-solution-engine` with `triz-solution-apps` in any prompts that use the old name. If `patsnap-rd` shows **Not connected**, sign in to Patsnap, authorize the connection, and start a new session.
+
+## [1.1.1](https://github.com/patsnap/engineering-plugin/releases/tag/v1.1.1-en)
 
 - Added four example workflows and adopted the [Apache-2.0 license](LICENSE).
 - Updated marketplace descriptions, plugin icons, Codex prompts and manual MCP setup instructions.

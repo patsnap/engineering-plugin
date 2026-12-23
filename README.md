@@ -20,7 +20,7 @@ You can also search cost reduction cases for similar parts.
 
 <p>
   <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.1-0A5BFF" alt="Version 1.1.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.2-0A5BFF" alt="Version 1.1.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
   <a href="https://github.com/patsnap/engineering-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-Chinese-555" alt="Chinese documentation"></a>
 </p>
@@ -168,7 +168,7 @@ Add `https://github.com/patsnap/engineering-plugin.git` as a plugin marketplace,
 
 ### <img src="https://api.iconify.design/lucide/blocks.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Other AI clients
 
-If your client can't install plugins, connect it to **Patsnap R&D Connector**, the MCP server behind this plugin. Your AI gets the 10 tools without the 3 skills. The plugin already includes this server, so don't add both.
+If your client can't install plugins, connect it to **Patsnap R&D Connector**, the MCP server behind this plugin. The server defines 36 tools, including one reserved for the App. A direct connection omits the five skills. The plugin already includes this server, so don't add both.
 
 **Claude.ai and ChatGPT:** add a custom connector with this URL.
 
@@ -210,30 +210,31 @@ Describe the task in your own words and your AI picks the skill. You can also na
 
 | I want to… | Skill | Try this | You get |
 |-|-|-|-|
-| Solve a technical problem without giving something else up | `triz-solution-engine` | *Generate TRIZ concepts to cut EV cabin heating energy in cold weather without losing range.* | Concepts to compare, then full details for the one you choose |
-| Reduce the cost of a product or part | `triz-solution-engine` | *Reduce the cost of an injection-molded housing with too many parts. Keep its stiffness and sealing.* | Concepts for fewer parts, simpler assembly or a different process |
+| Solve a technical problem without giving something else up | `triz-solution-apps` | *Generate TRIZ concepts to cut EV cabin heating energy in cold weather without losing range.* | Concepts to compare, then full details for the one you choose |
+| Reduce the cost of a product or part | `deepcost-apps` | *Reduce the cost of an injection-molded housing with too many parts. Keep its stiffness and sealing.* | Concepts for fewer parts, simpler assembly or a different process |
+| Assess an existing proposal | `feasibility-mcpapps` | *Can a 300 W heater raise 1 kg of water from 20 °C to 60 °C in five minutes?* | Calculations, constraints and a feasibility verdict |
 | See how similar parts were made cheaper | `cost-case-apps` | *Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.* | Structure, materials and processes before and after. You can filter by industry, product category or method |
 | See how other industries solved a similar problem | `patsnap-triz-case-library` | *Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment.* | TRIZ cases, with what may transfer and what still needs testing |
 
-A full concept run usually takes 5 to 10 minutes. Both case searches show the criteria they used, so you can check and adjust them.
+For TRIZ, select a concept to explore its details. For cost reduction, confirm the cost baseline first. Both case libraries show the search criteria.
 
 <details>
-<summary><b>All 10 tools</b></summary>
+<summary><b>All 36 tools</b></summary>
 
 <br>
 
-| Group | Tool | What it does |
-|-|-|-|
-| Technical problems | `run_triz_innovation_task` | Start a run for a technical problem, product improvement or engineering trade-off |
-| Technical problems | `fetch_triz_innovation_task_stream` | Get progress, analysis and candidate concepts |
-| Technical problems | `fetch_triz_innovation_solution_detail` | Get the details of one selected concept |
-| Cost reduction | `run_triz_reduction_task` | Start a TRIZ and DFMA run to reduce the cost of a product or part |
-| Cost reduction | `fetch_triz_reduction_task_stream` | Get progress, cost analysis and candidate concepts |
-| Cost reduction | `fetch_triz_reduction_solution_detail` | Get the details of one selected cost reduction concept |
-| Cases | `search_cost_cases` | Search cost reduction cases by function, component or current design |
-| Cases | `render_cost_cases` | Show selected cost reduction cases as cards |
-| Cases | `search_triz_case` | Search TRIZ cases by contradiction, function, effect or keyword |
-| Cases | `list_triz_search_terms` | List the standard terms used in TRIZ case searches |
+| Purpose | Tools |
+|---|---|
+| TRIZ concepts | `analyze_components`, `analyze_causal_chain`, `search_solution_evidence`, `generate_concept_solutions`, `generate_solution_detail` |
+| App-only image access | `read_export_image` |
+| Cost baseline | `upload_file`, `map_component_costs`, `standardize_bom` |
+| Design and process alternatives | `three_dimensional_cross_industry_benchmark`, `three_dimensional_extreme_subtraction`, `three_dimensional_function_search`, `three_dimensional_system_architecture_reconstruction`, `three_dimensional_material_selection`, `three_dimensional_manufacturing_process_selection`, `three_dimensional_fastening_process_selection` |
+| TRIZ trimming | `triz_analyze_trimming`, `triz_retrieve_patents`, `triz_generate_solutions` |
+| Cost analysis and reporting | `value_engineering`, `first_principles`, `evaluate_solutions`, `generate_report`, `generate_solution_image` |
+| Engineering feasibility | `decompose_engineering_problem`, `assess_solution_feasibility`, `generate_feasibility_report`, `generate_optimized_solution` |
+| Supporting evidence | `search_patent`, `search_literature`, `build_patent_boolean_query`, `web_search` |
+| Cost reduction cases | `search_cost_cases`, `render_cost_cases` |
+| TRIZ cases | `search_triz_case`, `list_triz_search_terms` |
 
 </details>
 
@@ -246,7 +247,7 @@ It can suggest ideas, and it probably knows what TRIZ is. The plugin adds a rela
 No. Describe the problem in your own words. If a TRIZ term in the results is new to you, see [TRIZ terms](#triz-dfma-and-value-engineering).
 
 **Can it read my CAD files or drawings?**<br>
-No. Patsnap's concept tools take a text description of up to 500 characters. Describe the parts, materials and limits in words.
+DeepCost accepts Excel BOMs and PDF, PNG, JPEG or WebP drawings. For native CAD, provide a redacted drawing in a supported format or describe the parts and constraints.
 
 **How much does it cost?**<br>
 The plugin is free to install. Generating concepts, opening their details and searching cases use Patsnap credits. New accounts get 10,000 free credits for 14 days, no credit card needed. After that, $100 buys 10,000 credits valid for 1 year. There is no subscription. [See pricing](https://open.patsnap.com/pricing?from=github)
@@ -285,7 +286,7 @@ TRIZ grew out of studying large numbers of patents. The main finding is that pro
 - List what must stay the same, such as size, sealing, strength or existing tooling.
 - Give a number to aim for, such as a temperature, noise level or cost target.
 - For cost reduction, include the main parts, materials, processes and yearly volume.
-- Keep the problem description short. The service accepts up to 500 characters per run.
+- Preserve the goal, operating conditions and constraints while removing confidential details.
 
 ## Data & trust
 
@@ -312,7 +313,7 @@ TRIZ grew out of studying large numbers of patents. The main finding is that pro
 | The same tools appear twice | An older or manual connection is still active. Check where it came from, then turn off the duplicate. |
 | Sign-in failed | Open the patsnap-rd connector in your client, click **Connect** or **Authenticate** again, and finish signing in from the browser. |
 | A skill is missing | Check that the plugin is enabled, update the marketplace and the plugin, then start a new chat. |
-| The problem description is rejected | Shorten it to 500 characters or fewer. Keep the goal and limits, and cut the background. |
+| The problem description is rejected | Check the current tool’s input requirements and preserve essential constraints when shortening the text. |
 | A run stops partway through | Ask your AI to continue the same run. Starting a new one uses more credits. |
 | Out of credits | Add credits at [open.patsnap.com/pricing](https://open.patsnap.com/pricing?from=github). |
 
