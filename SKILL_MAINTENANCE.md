@@ -53,14 +53,15 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 ## 必需工具
 
-发布前分别授权两个版本的端点，将 `tools/list` 与下表核对，检查输入参数、返回字段及 `next_tool`。查询详情时复用原任务的 `job_id` 和选定的 `idea_id`。在 Codex、Claude Code、CodeBuddy、WorkBuddy 和豆包中验证首次安装和升级。
+发布前核对两个端点的工具清单、参数、可见范围和步骤间数据传递。`read_export_image` 仅供 App 调用。加载技能后跳过 MCP 的 `readme`。在 Codex、Claude Code、CodeBuddy、WorkBuddy 和豆包中验证全新安装和升级。
 
 | Skill | 必需工具 |
 |---|---|
 | `cost-case-apps` | `search_cost_cases`, `render_cost_cases` |
 | `patsnap-triz-case-library` | `list_triz_search_terms`, `search_triz_case` |
-| `triz-solution-engine` | `run_triz_innovation_task`, `fetch_triz_innovation_task_stream`, `fetch_triz_innovation_solution_detail` |
-| `triz-solution-engine` | `run_triz_reduction_task`, `fetch_triz_reduction_task_stream`, `fetch_triz_reduction_solution_detail` |
+| `triz-solution-apps` | `analyze_components`、`analyze_causal_chain`、`search_solution_evidence`、`generate_concept_solutions`、`generate_solution_detail`、`read_export_image` |
+| `deepcost-apps` | `upload_file`、`map_component_costs`、`standardize_bom`、`three_dimensional_cross_industry_benchmark`、`three_dimensional_extreme_subtraction`、`three_dimensional_function_search`、`three_dimensional_system_architecture_reconstruction`、`three_dimensional_material_selection`、`three_dimensional_manufacturing_process_selection`、`three_dimensional_fastening_process_selection`、`triz_analyze_trimming`、`triz_retrieve_patents`、`triz_generate_solutions`、`value_engineering`、`first_principles`、`evaluate_solutions`、`generate_report`、`generate_solution_image` |
+| `feasibility-mcpapps` | `decompose_engineering_problem`、`assess_solution_feasibility`、`search_patent`、`search_literature`、`build_patent_boolean_query`、`web_search`、`generate_feasibility_report`、`generate_optimized_solution` |
 
 ## 工具使用说明保留到什么程度
 
@@ -200,20 +201,24 @@ claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 ### 安装与能力加载
 
 1. 在插件管理中确认 `patsnap-rd-plugin` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-rd-plugins`。
-2. 升级后刷新插件，按提示授权 `patsnap-rd`。新建对话，确认三个 Skill 均可用，且本插件仅连接配置中的一个服务。如仍有旧连接，先核对来源，再停用重复的手动配置。
-3. 确认[维护清单](SKILL_MAINTENANCE.md#必需工具)中的 10 个工具均来自该服务。分别验证创新和降本任务的流式调用及选定方案详情。
+2. 升级后刷新插件，按提示授权 `patsnap-rd`。新建对话，确认五个 Skill 均可用，且本插件仅连接配置中的一个服务。如仍有旧连接，先核对来源，再停用重复的手动配置。
+3. 核对 36 个工具的定义和可见范围，验证概念选择、基线确认与报告数据传递。
 
 ### MCP 与 Skill 联动
 
-分别验证三个流程：
+分别验证五个流程：
 
 > 使用 cost-case-apps，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
 
-> 使用 triz-solution-engine，针对我提供的工程问题生成创新或降本候选方案；我选定方案后再展开详情，复用原任务与方案 ID。
+> 使用 triz-solution-apps 比较创新方案，等我选定后再展开详情。
+
+> 使用 deepcost-apps 建立风机总成成本基线，等我确认后再继续。
+
+> 使用 feasibility-mcpapps 评估我的方案并报告限制条件。
 
 > 使用 patsnap-triz-case-library，根据我提供的技术矛盾寻找跨领域案例，说明检索条件、可迁移机制与适用边界。
 
-检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；方案生成应保留任务分支及 ID。补充网页材料须记录来源、时点和实际读取范围。
+检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；展开详情时应保留选中的方案与证据。补充网页材料须记录来源、时点和实际读取范围。
 
 ### 常见问题
 
@@ -226,7 +231,7 @@ claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 验证 `release-cn` 的发布提交后，在仓库根目录从对应标签生成单插件包和豆包专用包。
 
 ```bash
-tag=v1.1.1-cn
+tag=v1.1.2-cn
 mkdir -p dist
 git archive --format=zip -o "dist/patsnap-rd-$tag.zip" "$tag:plugins/patsnap-rd"
 unzip -t "dist/patsnap-rd-$tag.zip"
@@ -237,4 +242,4 @@ unzip -t "$doubao"
 shasum -a 256 "$doubao"
 ```
 
-为 `v1.1.1-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用 GitHub 按标签生成的完整仓库压缩包。与 `v1.1.1-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。
+为 `v1.1.2-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用 GitHub 按标签生成的完整仓库压缩包。与 `v1.1.2-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。

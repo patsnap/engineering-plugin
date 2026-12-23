@@ -17,7 +17,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.1--cn-0A5BFF" alt="版本 v1.1.1-cn"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.2--cn-0A5BFF" alt="版本 v1.1.2-cn"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/engineering-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -166,13 +166,13 @@ codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 ### WorkBuddy
 
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。国际版入口为 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 将中文版 ZIP 链接（`https://github.com/patsnap/engineering-plugin/archive/refs/tags/v1.1.1-cn.zip`）粘贴到 **市场源** 并提交。
+2. 将中文版 ZIP 链接（`https://github.com/patsnap/engineering-plugin/archive/refs/tags/v1.1.2-cn.zip`）粘贴到 **市场源** 并提交。
 3. 在 `patsnap-rd-plugins` 中安装并启用 `patsnap-rd-plugin`。
 4. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-rd`，点击**连接**并在浏览器中授权，然后新建任务。
 
 ### 其他 AI 客户端
 
-如果客户端不支持安装插件，可以直接连接插件使用的 MCP 服务「**智慧芽研发工程创新**」。这种方式提供全部 10 个工具，不包含 3 个 Skill。插件已内置该服务，安装插件后无需重复添加。
+如果客户端不支持安装插件，可以直接连接插件使用的 MCP 服务「**智慧芽研发工程创新**」。服务定义了 36 个工具，其中 1 个仅供 App 使用。直接连接不包含 5 个 Skill。插件已内置该服务，安装插件后无需重复添加。
 
 **Claude.ai 和 ChatGPT：** 在 connector 设置中添加自定义 connector，填入以下地址：
 
@@ -214,30 +214,31 @@ claude plugin uninstall patsnap-rd-plugin@patsnap-rd-plugins
 
 | 任务 | Skill | 提问示例 | 获得的结果 |
 |-|-|-|-|
-| 解决技术难题，同时兼顾其他性能 | `triz-solution-engine` | *为电动车冬季采暖生成 TRIZ 方案：降低能耗，不牺牲续航。* | 可供比较的候选方案，选定后可查看完整详情 |
-| 降低产品或零部件成本 | `triz-solution-engine` | *注塑壳体零件太多，在保持刚度和密封的前提下给出降本方案。* | 减少零件、简化装配或改进工艺的候选方案 |
+| 解决技术难题，同时兼顾其他性能 | `triz-solution-apps` | *为电动车冬季采暖生成 TRIZ 方案：降低能耗，不牺牲续航。* | 可供比较的候选方案，选定后可查看完整详情 |
+| 降低产品或零部件成本 | `deepcost-apps` | *注塑壳体零件太多，在保持刚度和密封的前提下给出降本方案。* | 减少零件、简化装配或改进工艺的候选方案 |
+| 评估已有方案 | `feasibility-mcpapps` | *300 W 加热器能否在 5 分钟内把 1 kg 水从 20 °C 加热到 60 °C？* | 工程核算、关键约束和可行性判断 |
 | 了解同类零部件的降本方法 | `cost-case-apps` | *为压缩机底板找降本案例，它负责承载机组并隔离振动。* | 优化前后的结构、材料和工艺对比，可按行业、产品品类或降本方法筛选 |
 | 借鉴其他行业的解决方法 | `patsnap-triz-case-library` | *找重型旋转设备支撑平台隔离振动的 TRIZ 案例。* | TRIZ 案例，以及可借鉴的内容和仍需验证的内容 |
 
-生成一次方案通常需要 5 到 10 分钟。两个案例库都会列出实际使用的检索条件，便于核对和调整。
+TRIZ 方案可在选定后展开详情。工程降本先确认成本基线。两个案例库均展示实际检索条件。
 
 <details>
-<summary><b>全部 10 个工具</b></summary>
+<summary><b>全部 36 个工具</b></summary>
 
 <br>
 
-| 分组 | 工具 | 用途 |
-|-|-|-|
-| 技术难题 | `run_triz_innovation_task` | 为技术难题、产品改进或工程矛盾发起一次方案生成 |
-| 技术难题 | `fetch_triz_innovation_task_stream` | 获取进度、分析过程和候选方案 |
-| 技术难题 | `fetch_triz_innovation_solution_detail` | 获取选定方案的详情 |
-| 产品降本 | `run_triz_reduction_task` | 用 TRIZ 和 DFMA 为产品或零部件发起一次降本方案生成 |
-| 产品降本 | `fetch_triz_reduction_task_stream` | 获取进度、成本分析和候选方案 |
-| 产品降本 | `fetch_triz_reduction_solution_detail` | 获取选定降本方案的详情 |
-| 案例 | `search_cost_cases` | 按功能、零部件或现有设计检索降本案例 |
-| 案例 | `render_cost_cases` | 以卡片形式展示选中的降本案例 |
-| 案例 | `search_triz_case` | 按技术矛盾、功能、效应或关键词检索 TRIZ 案例 |
-| 案例 | `list_triz_search_terms` | 列出检索 TRIZ 案例时可用的标准词 |
+| 用途 | 工具 |
+|---|---|
+| TRIZ 创新方案 | `analyze_components`、`analyze_causal_chain`、`search_solution_evidence`、`generate_concept_solutions`、`generate_solution_detail` |
+| 仅 App 读取图片 | `read_export_image` |
+| 成本基线 | `upload_file`、`map_component_costs`、`standardize_bom` |
+| 设计与工艺优化 | `three_dimensional_cross_industry_benchmark`、`three_dimensional_extreme_subtraction`、`three_dimensional_function_search`、`three_dimensional_system_architecture_reconstruction`、`three_dimensional_material_selection`、`three_dimensional_manufacturing_process_selection`、`three_dimensional_fastening_process_selection` |
+| TRIZ 裁剪 | `triz_analyze_trimming`、`triz_retrieve_patents`、`triz_generate_solutions` |
+| 降本分析与交付 | `value_engineering`、`first_principles`、`evaluate_solutions`、`generate_report`、`generate_solution_image` |
+| 工程可行性分析 | `decompose_engineering_problem`、`assess_solution_feasibility`、`generate_feasibility_report`、`generate_optimized_solution` |
+| 可行性辅助检索 | `search_patent`、`search_literature`、`build_patent_boolean_query`、`web_search` |
+| 降本案例 | `search_cost_cases`、`render_cost_cases` |
+| TRIZ 案例 | `search_triz_case`、`list_triz_search_terms` |
 
 </details>
 
@@ -250,7 +251,7 @@ claude plugin uninstall patsnap-rd-plugin@patsnap-rd-plugins
 可以。用日常的技术语言描述问题即可。结果中的 TRIZ 术语可参见 [TRIZ 概念说明](#trizdfma-和价值工程)。
 
 **可以读取 CAD 文件或图纸吗？**<br>
-不可以。智慧芽的方案生成工具只接收文字描述，最多 1,000 个字符。请用文字说明零件、材料和设计约束。
+DeepCost 支持 Excel 物料清单及 PDF、PNG、JPEG、WebP 图纸。原生 CAD 文件请先导出为支持的脱敏图纸，或用文字说明零件和约束。
 
 **如何收费？**<br>
 插件可免费安装。生成方案、查看方案详情和检索案例会消耗额度，定价和免费额度以智慧芽官网为准。
@@ -289,7 +290,7 @@ TRIZ 是从大量专利中总结出的方法。其主要发现是，不同行业
 - 列出设计约束，例如尺寸、密封、强度或现有模具。
 - 给出量化目标，例如温度、噪声或成本。
 - 降本任务还需说明主要零件、材料、工艺和年产量。
-- 问题描述尽量简洁，每次最多 1,000 个字符。
+- 保留目标、工况和约束，去除敏感信息。
 
 ## 数据与安全
 
@@ -316,7 +317,7 @@ TRIZ 是从大量专利中总结出的方法。其主要发现是，不同行业
 | 同一工具重复出现 | 仍有旧连接或手动添加的连接。核对来源后，停用重复的连接。 |
 | 登录失败 | 在客户端中重新打开 patsnap-rd 连接，再次点击 **Connect** 或 **Authenticate**，并在浏览器中完成登录。 |
 | 找不到 Skill | 确认插件已启用，更新插件市场和插件后新建对话，必要时重启客户端。 |
-| 提示问题描述过长 | 缩短到 1,000 个字符以内，保留目标和设计约束，精简背景介绍。 |
+| 提示问题描述过长 | 按当前工具的输入要求缩短背景描述，保留目标和设计约束。 |
 | 生成过程中断 | 让 AI 继续原任务。重新发起会再次消耗额度。 |
 
 ## 支持

@@ -1,14 +1,14 @@
 {
   "name": "patsnap-rd-plugin",
-  "version": "1.1.1",
-  "description": "在常用的 AI 助手里解决技术难题、降低产品成本：用 TRIZ 和 DFMA 生成方案，查找案例。",
+  "version": "1.1.2",
+  "description": "为研发团队生成 TRIZ 创新方案、评估工程可行性、用 DeepCost 分析产品降本机会，并检索降本案例和 TRIZ 专利案例。",
   "extensions": {
     "com.doubao": {
       "displayName": {
         "zh": "智慧芽研发专家套件"
       },
       "displayDescription": {
-        "zh": "在常用的 AI 助手里解决技术难题、降低产品成本：用 TRIZ 和 DFMA 生成方案，查找案例。"
+        "zh": "为研发团队生成 TRIZ 创新方案、评估工程可行性、用 DeepCost 分析产品降本机会，并检索降本案例和 TRIZ 专利案例。"
       },
       "icon": "./com.doubao/assets/icon.png",
       "mcpServers": {
@@ -17,7 +17,7 @@
             "zh": "智慧芽研发专家套件"
           },
           "displayDescription": {
-            "zh": "检索研发降本案例与跨领域专利案例，生成 TRIZ 创新方案和 DFMA 降本方案，跟踪任务进度、比较候选方案并查看选定方案详情。"
+            "zh": "为研发团队生成 TRIZ 创新方案、评估工程可行性、用 DeepCost 分析产品降本机会，并检索降本案例和 TRIZ 专利案例。"
           },
           "icon": "./com.doubao/assets/icon.png"
         }
@@ -26,7 +26,7 @@
     "com.openai": {
       "interface": {
         "displayName": "智慧芽研发专家套件",
-        "shortDescription": "解决技术难题，降低产品成本",
+        "shortDescription": "工程创新、可行性评估与产品降本",
         "developerName": "Patsnap",
         "category": "Productivity"
       }
@@ -66,6 +66,11 @@
     "面向制造和装配的设计",
     "价值工程",
     "机械设计",
-    "研发"
+    "研发",
+    "DeepCost",
+    "BOM",
+    "engineering feasibility",
+    "工程可行性分析",
+    "物料清单"
   ]
 }
