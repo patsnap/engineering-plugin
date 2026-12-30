@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "patsnap-engineering": {
+      "type": "streamable-http",
+      "url": "https://connect.zhihuiya.com/cfbe24/logic-mcp"
+    }
+  }
+}

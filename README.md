@@ -2,13 +2,12 @@
 
 <img src="assets/logo.png" alt="智慧芽" height="72">
 
-# 智慧芽研发专家套件
+# 智慧芽研发工程专家插件
 
-### 在 AI 助手中解决技术难题，降低产品成本
+### 研发与价值工程
 
-描述技术问题、目标和设计约束，获得可供比较的候选方案。<br>
-选定方案后，可查看详细思路、相关专利和验证建议。<br>
-也可以检索同类零部件的降本案例。
+结合专利和工程案例，帮助研发和工程团队解决设计难题、评估方案可行性、降低产品成本。<br>
+插件内置 5 个技能和智慧芽价值工程连接器，无需单独配置连接器。
 
 <p>
   <a href="#安装"><img src="https://img.shields.io/badge/安装到-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="安装到 Claude Code"></a>
@@ -17,7 +16,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.2--cn-0A5BFF" alt="版本 v1.1.2-cn"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.3--cn-0A5BFF" alt="版本 v1.1.3-cn"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/engineering-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -65,6 +64,8 @@ graph LR;
 ## 效果演示
 
 ### 生成解决方案
+
+> 以下三个示例来自旧版，尚未用当前版本复测，也未经工程师评审。
 
 描述问题，比较候选方案，再选定一个查看详情。
 
@@ -116,7 +117,9 @@ graph LR;
 
 ## 安装
 
-最快的方法是[将安装提示发送给 AI](#智慧芽研发专家套件)，由它完成安装。如需手动安装，请按所用客户端的步骤操作。
+**从旧版迁移**　如果已安装 `patsnap-rd-plugin`，先停用旧插件，移除旧市场 `patsnap-rd-plugins` 后按下方步骤重新添加。若曾手动连接 `patsnap-rd`，请停用重复连接。
+
+最快的方法是[将安装提示发送给 AI](#智慧芽研发工程专家插件)，由它完成安装。如需手动安装，请按所用客户端的步骤操作。
 
 ### 开始之前
 
@@ -131,7 +134,7 @@ graph LR;
 
 1. 打开 **Customize → Plugins → Discover**，点击 **＋（Add marketplace）→ Add from a repository**。
 2. 在 **URL** 中填入 `patsnap/engineering-plugin#release-cn`，点击 **Sync**。
-3. 在 **Personal → patsnap-rd-plugins** 中找到发布者为 **Patsnap** 的插件，点击 **Install**。
+3. 在 **Personal → patsnap-engineering-plugins** 中找到发布者为 **Patsnap** 的插件，点击 **Install**。
 
 如果安装后显示的是英文版，请改用下面的终端命令。
 
@@ -139,10 +142,10 @@ graph LR;
 
 ```bash
 claude plugin marketplace add "patsnap/engineering-plugin#release-cn"
-claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
+claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --scope user
 ```
 
-**登录：** 打开插件详情 **Connectors → patsnap-rd**。如果显示 **Not connected**，点击 **Connect**，在浏览器中登录智慧芽并授权。在终端中，运行 `/mcp`，选择 `patsnap-rd`。看到 **Connected** 后新建会话。
+**登录：** 打开插件详情 **Connectors → patsnap-engineering**。如果显示 **Not connected**，点击 **Connect**，在浏览器中登录智慧芽并授权。在终端中，运行 `/mcp`，选择 `patsnap-engineering`。看到 **Connected** 后新建会话。
 
 ### <img src="https://api.iconify.design/logos/openai-icon.svg?height=18" width="18" alt="" align="top"> Codex
 
@@ -152,27 +155,27 @@ Codex 应用、Codex 命令行和 ChatGPT 桌面端的 Codex 模式均可使用�
 
 1. 打开 **Plugins → Add → Add a marketplace**。
 2. 在 **Source** 中填入 `patsnap/engineering-plugin`，**Git ref** 填 `release-cn`，**Sparse paths** 留空，点击 **Add marketplace**。
-3. 打开 **智慧芽研发插件市场**，选择**智慧芽研发专家套件**，点击 **Install**。
+3. 打开 **智慧芽研发工程插件市场**，选择**智慧芽研发工程专家插件**，点击 **Install**。
 
 **在终端中**
 
 ```bash
 codex plugin marketplace add patsnap/engineering-plugin --ref release-cn
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
+codex plugin add patsnap-engineering-plugin@patsnap-engineering-plugins
 ```
 
-**登录：** 按提示在浏览器中登录并授权。如果没有自动打开，在插件详情页找到 **MCP servers → patsnap-rd**，点击设置齿轮，再点 **Authenticate**。完成后新建对话。
+**登录：** 按提示在浏览器中登录并授权。如果没有自动打开，在插件详情页找到 **MCP servers → patsnap-engineering**，点击设置齿轮，再点 **Authenticate**。完成后新建对话。
 
 ### WorkBuddy
 
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。国际版入口为 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 将中文版 ZIP 链接（`https://github.com/patsnap/engineering-plugin/archive/refs/tags/v1.1.2-cn.zip`）粘贴到 **市场源** 并提交。
-3. 在 `patsnap-rd-plugins` 中安装并启用 `patsnap-rd-plugin`。
-4. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-rd`，点击**连接**并在浏览器中授权，然后新建任务。
+2. 将中文版 ZIP 链接（`https://github.com/patsnap/engineering-plugin/archive/refs/heads/release-cn.zip`）粘贴到 **市场源** 并提交。
+3. 在 `patsnap-engineering-plugins` 中安装并启用 `patsnap-engineering-plugin`。
+4. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-engineering`，点击**连接**并在浏览器中授权，然后新建任务。
 
 ### 其他 AI 客户端
 
-如果客户端不支持安装插件，可以直接连接插件使用的 MCP 服务「**智慧芽研发工程创新**」。服务定义了 36 个工具，其中 1 个仅供 App 使用。直接连接不包含 5 个 Skill。插件已内置该服务，安装插件后无需重复添加。
+如果客户端不支持安装插件，可以直接连接插件使用的 MCP 服务「**智慧芽价值工程连接器**」。下表列出 36 个业务工具，其中 1 个仅供 App 使用，另有 `readme` 提供使用说明。直接连接不包含 5 个 Skill。插件已内置该服务，安装插件后无需重复添加。
 
 **Claude.ai 和 ChatGPT：** 在 connector 设置中添加自定义 connector，填入以下地址：
 
@@ -185,7 +188,7 @@ https://connect.zhihuiya.com/cfbe24/logic-mcp
 ```json
 {
   "mcpServers": {
-    "patsnap-rd": {
+    "patsnap-engineering": {
       "type": "http",
       "url": "https://connect.zhihuiya.com/cfbe24/logic-mcp"
     }
@@ -198,14 +201,14 @@ https://connect.zhihuiya.com/cfbe24/logic-mcp
 新建一个对话，发送：
 
 ```
-请确认 patsnap-rd-plugin 已启用、Skill 已加载，并调用 list_triz_search_terms 验证连接；如果需要登录，请提示我，登录后继续验证。
+请确认 patsnap-engineering-plugin 已启用、Skill 已加载，并调用 list_triz_search_terms 验证连接；如果需要登录，请提示我，登录后继续验证。
 ```
 
 ### 更新和卸载
 
 ```bash
-claude plugin update patsnap-rd-plugin@patsnap-rd-plugins      # 更新后重启 Claude Code 生效
-claude plugin uninstall patsnap-rd-plugin@patsnap-rd-plugins
+claude plugin update patsnap-engineering-plugin@patsnap-engineering-plugins      # 更新后重启 Claude Code 生效
+claude plugin uninstall patsnap-engineering-plugin@patsnap-engineering-plugins
 ```
 
 ## 如何选择 Skill
@@ -214,16 +217,16 @@ claude plugin uninstall patsnap-rd-plugin@patsnap-rd-plugins
 
 | 任务 | Skill | 提问示例 | 获得的结果 |
 |-|-|-|-|
-| 解决技术难题，同时兼顾其他性能 | `triz-solution-apps` | *为电动车冬季采暖生成 TRIZ 方案：降低能耗，不牺牲续航。* | 可供比较的候选方案，选定后可查看完整详情 |
-| 降低产品或零部件成本 | `deepcost-apps` | *注塑壳体零件太多，在保持刚度和密封的前提下给出降本方案。* | 减少零件、简化装配或改进工艺的候选方案 |
-| 评估已有方案 | `feasibility-mcpapps` | *300 W 加热器能否在 5 分钟内把 1 kg 水从 20 °C 加热到 60 °C？* | 工程核算、关键约束和可行性判断 |
-| 了解同类零部件的降本方法 | `cost-case-apps` | *为压缩机底板找降本案例，它负责承载机组并隔离振动。* | 优化前后的结构、材料和工艺对比，可按行业、产品品类或降本方法筛选 |
-| 借鉴其他行业的解决方法 | `patsnap-triz-case-library` | *找重型旋转设备支撑平台隔离振动的 TRIZ 案例。* | TRIZ 案例，以及可借鉴的内容和仍需验证的内容 |
+| 了解同类零部件的降本方法 | `engineering-cost-reduction-case-search` | *为压缩机底板找降本案例，它负责承载机组并隔离振动。* | 优化前后的结构、材料和工艺对比，可按行业、产品品类或降本方法筛选 |
+| 借鉴其他行业的解决方法 | `engineering-triz-case-search` | *找重型旋转设备支撑平台隔离振动的 TRIZ 案例。* | TRIZ 案例，以及可借鉴的内容和仍需验证的内容 |
+| 降低产品或零部件成本 | `engineering-cost-reduction` | *用 DeepCost 降低风机装配成本，保留风量和使用寿命。* | 减少零件、简化装配或改进工艺的候选方案 |
+| 解决技术难题，同时兼顾其他性能 | `engineering-triz-concept-generation` | *用 TRIZ 比较防止扫地机器人滚刷轴端卷入长发的方案。* | 可供比较的候选方案，选定后可查看完整详情 |
+| 评估已有方案 | `engineering-feasibility-assessment` | *评估 300 W 加热器能否在 5 分钟内将 1 kg 水从 20 °C 加热到 60 °C。* | 工程核算、关键约束和可行性判断 |
 
 TRIZ 方案可在选定后展开详情。工程降本先确认成本基线。两个案例库均展示实际检索条件。
 
 <details>
-<summary><b>全部 36 个工具</b></summary>
+<summary><b>36 个业务工具</b></summary>
 
 <br>
 
@@ -315,7 +318,7 @@ TRIZ 是从大量专利中总结出的方法。其主要发现是，不同行业
 | 点 **Sync** 时提示网络受限 | Claude 桌面应用无法访问 GitHub。改用终端命令。 |
 | 在终端安装后，桌面端未显示插件 | 重启桌面端并新建会话，确认使用同一个系统用户。 |
 | 同一工具重复出现 | 仍有旧连接或手动添加的连接。核对来源后，停用重复的连接。 |
-| 登录失败 | 在客户端中重新打开 patsnap-rd 连接，再次点击 **Connect** 或 **Authenticate**，并在浏览器中完成登录。 |
+| 登录失败 | 在客户端中重新打开 patsnap-engineering 连接，再次点击 **Connect** 或 **Authenticate**，并在浏览器中完成登录。 |
 | 找不到 Skill | 确认插件已启用，更新插件市场和插件后新建对话，必要时重启客户端。 |
 | 提示问题描述过长 | 按当前工具的输入要求缩短背景描述，保留目标和设计约束。 |
 | 生成过程中断 | 让 AI 继续原任务。重新发起会再次消耗额度。 |
@@ -333,4 +336,4 @@ TRIZ 是从大量专利中总结出的方法。其主要发现是，不同行业
 
 ---
 
-<p align="center">如果智慧芽研发专家套件对你有帮助，欢迎为仓库点 Star。</p>
+<p align="center">如果智慧芽研发工程专家插件对你有帮助，欢迎为仓库点 Star。</p>

@@ -26,9 +26,9 @@ Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKI
 
 插件配置统一维护：
 
-- 标准清单：[plugin.json](plugins/patsnap-rd/plugin.json)使用 Agent Plugins 1.0 schema，自动发现 `skills/` 和 `mcp.json`；与三份兼容清单保持版本、描述及展示信息一致。Codex 兼容格式仍受支持，并非所有 ZIP 都必须具有标准根清单；本仓库同时维护两种格式，打包时完整保留。
-- 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-rd/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-rd/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-rd/.codex-plugin/plugin.json)保持版本、Skill 目录和 MCP 配置路径一致，共享 `./skills/` 与 `./.mcp.json`。标准清单、三份兼容清单及对应市场条目统一使用插件标识 `patsnap-rd-plugin`，标准清单同时维护 `com.doubao` 和 `com.openai` 扩展。
-- [标准 MCP 配置](plugins/patsnap-rd/mcp.json)与[兼容 MCP 配置](plugins/patsnap-rd/.mcp.json)分别使用 `streamable-http` 和 `http`，两份配置及 `extensions.com.doubao.mcpServers` 均只声明 `patsnap-rd`，同一分支内两份配置的地址和鉴权策略保持一致。认证由宿主管理；脚本需要独立连接时使用用户或宿主提供的合法认证，不分发 API Key 表单、静态鉴权请求头或真实凭据。新增客户端专用配置时须核对清单优先级和同名服务合并规则；服务要求的 OAuth 元数据须有真实依据，不能猜测端点或客户端 ID。
+- 标准清单：[plugin.json](plugins/patsnap-engineering/plugin.json)使用 Agent Plugins 1.0 schema，自动发现 `skills/` 和 `mcp.json`；与三份兼容清单保持版本、描述及展示信息一致。Codex 兼容格式仍受支持，并非所有 ZIP 都必须具有标准根清单；本仓库同时维护两种格式，打包时完整保留。
+- 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-engineering/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-engineering/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-engineering/.codex-plugin/plugin.json)保持版本、Skill 目录和 MCP 配置路径一致，共享 `./skills/` 与 `./.mcp.json`。标准清单、三份兼容清单及对应市场条目统一使用插件标识 `patsnap-engineering-plugin`，标准清单同时维护 `com.doubao` 和 `com.openai` 扩展。
+- [标准 MCP 配置](plugins/patsnap-engineering/mcp.json)与[兼容 MCP 配置](plugins/patsnap-engineering/.mcp.json)分别使用 `streamable-http` 和 `http`，两份配置及 `extensions.com.doubao.mcpServers` 均只声明 `patsnap-engineering`，同一分支内两份配置的地址和鉴权策略保持一致。认证由宿主管理；脚本需要独立连接时使用用户或宿主提供的合法认证，不分发 API Key 表单、静态鉴权请求头或真实凭据。新增客户端专用配置时须核对清单优先级和同名服务合并规则；服务要求的 OAuth 元数据须有真实依据，不能猜测端点或客户端 ID。
 - 三份市场清单：[WorkBuddy / CodeBuddy](.codebuddy-plugin/marketplace.json)、[Claude Code](.claude-plugin/marketplace.json)、[Codex](.agents/plugins/marketplace.json)登记同一插件目录与展示描述，按各自客户端格式维护。
 
 ## 描述怎么写
@@ -45,7 +45,7 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 品牌展示按文本和交付语言统一：中文使用“智慧芽”，英文使用“Patsnap”；双语文档按段落语言处理，报告中的品牌文字随交付语言调整。插件标识、目录名、工具名、URL 和 `APP_ID` 等连接参数保留原值。
 
-插件正式展示名为“智慧芽研发专家套件”，开发者／作者为“Patsnap”。市场名为“智慧芽研发插件市场”；候选标识不替代当前插件标识。
+插件正式展示名为“智慧芽研发工程专家插件”，开发者／作者为“Patsnap”。市场名为“智慧芽研发工程插件市场”。
 
 `main` 默认英文，`release-cn` 默认中文。用户明确指定的交付语种优先。对话、正文、模板标签、表头、图例与网页 `lang` 随交付语种调整。检索语种和法域独立确定，保留证据原文与定位，必要时标注译文。
 
@@ -57,11 +57,11 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 | Skill | 必需工具 |
 |---|---|
-| `cost-case-apps` | `search_cost_cases`, `render_cost_cases` |
-| `patsnap-triz-case-library` | `list_triz_search_terms`, `search_triz_case` |
-| `triz-solution-apps` | `analyze_components`、`analyze_causal_chain`、`search_solution_evidence`、`generate_concept_solutions`、`generate_solution_detail`、`read_export_image` |
-| `deepcost-apps` | `upload_file`、`map_component_costs`、`standardize_bom`、`three_dimensional_cross_industry_benchmark`、`three_dimensional_extreme_subtraction`、`three_dimensional_function_search`、`three_dimensional_system_architecture_reconstruction`、`three_dimensional_material_selection`、`three_dimensional_manufacturing_process_selection`、`three_dimensional_fastening_process_selection`、`triz_analyze_trimming`、`triz_retrieve_patents`、`triz_generate_solutions`、`value_engineering`、`first_principles`、`evaluate_solutions`、`generate_report`、`generate_solution_image` |
-| `feasibility-mcpapps` | `decompose_engineering_problem`、`assess_solution_feasibility`、`search_patent`、`search_literature`、`build_patent_boolean_query`、`web_search`、`generate_feasibility_report`、`generate_optimized_solution` |
+| `engineering-cost-reduction-case-search` | `search_cost_cases`, `render_cost_cases` |
+| `engineering-triz-case-search` | `list_triz_search_terms`, `search_triz_case` |
+| `engineering-triz-concept-generation` | `analyze_components`、`analyze_causal_chain`、`search_solution_evidence`、`generate_concept_solutions`、`generate_solution_detail`、`read_export_image` |
+| `engineering-cost-reduction` | `upload_file`、`map_component_costs`、`standardize_bom`、`three_dimensional_cross_industry_benchmark`、`three_dimensional_extreme_subtraction`、`three_dimensional_function_search`、`three_dimensional_system_architecture_reconstruction`、`three_dimensional_material_selection`、`three_dimensional_manufacturing_process_selection`、`three_dimensional_fastening_process_selection`、`triz_analyze_trimming`、`triz_retrieve_patents`、`triz_generate_solutions`、`value_engineering`、`first_principles`、`evaluate_solutions`、`generate_report`、`generate_solution_image` |
+| `engineering-feasibility-assessment` | `decompose_engineering_problem`、`assess_solution_feasibility`、`search_patent`、`search_literature`、`build_patent_boolean_query`、`web_search`、`generate_feasibility_report`、`generate_optimized_solution` |
 
 ## 工具使用说明保留到什么程度
 
@@ -86,7 +86,7 @@ Skill 中保留三类内容：
 - 同一规则在一个 Skill 中尽量只维护一处；主流程保留调用目的，细节通过链接引用。
 - 不为统一目录而给所有 Skill 建立相同文件，也不要求执行时先读全部参考资料。
 
-例如，[研发降本案例库](plugins/patsnap-rd/skills/cost-case-apps/SKILL.md)将检索和展示规则放在主流程中；较长的规则按需独立保存。
+例如，[研发降本案例库](plugins/patsnap-engineering/skills/engineering-cost-reduction-case-search/SKILL.md)将检索和展示规则放在主流程中；较长的规则按需独立保存。
 
 ## 新增、删除与整理
 
@@ -133,11 +133,11 @@ pwd
 
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
 2. 在 **市场源** 填入 `pwd` 输出的仓库根目录，点击 **提交**。
-3. 选择 `patsnap-rd-plugins → patsnap-rd-plugin → 安装`，启用后新建任务。
+3. 选择 `patsnap-engineering-plugins → patsnap-engineering-plugin → 安装`，启用后新建任务。
 
 ### Codex
 
-市场和插件分别显示为 **智慧芽研发插件市场**、**智慧芽研发专家套件**。
+市场和插件分别显示为 **智慧芽研发工程插件市场**、**智慧芽研发工程专家插件**。
 
 在已有仓库中选择当前分支：
 
@@ -152,7 +152,7 @@ pwd
 2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
 3. 在 **Git ref / 分支** 中填写 `release-cn`，与上方切换的本地分支保持一致。
 4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 在市场列表选择 **智慧芽研发插件市场**，找到 **智慧芽研发专家套件**，点击 **＋ / Install** 安装。
+5. 在市场列表选择 **智慧芽研发工程插件市场**，找到 **智慧芽研发工程专家插件**，点击 **＋ / Install** 安装。
 6. 完成连接提示，确认插件已安装并启用，然后新建对话。
 
 #### CLI：Marketplace → 插件
@@ -162,7 +162,7 @@ cd /absolute/path/rd-plugin
 branch=release-cn
 git switch "$branch"
 codex plugin marketplace add "$(pwd)"
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
+codex plugin add patsnap-engineering-plugin@patsnap-engineering-plugins
 ```
 
 安装完成后重启桌面端并新建对话。
@@ -175,7 +175,7 @@ codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
 cd /absolute/path/rd-plugin
 branch=release-cn
 git switch "$branch"
-claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
+claude --plugin-dir "$(pwd)/plugins/patsnap-engineering"
 ```
 
 插件仅在本次终端会话生效，不会持久安装到桌面端。
@@ -189,7 +189,7 @@ cd /absolute/path/rd-plugin
 branch=release-cn
 git switch "$branch"
 claude plugin marketplace add "$(pwd)"
-claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
+claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --scope user
 ```
 
 安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
@@ -200,23 +200,23 @@ claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 
 ### 安装与能力加载
 
-1. 在插件管理中确认 `patsnap-rd-plugin` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-rd-plugins`。
-2. 升级后刷新插件，按提示授权 `patsnap-rd`。新建对话，确认五个 Skill 均可用，且本插件仅连接配置中的一个服务。如仍有旧连接，先核对来源，再停用重复的手动配置。
-3. 核对 36 个工具的定义和可见范围，验证概念选择、基线确认与报告数据传递。
+1. 在插件管理中确认 `patsnap-engineering-plugin` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-engineering-plugins`。
+2. 升级后刷新插件，按提示授权 `patsnap-engineering`。新建对话，确认五个 Skill 均可用，且本插件仅连接配置中的一个服务。如仍有旧连接，先核对来源，再停用重复的手动配置。
+3. 核对使用说明工具 `readme` 和 36 个业务工具的定义和可见范围，验证概念选择、基线确认与报告数据传递。
 
 ### MCP 与 Skill 联动
 
 分别验证五个流程：
 
-> 使用 cost-case-apps，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
+> 使用 engineering-cost-reduction-case-search，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
 
-> 使用 triz-solution-apps 比较创新方案，等我选定后再展开详情。
+> 使用 engineering-triz-concept-generation 比较创新方案，等我选定后再展开详情。
 
-> 使用 deepcost-apps 建立风机总成成本基线，等我确认后再继续。
+> 使用 engineering-cost-reduction 建立风机总成成本基线，等我确认后再继续。
 
-> 使用 feasibility-mcpapps 评估我的方案并报告限制条件。
+> 使用 engineering-feasibility-assessment 评估我的方案并报告限制条件。
 
-> 使用 patsnap-triz-case-library，根据我提供的技术矛盾寻找跨领域案例，说明检索条件、可迁移机制与适用边界。
+> 使用 engineering-triz-case-search，根据我提供的技术矛盾寻找跨领域案例，说明检索条件、可迁移机制与适用边界。
 
 检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；展开详情时应保留选中的方案与证据。补充网页材料须记录来源、时点和实际读取范围。
 
@@ -228,18 +228,26 @@ claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
 
 ## 打包与发布
 
+### 上架字段
+
+- WorkBuddy 和豆包使用「智慧芽研发工程专家插件」，连接器单独显示为「智慧芽价值工程连接器」。标签选工程创新、产品降本、工程案例。
+- ChatGPT 选择 `Productivity`，浅色和深色品牌色分别为 `#0A3DFF` 和 `#0FCC7A`。Claude 选择 `Productivity` 和 `Data & analytics`，Open 市场选择 `R&D-Innovation`。
+- 示例提问按 Codex 清单的 `defaultPrompt` 顺序填写。上架前核对 512×512 浅色和深色图标、安装截图及审核账号。插件和独立连接器分开提交。
+
+### 创建发布包
+
 验证 `release-cn` 的发布提交后，在仓库根目录从对应标签生成单插件包和豆包专用包。
 
 ```bash
-tag=v1.1.2-cn
+tag=v1.1.3-cn
 mkdir -p dist
-git archive --format=zip -o "dist/patsnap-rd-$tag.zip" "$tag:plugins/patsnap-rd"
-unzip -t "dist/patsnap-rd-$tag.zip"
-shasum -a 256 "dist/patsnap-rd-$tag.zip"
-doubao="dist/patsnap-rd-plugin-${tag#v}-doubao.zip"
-git archive --format=zip -o "$doubao" "$tag:plugins/patsnap-rd" plugin.json mcp.json skills com.doubao assets LICENSE
+git archive --format=zip -o "dist/patsnap-engineering-$tag.zip" "$tag:plugins/patsnap-engineering"
+unzip -t "dist/patsnap-engineering-$tag.zip"
+shasum -a 256 "dist/patsnap-engineering-$tag.zip"
+doubao="dist/patsnap-engineering-plugin-${tag#v}-doubao.zip"
+git archive --format=zip -o "$doubao" "$tag:plugins/patsnap-engineering" plugin.json mcp.json skills com.doubao assets LICENSE
 unzip -t "$doubao"
 shasum -a 256 "$doubao"
 ```
 
-为 `v1.1.2-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用 GitHub 按标签生成的完整仓库压缩包。与 `v1.1.2-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。
+为 `v1.1.3-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用完整仓库压缩包，README 指向 release-cn 分支，固定版本可使用对应标签。与 `v1.1.3-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。

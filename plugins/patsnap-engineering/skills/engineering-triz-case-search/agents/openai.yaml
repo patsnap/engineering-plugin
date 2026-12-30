@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ 案例库"
+  short_description: "按技术矛盾、功能与科学效应检索跨领域专利案例，寻找可迁移的创新机制"
+  default_prompt: "使用 $engineering-triz-case-search，找重型旋转设备支撑平台隔离振动的 TRIZ 案例。"

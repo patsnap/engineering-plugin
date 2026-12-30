@@ -1,14 +1,14 @@
 {
-  "name": "patsnap-rd-plugins",
+  "name": "patsnap-engineering-plugins",
   "owner": {
     "name": "Patsnap"
   },
   "plugins": [
     {
-      "name": "patsnap-rd-plugin",
-      "source": "./plugins/patsnap-rd",
-      "description": "在常用的 AI 助手里解决技术难题、降低产品成本：用 TRIZ 和 DFMA 生成方案，查找案例。"
+      "name": "patsnap-engineering-plugin",
+      "source": "./plugins/patsnap-engineering",
+      "description": "结合专利和工程案例，帮助研发和工程团队解决设计难题、评估方案可行性、降低产品成本。"
     }
   ],
-  "description": "在常用的 AI 助手里解决技术难题、降低产品成本：用 TRIZ 和 DFMA 生成方案，查找案例。"
+  "description": "结合专利和工程案例，帮助研发和工程团队解决设计难题、评估方案可行性、降低产品成本。"
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepCost 产品降本"
+  short_description: "根据产品描述或 BOM 建立成本基线，比较降本方案，评估收益与风险并生成报告。"
+  default_prompt: "使用 $engineering-cost-reduction，用 DeepCost 降低风机装配成本，保留风量和使用寿命。"
