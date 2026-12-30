@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 (unreleased)
+
+- Renamed the MCP connector to Patsnap Value Engineering Connector. Existing connection settings still work.
+
 ## 1.1.2 (unreleased)
 
 - Added DeepCost to analyze product costs, classify bill of materials (BOM) items by cost, and generate and evaluate cost reduction proposals.

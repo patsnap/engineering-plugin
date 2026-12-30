@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "patsnap-engineering": {
+      "type": "http",
+      "url": "https://connect.patsnap.com/cfbe24/logic-mcp",
+      "_setup": {
+        "description": "For manual setup, add this MCP configuration and sign in to Patsnap in the browser when prompted. Keep credentials and tokens out of the JSON.\n\n```json\n{\n  \"mcpServers\": {\n    \"patsnap-engineering\": {\n      \"type\": \"http\",\n      \"url\": \"https://connect.patsnap.com/cfbe24/logic-mcp\"\n    }\n  }\n}\n```"
+      }
+    }
+  }
+}

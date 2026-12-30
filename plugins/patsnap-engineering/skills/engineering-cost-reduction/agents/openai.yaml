@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepCost Product Cost Reduction"
+  short_description: "Build a cost baseline from a product or BOM, compare cost reduction options and report savings and risks."
+  default_prompt: "Use $engineering-cost-reduction. Use DeepCost to reduce fan assembly costs while preserving airflow and service life."

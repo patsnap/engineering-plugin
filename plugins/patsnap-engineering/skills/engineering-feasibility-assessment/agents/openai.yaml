@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Feasibility"
+  short_description: "Check a proposed design against targets, generate a feasibility report and propose improvements."
+  default_prompt: "Use $engineering-feasibility-assessment. Assess whether a 300 W heater can heat 1 kg of water from 20 °C to 60 °C in five minutes."

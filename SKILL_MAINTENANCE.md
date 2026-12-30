@@ -19,9 +19,9 @@ Skills live in `plugins/<plugin-name>/skills/<skill-name>/`. The lowercase direc
 | `agents/openai.yaml` | Localized display name and optional invocation policy. The `SKILL.md` name stays the invocation ID |
 | `evals/` | Business review and behavior tests used for maintenance |
 
-- The [standard manifest](plugins/patsnap-rd/plugin.json) uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Keep its version, description, and display fields in sync with the compatibility manifests. This repository distributes both standard and compatibility formats in its full plugin package.
-- The [WorkBuddy / CodeBuddy](plugins/patsnap-rd/.codebuddy-plugin/plugin.json), [Claude Code](plugins/patsnap-rd/.claude-plugin/plugin.json), and [Codex](plugins/patsnap-rd/.codex-plugin/plugin.json) manifests share `./skills/` and `./.mcp.json`. Use `patsnap-rd-plugin` across manifests and marketplace entries. The standard manifest maintains both `com.doubao` and `com.openai` extensions.
-- [Standard MCP](plugins/patsnap-rd/mcp.json) uses `streamable-http`, while [compatibility MCP](plugins/patsnap-rd/.mcp.json) uses `http`. Declare only `patsnap-rd` in both files and in `extensions.com.doubao.mcpServers`. Match the endpoint and authentication policy across both configurations within each branch. Use established host authentication or an authorized connection supplied by the host or user for standalone scripts. Keep credentials and API key forms out of distributed files. When adding client settings, check manifest precedence and same-name merge rules. Verify any OAuth metadata against the actual service.
+- The [standard manifest](plugins/patsnap-engineering/plugin.json) uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Keep its version, description, and display fields in sync with the compatibility manifests. This repository distributes both standard and compatibility formats in its full plugin package.
+- The [WorkBuddy / CodeBuddy](plugins/patsnap-engineering/.codebuddy-plugin/plugin.json), [Claude Code](plugins/patsnap-engineering/.claude-plugin/plugin.json), and [Codex](plugins/patsnap-engineering/.codex-plugin/plugin.json) manifests share `./skills/` and `./.mcp.json`. Use `patsnap-engineering-plugin` across manifests and marketplace entries. The standard manifest maintains both `com.doubao` and `com.openai` extensions.
+- [Standard MCP](plugins/patsnap-engineering/mcp.json) uses `streamable-http`, while [compatibility MCP](plugins/patsnap-engineering/.mcp.json) uses `http`. Declare only `patsnap-engineering` in both files and in `extensions.com.doubao.mcpServers`. Match the endpoint and authentication policy across both configurations within each branch. Use established host authentication or an authorized connection supplied by the host or user for standalone scripts. Keep credentials and API key forms out of distributed files. When adding client settings, check manifest precedence and same-name merge rules. Verify any OAuth metadata against the actual service.
 - Maintain the same plugin directory and description in the [WorkBuddy / CodeBuddy](.codebuddy-plugin/marketplace.json), [Claude Code](.claude-plugin/marketplace.json), and [Codex](.agents/plugins/marketplace.json) marketplaces using each client's format.
 
 ## Write descriptions
@@ -34,7 +34,7 @@ Use `agents/openai.yaml` for business display names in the branch language. The 
 
 ## Language editions and deliverables
 
-Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap R&D Plugins** and the plugin is **Patsnap R&D Plugin**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
+Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap Engineering Plugins** and the plugin is **Patsnap Engineering Plugin**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
 
 Use `main` for English and `release-cn` for Chinese. Explicit output-language requests take precedence. Localize dialogue, authored prose, headings, template labels, chart legends, accessibility strings, and the HTML `lang`. Determine search languages and jurisdictions independently. Preserve original evidence, terms, and source locations, and label translations. Keep native UI labels and accepted aliases where needed to follow actual client menus or use existing configurations. Keep the service's required locale header independent of authored output.
 
@@ -46,11 +46,11 @@ Before release, compare both endpoints with the table below. Check schemas, visi
 
 | Skill | Required tools |
 |---|---|
-| `cost-case-apps` | `search_cost_cases`, `render_cost_cases` |
-| `patsnap-triz-case-library` | `list_triz_search_terms`, `search_triz_case` |
-| `triz-solution-apps` | `analyze_components`, `analyze_causal_chain`, `search_solution_evidence`, `generate_concept_solutions`, `generate_solution_detail`, `read_export_image` |
-| `deepcost-apps` | `upload_file`, `map_component_costs`, `standardize_bom`, `three_dimensional_cross_industry_benchmark`, `three_dimensional_extreme_subtraction`, `three_dimensional_function_search`, `three_dimensional_system_architecture_reconstruction`, `three_dimensional_material_selection`, `three_dimensional_manufacturing_process_selection`, `three_dimensional_fastening_process_selection`, `triz_analyze_trimming`, `triz_retrieve_patents`, `triz_generate_solutions`, `value_engineering`, `first_principles`, `evaluate_solutions`, `generate_report`, `generate_solution_image` |
-| `feasibility-mcpapps` | `decompose_engineering_problem`, `assess_solution_feasibility`, `search_patent`, `search_literature`, `build_patent_boolean_query`, `web_search`, `generate_feasibility_report`, `generate_optimized_solution` |
+| `engineering-cost-reduction-case-search` | `search_cost_cases`, `render_cost_cases` |
+| `engineering-triz-case-search` | `list_triz_search_terms`, `search_triz_case` |
+| `engineering-triz-concept-generation` | `analyze_components`, `analyze_causal_chain`, `search_solution_evidence`, `generate_concept_solutions`, `generate_solution_detail`, `read_export_image` |
+| `engineering-cost-reduction` | `upload_file`, `map_component_costs`, `standardize_bom`, `three_dimensional_cross_industry_benchmark`, `three_dimensional_extreme_subtraction`, `three_dimensional_function_search`, `three_dimensional_system_architecture_reconstruction`, `three_dimensional_material_selection`, `three_dimensional_manufacturing_process_selection`, `three_dimensional_fastening_process_selection`, `triz_analyze_trimming`, `triz_retrieve_patents`, `triz_generate_solutions`, `value_engineering`, `first_principles`, `evaluate_solutions`, `generate_report`, `generate_solution_image` |
+| `engineering-feasibility-assessment` | `decompose_engineering_problem`, `assess_solution_feasibility`, `search_patent`, `search_literature`, `build_patent_boolean_query`, `web_search`, `generate_feasibility_report`, `generate_optimized_solution` |
 
 ## Document tool use
 
@@ -60,7 +60,7 @@ Keep handoffs, parameter combinations that affect results, and field semantics n
 
 Distinguish source tool results, user materials, and derived values. Missing values stay unknown. Track which linked sources were actually read, and assess conclusions using evidence.
 
-Keep short tool rules in the relevant step. Put longer rules shared across steps in `references/tool-usage.md` or another focused reference. Maintain one source of truth for each rule and link to it at the point of use. The [R&D Cost-Reduction Case Library](plugins/patsnap-rd/skills/cost-case-apps/SKILL.md) keeps search rules in its workflow, while longer rules are kept in dedicated references as needed.
+Keep short tool rules in the relevant step. Put longer rules shared across steps in `references/tool-usage.md` or another focused reference. Maintain one source of truth for each rule and link to it at the point of use. The [Cost Reduction Case Library](plugins/patsnap-engineering/skills/engineering-cost-reduction-case-search/SKILL.md) keeps search rules in its workflow, while longer rules are kept in dedicated references as needed.
 
 ## Add, remove, and organize skills
 
@@ -93,13 +93,13 @@ Use skill validation tools where available and run `git diff --check`. Match che
 1. Switch your local clone to `main` and run `pwd` at the repository root.
 2. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
 3. Enter the repository root in **Marketplace Source** and click **Submit**.
-4. In `patsnap-rd-plugins`, install and enable `patsnap-rd-plugin` and start a new task.
+4. In `patsnap-engineering-plugins`, install and enable `patsnap-engineering-plugin` and start a new task.
 
 ### Codex
 
 1. Switch the local clone to `main`. Open **Plugins → Add → Add a marketplace**.
 2. In **Source**, enter the absolute path to the repository root containing `.agents/plugins/marketplace.json`. Use `main` in **Git ref** to match the checkout.
-3. Click **Add marketplace**, select **Patsnap R&D Plugins**, and install **Patsnap R&D Plugin**.
+3. Click **Add marketplace**, select **Patsnap Engineering Plugins**, and install **Patsnap Engineering**.
 4. Follow connection prompts and start a new chat.
 
 CLI equivalent:
@@ -108,7 +108,7 @@ CLI equivalent:
 cd /absolute/path/rd-plugin
 git switch main
 codex plugin marketplace add "$(pwd)"
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
+codex plugin add patsnap-engineering-plugin@patsnap-engineering-plugins
 ```
 
 Restart the desktop app and start a new chat after installation.
@@ -120,7 +120,7 @@ For a single terminal session, load the source directory directly.
 ```bash
 cd /absolute/path/rd-plugin
 git switch main
-claude --plugin-dir "$(pwd)/plugins/patsnap-rd"
+claude --plugin-dir "$(pwd)/plugins/patsnap-engineering"
 ```
 
 For subsequent sessions, add the marketplace and install the plugin.
@@ -129,26 +129,26 @@ For subsequent sessions, add the marketplace and install the plugin.
 cd /absolute/path/rd-plugin
 git switch main
 claude plugin marketplace add "$(pwd)"
-claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
+claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --scope user
 ```
 
 Open **Claude desktop → Code** as the same system user. Start a local project session and follow the connection prompts.
 
 ## Verification and maintenance
 
-1. Verify that `patsnap-rd-plugin` is enabled and its installed version matches `plugin.json`. Marketplace installations should show `patsnap-rd-plugins` as the source.
-2. After upgrading, refresh the plugin and authorize `patsnap-rd` if prompted. Start a new chat. Confirm that this plugin exposes one server at the configured endpoint and all five skills. If legacy connections remain, check their source before disabling any manual duplicates.
-3. Verify all 36 tool definitions and their visibility. Check concept selection, baseline confirmation and report handoff.
+1. Verify that `patsnap-engineering-plugin` is enabled and its installed version matches `plugin.json`. Marketplace installations should show `patsnap-engineering-plugins` as the source.
+2. After upgrading, refresh the plugin and authorize `patsnap-engineering` if prompted. Start a new chat. Confirm that this plugin exposes one server at the configured endpoint and all five skills. If legacy connections remain, check their source before disabling any manual duplicates.
+3. Verify the `readme` tool and the 36 engineering tool definitions and their visibility. Check concept selection, baseline confirmation and report handoff.
 
-> Use cost-case-apps to find examples for this component and function. Compare designs before and after cost reduction and keep the sources.
+> Use engineering-cost-reduction-case-search to find examples for this component and function. Compare designs before and after cost reduction and keep the sources.
 
-> Use triz-solution-apps to compare concepts and expand the one I select.
+> Use engineering-triz-concept-generation to compare concepts and expand the one I select.
 
-> Use deepcost-apps to establish the cost baseline for a fan assembly and wait for confirmation.
+> Use engineering-cost-reduction to establish the cost baseline for a fan assembly and wait for confirmation.
 
-> Use feasibility-mcpapps to assess my design and report the limiting conditions.
+> Use engineering-feasibility-assessment to assess my design and report the limiting conditions.
 
-> Use patsnap-triz-case-library to find cross-industry cases for my technical contradiction. Explain the actual search criteria, transferable mechanisms, and applicability limits.
+> Use engineering-triz-case-search to find cross-industry cases for my technical contradiction. Explain the actual search criteria, transferable mechanisms, and applicability limits.
 
 Check actual tool parameters and source traceability. Distinguish returned count from corpus-wide results. Verify that the selected concept and its evidence are preserved. Include sources, dates, and viewed scope for supplementary web material.
 
@@ -156,14 +156,22 @@ For marketplace issues, verify the repository root or SSH access and branch publ
 
 ## Package and release
 
+### Directory submission
+
+- Use **Patsnap Engineering Plugin** for Claude and **Patsnap Engineering** for ChatGPT. Submit **Patsnap Value Engineering Connector** separately. Use the tags Engineering Innovation, Product Cost Reduction and Engineering Cases.
+- Select `Productivity` for ChatGPT, `Productivity` and `Data & analytics` for Claude, and `R&D-Innovation` for the Open marketplace. Use `#0A3DFF` in light mode and `#0FCC7A` in dark mode for ChatGPT.
+- Copy the three examples in order from the Codex manifest’s `defaultPrompt`. Check the 512×512 light and dark icons, installation screenshots and reviewer account before submission.
+
+### Build archives
+
 After testing the release commit on `main`, build the single-plugin archive from its matching tag at the repository root.
 
 ```bash
-tag=v1.1.2-en
+tag=v1.1.3-en
 mkdir -p dist
-git archive --format=zip -o "dist/patsnap-rd-$tag.zip" "$tag:plugins/patsnap-rd"
-unzip -t "dist/patsnap-rd-$tag.zip"
-shasum -a 256 "dist/patsnap-rd-$tag.zip"
+git archive --format=zip -o "dist/patsnap-engineering-$tag.zip" "$tag:plugins/patsnap-engineering"
+unzip -t "dist/patsnap-engineering-$tag.zip"
+shasum -a 256 "dist/patsnap-engineering-$tag.zip"
 ```
 
-Create the GitHub Release for `v1.1.2-en` and attach the single-plugin ZIP. WorkBuddy needs the full repository archive generated by GitHub for that tag. Coordinate with `v1.1.2-cn`, verify every README download and test a clean install before announcing the release.
+Create the GitHub Release for `v1.1.3-en` and attach the single-plugin ZIP. WorkBuddy needs the full repository archive generated by GitHub for that tag. Coordinate with `v1.1.3-cn`, verify every README download and test a clean install before announcing the release.

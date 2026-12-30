@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ Concept Generation"
+  short_description: "Analyze engineering contradictions, retrieve patent evidence and compare new TRIZ concepts."
+  default_prompt: "Use $engineering-triz-concept-generation. Compare TRIZ concepts for keeping long hair out of a robot vacuum roller shaft."

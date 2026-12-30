@@ -1,13 +1,13 @@
 {
-  "name": "patsnap-rd-plugins",
+  "name": "patsnap-engineering-plugins",
   "owner": {
     "name": "Patsnap"
   },
   "plugins": [
     {
-      "name": "patsnap-rd-plugin",
-      "source": "./plugins/patsnap-rd",
-      "description": "Tackle engineering problems and reduce product cost with TRIZ, DFMA and value engineering. Helps R&D, design and manufacturing teams compare concepts, find existing cases and plan tests."
+      "name": "patsnap-engineering-plugin",
+      "source": "./plugins/patsnap-engineering",
+      "description": "Explore new design concepts, assess feasibility and reduce product costs with TRIZ, DFMA, patent insights and engineering case studies."
     }
   ]
 }

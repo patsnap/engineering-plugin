@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ Case Library"
+  short_description: "Find transferable TRIZ mechanisms in cross-industry patent cases."
+  default_prompt: "Use $engineering-triz-case-search. Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment."

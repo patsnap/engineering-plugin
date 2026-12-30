@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cost Reduction Case Library"
+  short_description: "Find cost reduction cases by function, component, or design and compare before-and-after results."
+  default_prompt: "Use $engineering-cost-reduction-case-search. Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration."

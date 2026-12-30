@@ -5,13 +5,12 @@
   <img src="assets/logo-light.svg" alt="Patsnap" height="48">
 </picture>
 
-# Patsnap R&D Plugin
+# Patsnap Engineering Plugin
 
-### Tackle engineering problems and reduce product cost with your AI agent
+### R&D and value engineering
 
-Describe the problem, your goal and your design constraints. Get solution concepts to compare,<br>
-with a related patent and suggested tests for the one you choose.<br>
-You can also search cost reduction cases for similar parts.
+Explore new design concepts, assess feasibility and reduce product costs with TRIZ, DFMA, patent insights and engineering case studies.<br>
+Includes five guided skills and the Patsnap Value Engineering Connector, with no separate connector setup needed.
 
 <p>
   <a href="#installation"><img src="https://img.shields.io/badge/Install_in-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Install in Claude Code"></a>
@@ -20,7 +19,7 @@ You can also search cost reduction cases for similar parts.
 
 <p>
   <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.2-0A5BFF" alt="Version 1.1.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.3-0A5BFF" alt="Version 1.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
   <a href="https://github.com/patsnap/engineering-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-Chinese-555" alt="Chinese documentation"></a>
 </p>
@@ -34,7 +33,7 @@ You can also search cost reduction cases for similar parts.
 **Quickest way to install:** open Claude Code or Codex and paste this:
 
 ```
-Install the Patsnap R&D Plugin from https://github.com/patsnap/engineering-plugin, then help me sign in to Patsnap.
+Install the Patsnap Engineering Plugin from https://github.com/patsnap/engineering-plugin, then help me sign in to Patsnap.
 ```
 
 You need a Patsnap account. New accounts get 10,000 free credits for 14 days, no credit card needed. For other ways to install, see [Installation](#installation).
@@ -68,6 +67,8 @@ graph LR;
 ## See it in action
 
 ### Generate solution concepts
+
+> These three examples come from an earlier version. They have not been rerun with the current version or reviewed by an engineer.
 
 Describe a problem and compare the concepts. Then open one for the details.
 
@@ -119,7 +120,9 @@ Name a part and what it has to do, then compare designs before and after the cha
 
 ## Installation
 
-The quickest way is to [paste one prompt](#patsnap-rd-plugin) and let your AI install it. To do it yourself, follow the steps for your client.
+**Upgrading from the previous ID?** Disable `patsnap-rd-plugin`, remove the old `patsnap-rd-plugins` marketplace and add the marketplace again as described below. Disable any duplicate manual `patsnap-rd` connection.
+
+The quickest way is to [paste one prompt](#patsnap-engineering-plugin) and let your AI install it. To do it yourself, follow the steps for your client.
 
 ### Before you start
 
@@ -132,16 +135,16 @@ The quickest way is to [paste one prompt](#patsnap-rd-plugin) and let your AI in
 
 1. Open **Customize → Plugins → Discover**, then click **＋ (Add marketplace) → Add from a repository**.
 2. Enter `patsnap/engineering-plugin` as the URL and click **Sync**.
-3. Under **Personal → patsnap-rd-plugins**, find the plugin published by **Patsnap** and click **Install**.
+3. Under **Personal → patsnap-engineering-plugins**, find the plugin published by **Patsnap** and click **Install**.
 
 **In the terminal**
 
 ```bash
 claude plugin marketplace add patsnap/engineering-plugin
-claude plugin install patsnap-rd-plugin@patsnap-rd-plugins --scope user
+claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --scope user
 ```
 
-**Sign in:** open the plugin details and select **Connectors → patsnap-rd**. If it shows **Not connected**, click **Connect** and sign in to Patsnap in your browser. In the terminal, run `/mcp` and choose `patsnap-rd`. When it shows **Connected**, start a new session.
+**Sign in:** open the plugin details and select **Connectors → patsnap-engineering**. If it shows **Not connected**, click **Connect** and sign in to Patsnap in your browser. In the terminal, run `/mcp` and choose `patsnap-engineering`. When it shows **Connected**, start a new session.
 
 ### <img src="https://api.iconify.design/logos/openai-icon.svg?height=18" width="18" alt="" align="top"> Codex
 
@@ -151,24 +154,24 @@ Works in the Codex app, the Codex CLI and Codex mode in the ChatGPT desktop app.
 
 1. Open **Plugins → Add → Add a marketplace**.
 2. Enter `patsnap/engineering-plugin` as the **Source**, leave **Git ref** and **Sparse paths** blank, and click **Add marketplace**.
-3. Open **Patsnap R&D Plugins**, select **Patsnap R&D Plugin** and click **Install**.
+3. Open **Patsnap Engineering Plugins**, select **Patsnap Engineering** and click **Install**.
 
 **In the terminal**
 
 ```bash
 codex plugin marketplace add patsnap/engineering-plugin
-codex plugin add patsnap-rd-plugin@patsnap-rd-plugins
+codex plugin add patsnap-engineering-plugin@patsnap-engineering-plugins
 ```
 
-**Sign in:** follow the sign-in prompt in your browser. If it doesn't open, go to the plugin details, find **MCP servers → patsnap-rd**, click the gear and then **Authenticate**. Then start a new chat.
+**Sign in:** follow the sign-in prompt in your browser. If it doesn't open, go to the plugin details, find **MCP servers → patsnap-engineering**, click the gear and then **Authenticate**. Then start a new chat.
 
 ### WorkBuddy AI
 
-Add `https://github.com/patsnap/engineering-plugin.git` as a plugin marketplace, then install **patsnap-rd-plugin**.
+Add `https://github.com/patsnap/engineering-plugin.git` as a plugin marketplace, then install **patsnap-engineering-plugin**.
 
 ### <img src="https://api.iconify.design/lucide/blocks.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Other AI clients
 
-If your client can't install plugins, connect it to **Patsnap R&D Connector**, the MCP server behind this plugin. The server defines 36 tools, including one reserved for the App. A direct connection omits the five skills. The plugin already includes this server, so don't add both.
+If your client can't install plugins, connect it to **Patsnap Value Engineering Connector**, the MCP server behind this plugin. The table lists 36 tools, including one reserved for the App. A separate `readme` tool provides usage instructions. A direct connection omits the five skills. The plugin already includes this server, so don't add both.
 
 **Claude.ai and ChatGPT:** add a custom connector with this URL.
 
@@ -181,7 +184,7 @@ https://connect.patsnap.com/cfbe24/logic-mcp
 ```json
 {
   "mcpServers": {
-    "patsnap-rd": {
+    "patsnap-engineering": {
       "type": "http",
       "url": "https://connect.patsnap.com/cfbe24/logic-mcp"
     }
@@ -194,14 +197,14 @@ https://connect.patsnap.com/cfbe24/logic-mcp
 Start a new chat and send:
 
 ```
-Confirm that patsnap-rd-plugin is enabled and its skills are loaded, then call list_triz_search_terms to check the connection. If I need to sign in, tell me and continue afterwards.
+Confirm that patsnap-engineering-plugin is enabled and its skills are loaded, then call list_triz_search_terms to check the connection. If I need to sign in, tell me and continue afterwards.
 ```
 
 ### Update or remove
 
 ```bash
-claude plugin update patsnap-rd-plugin@patsnap-rd-plugins      # restart Claude Code to apply
-claude plugin uninstall patsnap-rd-plugin@patsnap-rd-plugins
+claude plugin update patsnap-engineering-plugin@patsnap-engineering-plugins      # restart Claude Code to apply
+claude plugin uninstall patsnap-engineering-plugin@patsnap-engineering-plugins
 ```
 
 ## Which skill should I use?
@@ -210,16 +213,16 @@ Describe the task in your own words and your AI picks the skill. You can also na
 
 | I want to… | Skill | Try this | You get |
 |-|-|-|-|
-| Solve a technical problem without giving something else up | `triz-solution-apps` | *Generate TRIZ concepts to cut EV cabin heating energy in cold weather without losing range.* | Concepts to compare, then full details for the one you choose |
-| Reduce the cost of a product or part | `deepcost-apps` | *Reduce the cost of an injection-molded housing with too many parts. Keep its stiffness and sealing.* | Concepts for fewer parts, simpler assembly or a different process |
-| Assess an existing proposal | `feasibility-mcpapps` | *Can a 300 W heater raise 1 kg of water from 20 °C to 60 °C in five minutes?* | Calculations, constraints and a feasibility verdict |
-| See how similar parts were made cheaper | `cost-case-apps` | *Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.* | Structure, materials and processes before and after. You can filter by industry, product category or method |
-| See how other industries solved a similar problem | `patsnap-triz-case-library` | *Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment.* | TRIZ cases, with what may transfer and what still needs testing |
+| See how similar parts were made cheaper | `engineering-cost-reduction-case-search` | *Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.* | Structure, materials and processes before and after. You can filter by industry, product category or method |
+| See how other industries solved a similar problem | `engineering-triz-case-search` | *Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment.* | TRIZ cases, with what may transfer and what still needs testing |
+| Reduce the cost of a product or part | `engineering-cost-reduction` | *Use DeepCost to reduce fan assembly costs while preserving airflow and service life.* | Concepts for fewer parts, simpler assembly or a different process |
+| Solve a technical problem without giving something else up | `engineering-triz-concept-generation` | *Compare TRIZ concepts for keeping long hair out of a robot vacuum roller shaft.* | Concepts to compare, then full details for the one you choose |
+| Assess an existing proposal | `engineering-feasibility-assessment` | *Assess whether a 300 W heater can heat 1 kg of water from 20 °C to 60 °C in five minutes.* | Calculations, constraints and a feasibility verdict |
 
 For TRIZ, select a concept to explore its details. For cost reduction, confirm the cost baseline first. Both case libraries show the search criteria.
 
 <details>
-<summary><b>All 36 tools</b></summary>
+<summary><b>36 engineering tools</b></summary>
 
 <br>
 
@@ -311,7 +314,7 @@ TRIZ grew out of studying large numbers of patents. The main finding is that pro
 | `Network access to "github.com" is blocked by egress settings.` | The Claude desktop app can't reach GitHub to sync. Install from the terminal. |
 | The plugin is missing from the desktop app after a terminal install | Restart the desktop app and start a new session, using the same system user. |
 | The same tools appear twice | An older or manual connection is still active. Check where it came from, then turn off the duplicate. |
-| Sign-in failed | Open the patsnap-rd connector in your client, click **Connect** or **Authenticate** again, and finish signing in from the browser. |
+| Sign-in failed | Open the patsnap-engineering connector in your client, click **Connect** or **Authenticate** again, and finish signing in from the browser. |
 | A skill is missing | Check that the plugin is enabled, update the marketplace and the plugin, then start a new chat. |
 | The problem description is rejected | Check the current tool’s input requirements and preserve essential constraints when shortening the text. |
 | A run stops partway through | Ask your AI to continue the same run. Starting a new one uses more credits. |
@@ -334,4 +337,4 @@ TRIZ grew out of studying large numbers of patents. The main finding is that pro
 
 ---
 
-<p align="center">If the Patsnap R&D Plugin helps your work, please star this repository.</p>
+<p align="center">If the Patsnap Engineering Plugin helps your work, please star this repository.</p>
