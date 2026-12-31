@@ -1,9 +1,9 @@
 ---
-name: engineering-cost-reduction-case-search
+name: engineering-cost-case-search
 description: "按功能、零部件或现有设计检索研发降本案例，比较优化前后的结构、材料和工艺，说明来源与适用边界。适合寻找已有做法，不生成新方案或核定实际节省金额。"
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
-  display_name: 研发降本案例库
+  display_name: "研发降本案例库"
   display_description: "按功能、零部件或现有设计检索研发降本案例，比较优化前后的结构、材料和工艺，说明来源与适用边界。适合寻找已有做法，不生成新方案或核定实际节省金额。"
 ---
 

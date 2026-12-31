@@ -16,7 +16,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.4--cn-0A5BFF" alt="版本 v1.1.4-cn"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.5--cn-0A5BFF" alt="版本 v1.1.5-cn"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/engineering-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -217,7 +217,7 @@ claude plugin uninstall patsnap-engineering-plugin@patsnap-engineering-plugins
 
 | 任务 | Skill | 提问示例 | 获得的结果 |
 |-|-|-|-|
-| 了解同类零部件的降本方法 | `engineering-cost-reduction-case-search` | *为压缩机底板找降本案例，它负责承载机组并隔离振动。* | 优化前后的结构、材料和工艺对比，可按行业、产品品类或降本方法筛选 |
+| 了解同类零部件的降本方法 | `engineering-cost-case-search` | *为压缩机底板找降本案例，它负责承载机组并隔离振动。* | 优化前后的结构、材料和工艺对比，可按行业、产品品类或降本方法筛选 |
 | 借鉴其他行业的解决方法 | `engineering-triz-case-search` | *找重型旋转设备支撑平台隔离振动的 TRIZ 案例。* | TRIZ 案例，以及可借鉴的内容和仍需验证的内容 |
 | 降低产品或零部件成本 | `engineering-cost-reduction` | *用 DeepCost 降低风机装配成本，保留风量和使用寿命。* | 减少零件、简化装配或改进工艺的候选方案 |
 | 解决技术难题，同时兼顾其他性能 | `engineering-triz-concept-generation` | *用 TRIZ 比较防止扫地机器人滚刷轴端卷入长发的方案。* | 可供比较的候选方案，选定后可查看完整详情 |

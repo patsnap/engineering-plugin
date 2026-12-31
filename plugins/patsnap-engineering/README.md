@@ -9,7 +9,7 @@
 ## 五项技能
 
 - [产品降本](skills/engineering-cost-reduction/SKILL.md)
-- [降本案例检索](skills/engineering-cost-reduction-case-search/SKILL.md)
+- [降本案例检索](skills/engineering-cost-case-search/SKILL.md)
 - [工程可行性评估](skills/engineering-feasibility-assessment/SKILL.md)
 - [TRIZ 案例检索](skills/engineering-triz-case-search/SKILL.md)
 - [TRIZ 创新方案生成](skills/engineering-triz-concept-generation/SKILL.md)

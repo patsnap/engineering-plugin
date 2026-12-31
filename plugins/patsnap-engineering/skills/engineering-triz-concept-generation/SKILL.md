@@ -1,7 +1,7 @@
 ---
 name: engineering-triz-concept-generation
 description: "分析工程矛盾和因果链，检索专利证据，生成并比较 TRIZ 创新方案。"
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "TRIZ 创新方案生成"
   display_description: "分析工程矛盾和因果链，检索专利证据，生成并比较 TRIZ 创新方案。"

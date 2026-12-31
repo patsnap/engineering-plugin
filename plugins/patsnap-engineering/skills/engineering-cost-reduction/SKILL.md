@@ -1,7 +1,7 @@
 ---
 name: engineering-cost-reduction
 description: "根据产品描述或 BOM 建立成本基线，比较降本方案，评估收益与风险并生成报告。"
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "DeepCost 产品降本"
   display_description: "根据产品描述或 BOM 建立成本基线，比较降本方案，评估收益与风险并生成报告。"

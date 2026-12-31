@@ -1,7 +1,7 @@
 ---
 name: engineering-feasibility-assessment
 description: "核查已有方案能否达到目标，生成工程可行性报告并提出待验证的优化建议。"
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "工程可行性分析"
   display_description: "核查已有方案能否达到目标，生成工程可行性报告并提出待验证的优化建议。"

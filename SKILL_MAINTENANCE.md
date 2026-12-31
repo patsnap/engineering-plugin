@@ -57,7 +57,7 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 | Skill | 必需工具 |
 |---|---|
-| `engineering-cost-reduction-case-search` | `search_cost_cases`, `render_cost_cases` |
+| `engineering-cost-case-search` | `search_cost_cases`, `render_cost_cases` |
 | `engineering-triz-case-search` | `list_triz_search_terms`, `search_triz_case` |
 | `engineering-triz-concept-generation` | `analyze_components`、`analyze_causal_chain`、`search_solution_evidence`、`generate_concept_solutions`、`generate_solution_detail`、`read_export_image` |
 | `engineering-cost-reduction` | `upload_file`、`map_component_costs`、`standardize_bom`、`three_dimensional_cross_industry_benchmark`、`three_dimensional_extreme_subtraction`、`three_dimensional_function_search`、`three_dimensional_system_architecture_reconstruction`、`three_dimensional_material_selection`、`three_dimensional_manufacturing_process_selection`、`three_dimensional_fastening_process_selection`、`triz_analyze_trimming`、`triz_retrieve_patents`、`triz_generate_solutions`、`value_engineering`、`first_principles`、`evaluate_solutions`、`generate_report`、`generate_solution_image` |
@@ -86,7 +86,7 @@ Skill 中保留三类内容：
 - 同一规则在一个 Skill 中尽量只维护一处；主流程保留调用目的，细节通过链接引用。
 - 不为统一目录而给所有 Skill 建立相同文件，也不要求执行时先读全部参考资料。
 
-例如，[研发降本案例库](plugins/patsnap-engineering/skills/engineering-cost-reduction-case-search/SKILL.md)将检索和展示规则放在主流程中；较长的规则按需独立保存。
+例如，[研发降本案例库](plugins/patsnap-engineering/skills/engineering-cost-case-search/SKILL.md)将检索和展示规则放在主流程中；较长的规则按需独立保存。
 
 ## 新增、删除与整理
 
@@ -208,7 +208,7 @@ claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --s
 
 分别验证五个流程：
 
-> 使用 engineering-cost-reduction-case-search，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
+> 使用 engineering-cost-case-search，为我提供的零部件和功能寻找可借鉴的降本案例，比较优化前后的设计并保留来源。
 
 > 使用 engineering-triz-concept-generation 比较创新方案，等我选定后再展开详情。
 
@@ -239,7 +239,7 @@ claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --s
 验证 `release-cn` 的发布提交后，在仓库根目录从对应标签生成单插件包和豆包专用包。
 
 ```bash
-tag=v1.1.4-cn
+tag=v1.1.5-cn
 mkdir -p dist
 git archive --format=zip -o "dist/patsnap-engineering-$tag.zip" "$tag:plugins/patsnap-engineering"
 unzip -t "dist/patsnap-engineering-$tag.zip"
@@ -250,4 +250,4 @@ unzip -t "$doubao"
 shasum -a 256 "$doubao"
 ```
 
-为 `v1.1.4-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用完整仓库压缩包，README 指向 release-cn 分支，固定版本可使用对应标签。与 `v1.1.4-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。
+为 `v1.1.5-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用完整仓库压缩包，README 指向 release-cn 分支，固定版本可使用对应标签。与 `v1.1.5-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。

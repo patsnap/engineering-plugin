@@ -1,9 +1,9 @@
 ---
 name: engineering-triz-case-search
 description: "按技术矛盾、功能关系、技术功效、科学效应或关键词检索跨领域专利案例，说明 TRIZ 解法、可迁移机制与适用边界。适合查找已有案例，不生成新方案或提供法律意见。"
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
-  display_name: TRIZ 案例库
+  display_name: "TRIZ 案例库"
   display_description: "按技术矛盾、功能关系、技术功效、科学效应或关键词检索跨领域专利案例，说明 TRIZ 解法、可迁移机制与适用边界。适合查找已有案例，不生成新方案或提供法律意见。"
 ---
 
