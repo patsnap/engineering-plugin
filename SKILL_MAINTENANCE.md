@@ -34,7 +34,7 @@ Use `agents/openai.yaml` for business display names in the branch language. The 
 
 ## Language editions and deliverables
 
-Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap Engineering Plugins** and the plugin is **Patsnap Engineering Plugin**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
+Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap Engineering Plugins** and the plugin is **Patsnap Value Engineering Plugin**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
 
 Use `main` for English and `release-cn` for Chinese. Explicit output-language requests take precedence. Localize dialogue, authored prose, headings, template labels, chart legends, accessibility strings, and the HTML `lang`. Determine search languages and jurisdictions independently. Preserve original evidence, terms, and source locations, and label translations. Keep native UI labels and accepted aliases where needed to follow actual client menus or use existing configurations. Keep the service's required locale header independent of authored output.
 
@@ -50,7 +50,7 @@ Before release, compare both endpoints with the table below. Check schemas, visi
 | `engineering-triz-case-search` | `list_triz_search_terms`, `search_triz_case` |
 | `engineering-triz-concept-generation` | `analyze_components`, `analyze_causal_chain`, `search_solution_evidence`, `generate_concept_solutions`, `generate_solution_detail`, `read_export_image` |
 | `engineering-cost-reduction` | `upload_file`, `map_component_costs`, `standardize_bom`, `three_dimensional_cross_industry_benchmark`, `three_dimensional_extreme_subtraction`, `three_dimensional_function_search`, `three_dimensional_system_architecture_reconstruction`, `three_dimensional_material_selection`, `three_dimensional_manufacturing_process_selection`, `three_dimensional_fastening_process_selection`, `triz_analyze_trimming`, `triz_retrieve_patents`, `triz_generate_solutions`, `value_engineering`, `first_principles`, `evaluate_solutions`, `generate_report`, `generate_solution_image` |
-| `engineering-feasibility-assessment` | `decompose_engineering_problem`, `assess_solution_feasibility`, `search_patent`, `search_literature`, `build_patent_boolean_query`, `web_search`, `generate_feasibility_report`, `generate_optimized_solution` |
+| `engineering-feasibility-assessment` | `decompose_engineering_problem`, `assess_solution_feasibility`, `search_patent`, `search_literature`, `build_patent_boolean_query`, `generate_feasibility_report`, `generate_optimized_solution` |
 
 ## Document tool use
 
@@ -99,7 +99,7 @@ Use skill validation tools where available and run `git diff --check`. Match che
 
 1. Switch the local clone to `main`. Open **Plugins → Add → Add a marketplace**.
 2. In **Source**, enter the absolute path to the repository root containing `.agents/plugins/marketplace.json`. Use `main` in **Git ref** to match the checkout.
-3. Click **Add marketplace**, select **Patsnap Engineering Plugins**, and install **Patsnap Engineering**.
+3. Click **Add marketplace**, select **Patsnap Engineering Plugins**, and install **Patsnap Value Engineering Plugin**.
 4. Follow connection prompts and start a new chat.
 
 CLI equivalent:
@@ -150,7 +150,7 @@ Open **Claude desktop → Code** as the same system user. Start a local project 
 
 > Use engineering-triz-case-search to find cross-industry cases for my technical contradiction. Explain the actual search criteria, transferable mechanisms, and applicability limits.
 
-Check actual tool parameters and source traceability. Distinguish returned count from corpus-wide results. Verify that the selected concept and its evidence are preserved. Include sources, dates, and viewed scope for supplementary web material.
+Check actual tool parameters and source traceability. Distinguish returned count from corpus-wide results. Verify that the selected concept and its evidence are preserved.
 
 For marketplace issues, verify the repository root or SSH access and branch publication. If skills are missing, verify the manifest and enabled status, refresh the marketplace, and start a new chat or restart the client. For connection failures, check the actual configured service and network access.
 
@@ -158,7 +158,7 @@ For marketplace issues, verify the repository root or SSH access and branch publ
 
 ### Directory submission
 
-- Use **Patsnap Engineering Plugin** for Claude and **Patsnap Engineering** for ChatGPT. Submit **Patsnap Value Engineering Connector** separately. Use the tags Engineering Innovation, Product Cost Reduction and Engineering Cases.
+- Use **Patsnap Value Engineering Plugin** for Claude and ChatGPT. Submit **Patsnap Value Engineering Connector** separately. Use the tags Engineering Innovation, Product Cost Reduction and Engineering Cases.
 - Select `Productivity` for ChatGPT, `Productivity` and `Data & analytics` for Claude, and `R&D-Innovation` for the Open marketplace. Use `#0A3DFF` in light mode and `#0FCC7A` in dark mode for ChatGPT.
 - Copy the three examples in order from the Codex manifest’s `defaultPrompt`. Check the 512×512 light and dark icons, installation screenshots and reviewer account before submission.
 
@@ -167,11 +167,11 @@ For marketplace issues, verify the repository root or SSH access and branch publ
 After testing the release commit on `main`, build the single-plugin archive from its matching tag at the repository root.
 
 ```bash
-tag=v1.1.3-en
+tag=v1.1.4-en
 mkdir -p dist
 git archive --format=zip -o "dist/patsnap-engineering-$tag.zip" "$tag:plugins/patsnap-engineering"
 unzip -t "dist/patsnap-engineering-$tag.zip"
 shasum -a 256 "dist/patsnap-engineering-$tag.zip"
 ```
 
-Create the GitHub Release for `v1.1.3-en` and attach the single-plugin ZIP. WorkBuddy needs the full repository archive generated by GitHub for that tag. Coordinate with `v1.1.3-cn`, verify every README download and test a clean install before announcing the release.
+Create the GitHub Release for `v1.1.4-en` and attach the single-plugin ZIP. WorkBuddy needs the full repository archive generated by GitHub for that tag. Coordinate with `v1.1.4-cn`, verify every README download and test a clean install before announcing the release.

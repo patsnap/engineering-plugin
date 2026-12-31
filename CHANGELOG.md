@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 (unreleased)
+
+- Renamed the plugin to Patsnap Value Engineering Plugin. The plugin ID and connection URL remain unchanged.
+- Feasibility assessments now search only patents and academic literature. Web search has been removed from the workflow.
+- Added OAuth dynamic client registration settings for OpenAI. Follow the sign-in and authorization prompts when you first connect.
+
 ## 1.1.3 (unreleased)
 
 - Renamed the MCP connector to Patsnap Value Engineering Connector. Existing connection settings still work.

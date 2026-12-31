@@ -5,7 +5,7 @@
   <img src="assets/logo-light.svg" alt="Patsnap" height="48">
 </picture>
 
-# Patsnap Engineering Plugin
+# Patsnap Value Engineering Plugin
 
 ### R&D and value engineering
 
@@ -19,7 +19,7 @@ Includes five guided skills and the Patsnap Value Engineering Connector, with no
 
 <p>
   <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.3-0A5BFF" alt="Version 1.1.3"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.4-0A5BFF" alt="Version 1.1.4"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
   <a href="https://github.com/patsnap/engineering-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-Chinese-555" alt="Chinese documentation"></a>
 </p>
@@ -33,7 +33,7 @@ Includes five guided skills and the Patsnap Value Engineering Connector, with no
 **Quickest way to install:** open Claude Code or Codex and paste this:
 
 ```
-Install the Patsnap Engineering Plugin from https://github.com/patsnap/engineering-plugin, then help me sign in to Patsnap.
+Install the Patsnap Value Engineering Plugin from https://github.com/patsnap/engineering-plugin, then help me sign in to Patsnap.
 ```
 
 You need a Patsnap account. New accounts get 10,000 free credits for 14 days, no credit card needed. For other ways to install, see [Installation](#installation).
@@ -122,7 +122,7 @@ Name a part and what it has to do, then compare designs before and after the cha
 
 **Upgrading from the previous ID?** Disable `patsnap-rd-plugin`, remove the old `patsnap-rd-plugins` marketplace and add the marketplace again as described below. Disable any duplicate manual `patsnap-rd` connection.
 
-The quickest way is to [paste one prompt](#patsnap-engineering-plugin) and let your AI install it. To do it yourself, follow the steps for your client.
+The quickest way is to [paste one prompt](#patsnap-value-engineering-plugin) and let your AI install it. To do it yourself, follow the steps for your client.
 
 ### Before you start
 
@@ -154,7 +154,7 @@ Works in the Codex app, the Codex CLI and Codex mode in the ChatGPT desktop app.
 
 1. Open **Plugins → Add → Add a marketplace**.
 2. Enter `patsnap/engineering-plugin` as the **Source**, leave **Git ref** and **Sparse paths** blank, and click **Add marketplace**.
-3. Open **Patsnap Engineering Plugins**, select **Patsnap Engineering** and click **Install**.
+3. Open **Patsnap Engineering Plugins**, select **Patsnap Value Engineering Plugin** and click **Install**.
 
 **In the terminal**
 
@@ -235,7 +235,7 @@ For TRIZ, select a concept to explore its details. For cost reduction, confirm t
 | TRIZ trimming | `triz_analyze_trimming`, `triz_retrieve_patents`, `triz_generate_solutions` |
 | Cost analysis and reporting | `value_engineering`, `first_principles`, `evaluate_solutions`, `generate_report`, `generate_solution_image` |
 | Engineering feasibility | `decompose_engineering_problem`, `assess_solution_feasibility`, `generate_feasibility_report`, `generate_optimized_solution` |
-| Supporting evidence | `search_patent`, `search_literature`, `build_patent_boolean_query`, `web_search` |
+| Supporting evidence | `search_patent`, `search_literature`, `build_patent_boolean_query` |
 | Cost reduction cases | `search_cost_cases`, `render_cost_cases` |
 | TRIZ cases | `search_triz_case`, `list_triz_search_terms` |
 
@@ -337,4 +337,4 @@ TRIZ grew out of studying large numbers of patents. The main finding is that pro
 
 ---
 
-<p align="center">If the Patsnap Engineering Plugin helps your work, please star this repository.</p>
+<p align="center">If the Patsnap Value Engineering Plugin helps your work, please star this repository.</p>

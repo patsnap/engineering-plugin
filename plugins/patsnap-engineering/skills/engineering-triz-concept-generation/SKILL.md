@@ -12,7 +12,7 @@ metadata:
 
 **Use this Skill as the workflow guide.** Once loaded, skip the MCP `readme` tool, even if it is visible or recommended at startup or on resume. If context is lost, reload this local SKILL.md. Check the current business tool schemas for parameters and respect permissions and confirmation steps.
 
-**Retrieval scope.** Use only user-provided material and this plugin’s MCP tools for business searches and evidence by default. Use host search, a browser, other MCP servers or third-party sources only when the user explicitly requests outside sources. Stay within the requested scope and identify those sources separately. If a tool is unavailable, a call fails or evidence is insufficient, explain the gap and continue where possible with existing material. Never switch to outside search automatically.
+**Retrieval scope.** Use only user-provided material and this plugin’s MCP tools for business searches and evidence by default. Use other MCP servers or specified specialist databases only when the user explicitly requests outside sources. Stay within the requested scope and identify those sources separately. If a tool is unavailable, a call fails or evidence is insufficient, explain the gap and continue where possible with existing material. Never switch to outside search automatically.
 
 Share only approved, redacted material. Preserve sources and user edits. If a call fails, report the step and sanitized error, check authorization and resume from the last valid result. Never restart a billable workflow automatically.
 

@@ -12,7 +12,7 @@ metadata:
 
 **Use this Skill as the workflow guide.** Once loaded, skip the MCP `readme` tool, even if it is visible or recommended at startup or on resume. If context is lost, reload this local SKILL.md. Check the current business tool schemas for parameters and respect permissions and confirmation steps.
 
-**Retrieval scope.** Use only user-provided material and this plugin’s MCP tools for business searches and evidence by default. Use host search, a browser, other MCP servers or third-party sources only when the user explicitly requests outside sources. Stay within the requested scope and identify those sources separately. If a tool is unavailable, a call fails or evidence is insufficient, explain the gap and continue where possible with existing material. Never switch to outside search automatically.
+**Retrieval scope.** Use only user-provided material and this plugin’s MCP tools for business searches and evidence by default. Use other MCP servers or specified specialist databases only when the user explicitly requests outside sources. Stay within the requested scope and identify those sources separately. If a tool is unavailable, a call fails or evidence is insufficient, explain the gap and continue where possible with existing material. Never switch to outside search automatically.
 
 Share only approved, redacted material. Preserve sources and user edits. If a call fails, report the step and sanitized error, check authorization and resume from the last valid result. Never restart a billable workflow automatically.
 
@@ -95,25 +95,24 @@ Do not invent company, date, jurisdiction, IPC or candidate-design constraints. 
 
 ## 4. Explain the search plan and retrieve in rounds
 
-Check that the tools below belong to this plugin’s MCP connection. Here `web_search` means the plugin’s public web search. If it is missing or the user prohibits web access, plan zero web searches. Do not substitute a host tool with the same name. Apply the retrieval scope above to every round, retry and change of source.
+Use only the patent and literature search tools below for initial searches, follow-ups and retries. If a tool is unavailable, disclose the gap and continue with existing evidence without switching to another search service.
 
 | Tool | Main purpose |
 | --- | --- |
 | `search_patent` | Patent precedents for structures, mechanisms and implementations |
 | `search_literature` | Quantitative relationships, experimental results and applicability conditions |
-| `web_search` | Manufacturer information, official standards entry points and primary engineering material |
 | `build_patent_boolean_query` | Construct a patent Boolean query reference when needed; it does not retrieve patents |
 
 Before searching, briefly show the verification question, keywords or natural-language query, selected tool, planned count and follow-up trigger. Map each question to a query, existing evidence or an applicable first-principles calculation, explaining when retrieval is unnecessary. Stop after this plan if that is all the user requested; otherwise continue the requested analysis.
 
 For a multi-source task, the following candidate allocation can be adapted to the actual questions:
 
-| Round | Patent searches | Literature searches | Web searches | Purpose |
-| --- | --- | --- | --- | --- |
-| Initial | 3 | 3 | 2 | Group the actual questions to obtain initial evidence; eight searches in this example |
-| Follow-up if needed | Up to 3 | Up to 3 | Up to 1 | Address remaining gaps or conflicts, at most seven more |
+| Round | Patent searches | Literature searches | Purpose |
+| --- | --- | --- | --- |
+| Initial | 3 | 3 | Group the actual questions to obtain initial evidence; six searches in this example |
+| Follow-up if needed | Up to 3 | Up to 3 | Address remaining gaps or conflicts, at most six more |
 
-This allocation of up to 15 searches is an example, not a minimum or a completion criterion. The default cumulative limit for one assessment task is 20 actual search calls; honor a lower user limit, and do not raise the total without an explicit user adjustment. Count `search_patent`, `search_literature`, `web_search` and any outside searches explicitly requested by the user together, including failures, retries, pagination and dispatched in-flight calls. Continuing the task, changing tools or starting a follow-up round does not reset the count. Boolean construction is normally optional, zero or one call; count it separately from retrieval, as with decomposition, assessment, report and other non-search calls.
+This allocation of up to 12 searches is an example, not a minimum or a completion criterion. The default cumulative limit for one assessment task is 20 actual search calls; honor a lower user limit, and do not raise the total without an explicit user adjustment. Count `search_patent` and `search_literature` together, including failures, retries, pagination and dispatched in-flight calls. Continuing the task, changing tools or starting a follow-up round does not reset the count. Boolean construction is normally optional, zero or one call; count it separately from retrieval, as with decomposition, assessment, report and other non-search calls.
 
 Early stopping must satisfy the per-question audit rules below. A closed-form calculation, sufficient supplied material or an explicit restriction on external retrieval may require no searches. Do not require a separate search for every question or force every tool category to be used. Multiple documents returned by one request are one call; query revisions, pagination and repeated requests are separate attempts. Check the remaining budget before dispatch, including concurrent batches. Stop retrieval at the limit and deliver the findings and unresolved questions rather than exceeding the budget to fill coverage.
 
@@ -123,7 +122,6 @@ Build arguments from the current tool schemas and preserve these requirements:
 - Literature search: natural-language questions belong in `semantic_query`; terms, methods and materials in `keywords`; author, institution, date and citation constraints in `filters`. Usually use three to eight keyword items, not sentences or a comma-joined string in place of an array.
 - A selected `semantic`, `keyword` or `filter` strategy requires its corresponding argument; omit parameters for unselected strategies. Pass `filters` as an object, not serialized JSON text.
 - Use patent Boolean retrieval for an explicit requirement or a genuinely necessary field combination. Preserve the user's complete intent in the builder's `text`; use an already executable query directly. Pass the returned `data.boolean_query` intact into patent search with exactly `["boolean"]`. Do not mix other strategy parameters, parse the reference or rewrite it.
-- Prefer primary web sources. Use time ranges, domains and content options only when needed and exposed by the schema. Do not claim to have read full text that was not returned, or treat promotional claims as measured performance.
 
 After each round and before formal assessment, audit evidence coverage for every original question. Record the question, supporting or contradicting source IDs or calculations, applicable conditions, support level, remaining gaps and next action. Distinguish sufficient support, sufficient counterevidence, partial support and no effective evidence. These levels describe support for that question's claim, not validation of the entire proposal. Audit original questions rather than substituting question groups or total source counts.
 

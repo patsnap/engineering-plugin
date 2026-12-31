@@ -1,4 +1,4 @@
-# Patsnap Engineering Plugin
+# Patsnap Value Engineering Plugin
 
 This branch ships the English edition. See [installation](README.md#installation) and [local testing](SKILL_MAINTENANCE.md#local-installation). Install only one edition of `patsnap-engineering-plugin` from `patsnap-engineering-plugins`.
 

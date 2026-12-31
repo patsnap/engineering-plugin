@@ -1,6 +1,6 @@
 {
   "name": "patsnap-engineering-plugin",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Explore new design concepts, assess feasibility and reduce product costs with TRIZ, DFMA, patent insights and engineering case studies.",
   "author": {
     "name": "Patsnap"
@@ -8,11 +8,11 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Patsnap Engineering",
+    "displayName": "Patsnap Value Engineering Plugin",
     "shortDescription": "R&D and value engineering",
     "developerName": "Patsnap",
     "category": "Productivity",
-    "longDescription": "Patsnap Engineering helps engineering and R&D teams solve technical problems, develop better designs and reduce product costs, using patent data, engineering analysis and case studies.\n\nWhat you can do\n• Research the problem: search patents, scientific literature and the public web\n• Learn from existing solutions: find TRIZ case studies from other industries and compare designs before and after cost reduction\n• Develop design concepts: analyze root causes, identify technical contradictions and compare TRIZ concepts with related patent evidence\n• Assess feasibility: check assumptions and calculations against performance targets, and get a report with suggested improvements\n• Reduce product costs: build a cost baseline from a product description, drawing or bill of materials (BOM), then use DeepCost to compare savings and risks\n\nIncludes five guided skills and the Patsnap Value Engineering Connector, with no separate connector setup needed.\n\nSign in with your Patsnap account. Tool calls may use credits. Remove sensitive data before sharing files. Treat results as a starting point for engineering review.",
+    "longDescription": "Patsnap Value Engineering Plugin helps engineering and R&D teams solve technical problems, develop better designs and reduce product costs, using patent data, engineering analysis and case studies.\n\nWhat you can do\n• Research the problem: search patents and scientific literature\n• Learn from existing solutions: find TRIZ case studies from other industries and compare designs before and after cost reduction\n• Develop design concepts: analyze root causes, identify technical contradictions and compare TRIZ concepts with related patent evidence\n• Assess feasibility: check assumptions and calculations against performance targets, and get a report with suggested improvements\n• Reduce product costs: build a cost baseline from a product description, drawing or bill of materials (BOM), then use DeepCost to compare savings and risks\n\nIncludes five guided skills and the Patsnap Value Engineering Connector, with no separate connector setup needed.\n\nSign in with your Patsnap account. Tool calls may use credits. Remove sensitive data before sharing files. Treat results as a starting point for engineering review.",
     "defaultPrompt": [
       "Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.",
       "Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment.",

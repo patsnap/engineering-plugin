@@ -1,13 +1,13 @@
 {
   "name": "patsnap-engineering-plugin",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Explore new design concepts, assess feasibility and reduce product costs with TRIZ, DFMA, patent insights and engineering case studies.",
   "author": {
     "name": "Patsnap"
   },
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "displayName": "Patsnap Engineering Plugin",
+  "displayName": "Patsnap Value Engineering Plugin",
   "keywords": [
     "TRIZ",
     "DFMA",
@@ -35,7 +35,7 @@
     "DeepCost",
     "BOM"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://open.patsnap.com/marketplace/mcp-servers/patsnap-rd-engineering-innovation",
   "documentationUrl": "https://github.com/patsnap/engineering-plugin#readme",
   "supportUrl": "https://help.patsnap.com/hc/en-us",
