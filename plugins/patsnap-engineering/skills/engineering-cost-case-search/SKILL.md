@@ -1,11 +1,10 @@
 ---
-name: engineering-cost-reduction-case-search
+name: engineering-cost-case-search
 description: "Find existing cost reduction cases by function, component or current design. Compare structures, materials and processes before and after. Use for precedents, not new concept generation or verified cost estimates."
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "Cost Reduction Case Library"
   display_description: "Find existing cost reduction cases by function, component or current design. Compare structures, materials and processes before and after. Use for precedents, not new concept generation or verified cost estimates."
-  icon: ../../com.doubao/assets/icon.png
 ---
 
 # Cost Reduction Case Library

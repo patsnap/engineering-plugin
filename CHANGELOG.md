@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5 (unreleased)
+
+- Shortened the Cost Reduction Case Library skill ID to `engineering-cost-case-search`. Update direct references in scripts and saved prompts after upgrading. MCP tool names are unchanged.
+- Standardized YAML quoting and removed image references from skill metadata. Plugin and connector icons remain available.
+
 ## 1.1.4 (unreleased)
 
 - Renamed the plugin to Patsnap Value Engineering Plugin. The plugin ID and connection URL remain unchanged.

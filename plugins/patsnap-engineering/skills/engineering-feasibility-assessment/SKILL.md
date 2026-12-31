@@ -1,11 +1,10 @@
 ---
 name: engineering-feasibility-assessment
 description: "Use when there is an existing design to check against specific targets. Assess assumptions and calculations, identify risks and suggest validation steps. Do not use to generate new concepts from scratch."
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "Engineering Feasibility"
   display_description: "Use when there is an existing design to check against specific targets. Assess assumptions and calculations, identify risks and suggest validation steps. Do not use to generate new concepts from scratch."
-  icon: ../../com.doubao/assets/icon.png
 ---
 
 # Engineering Feasibility

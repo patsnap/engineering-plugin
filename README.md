@@ -19,7 +19,7 @@ Includes five guided skills and the Patsnap Value Engineering Connector, with no
 
 <p>
   <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.4-0A5BFF" alt="Version 1.1.4"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.5-0A5BFF" alt="Version 1.1.5"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
   <a href="https://github.com/patsnap/engineering-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-Chinese-555" alt="Chinese documentation"></a>
 </p>
@@ -213,7 +213,7 @@ Describe the task in your own words and your AI picks the skill. You can also na
 
 | I want to… | Skill | Try this | You get |
 |-|-|-|-|
-| See how similar parts were made cheaper | `engineering-cost-reduction-case-search` | *Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.* | Structure, materials and processes before and after. You can filter by industry, product category or method |
+| See how similar parts were made cheaper | `engineering-cost-case-search` | *Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.* | Structure, materials and processes before and after. You can filter by industry, product category or method |
 | See how other industries solved a similar problem | `engineering-triz-case-search` | *Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment.* | TRIZ cases, with what may transfer and what still needs testing |
 | Reduce the cost of a product or part | `engineering-cost-reduction` | *Use DeepCost to reduce fan assembly costs while preserving airflow and service life.* | Concepts for fewer parts, simpler assembly or a different process |
 | Solve a technical problem without giving something else up | `engineering-triz-concept-generation` | *Compare TRIZ concepts for keeping long hair out of a robot vacuum roller shaft.* | Concepts to compare, then full details for the one you choose |

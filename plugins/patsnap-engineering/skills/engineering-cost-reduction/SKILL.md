@@ -1,11 +1,10 @@
 ---
 name: engineering-cost-reduction
 description: "Use when an engineer wants to reduce the cost of a product or part. Build a cost baseline from a product description, drawing or BOM, compare options and report savings and risks. Do not use to look up existing cost reduction cases."
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "DeepCost Product Cost Reduction"
   display_description: "Use when an engineer wants to reduce the cost of a product or part. Build a cost baseline from a product description, drawing or BOM, compare options and report savings and risks. Do not use to look up existing cost reduction cases."
-  icon: ../../com.doubao/assets/icon.png
 ---
 
 # DeepCost Product Cost Reduction

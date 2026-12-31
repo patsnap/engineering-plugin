@@ -1,11 +1,10 @@
 ---
 name: engineering-triz-concept-generation
 description: "Use when a technical problem needs new design ideas. Trace causes, retrieve patent evidence and compare TRIZ concepts. Do not use to check an existing design or look up existing cases."
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "TRIZ Concept Generation"
   display_description: "Use when a technical problem needs new design ideas. Trace causes, retrieve patent evidence and compare TRIZ concepts. Do not use to check an existing design or look up existing cases."
-  icon: ../../com.doubao/assets/icon.png
 ---
 
 # TRIZ Concept Generation

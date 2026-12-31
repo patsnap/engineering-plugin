@@ -1,11 +1,10 @@
 ---
 name: engineering-triz-case-search
 description: "Find cross-industry patent cases by technical contradiction, function, effect or keyword. Explain transferable TRIZ mechanisms and their limits. Use for precedents, not new concept generation or legal opinions."
-license: Apache-2.0
+license: "Apache-2.0"
 metadata:
   display_name: "TRIZ Case Library"
   display_description: "Find cross-industry patent cases by technical contradiction, function, effect or keyword. Explain transferable TRIZ mechanisms and their limits. Use for precedents, not new concept generation or legal opinions."
-  icon: ../../com.doubao/assets/icon.png
 ---
 
 # TRIZ Case Library

@@ -9,7 +9,7 @@ Enable the plugin in your client and sign in with your Patsnap account when prom
 ## Five skills
 
 - [Product cost reduction](skills/engineering-cost-reduction/SKILL.md)
-- [Cost reduction case search](skills/engineering-cost-reduction-case-search/SKILL.md)
+- [Cost reduction case search](skills/engineering-cost-case-search/SKILL.md)
 - [Engineering feasibility assessment](skills/engineering-feasibility-assessment/SKILL.md)
 - [TRIZ case search](skills/engineering-triz-case-search/SKILL.md)
 - [TRIZ concept generation](skills/engineering-triz-concept-generation/SKILL.md)
