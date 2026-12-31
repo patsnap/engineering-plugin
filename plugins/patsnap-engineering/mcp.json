@@ -4,6 +4,10 @@
     "patsnap-engineering": {
       "type": "streamable-http",
       "url": "https://connect.patsnap.com/cfbe24/logic-mcp",
+      "headers": {
+        "X-Patsnap-Plugin-Id": "patsnap-rd-plugin",
+        "X-Patsnap-Plugin-Version": "1.1.5"
+      },
       "extensions": {
         "com.openai": {
           "auth": {
