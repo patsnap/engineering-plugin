@@ -5,7 +5,7 @@
   <img src="assets/logo-light.svg" alt="Patsnap" height="48">
 </picture>
 
-# Patsnap Value Engineering Plugin
+# Patsnap Value Engineering
 
 ### R&D and value engineering
 
@@ -33,7 +33,7 @@ Includes five guided skills and the Patsnap Value Engineering Connector, with no
 **Quickest way to install:** open Claude Code or Codex and paste this:
 
 ```
-Install the Patsnap Value Engineering Plugin from https://github.com/patsnap/engineering-plugin, then help me sign in to Patsnap.
+Install Patsnap Value Engineering from https://github.com/patsnap/engineering-plugin, then help me sign in to Patsnap.
 ```
 
 You need a Patsnap account. New accounts get 10,000 free credits for 14 days, no credit card needed. For other ways to install, see [Installation](#installation).
@@ -122,7 +122,7 @@ Name a part and what it has to do, then compare designs before and after the cha
 
 **Upgrading from the previous ID?** Disable `patsnap-rd-plugin`, remove the old `patsnap-rd-plugins` marketplace and add the marketplace again as described below. Disable any duplicate manual `patsnap-rd` connection.
 
-The quickest way is to [paste one prompt](#patsnap-value-engineering-plugin) and let your AI install it. To do it yourself, follow the steps for your client.
+The quickest way is to [paste one prompt](#patsnap-value-engineering) and let your AI install it. To do it yourself, follow the steps for your client.
 
 ### Before you start
 
@@ -154,7 +154,7 @@ Works in the Codex app, the Codex CLI and Codex mode in the ChatGPT desktop app.
 
 1. Open **Plugins → Add → Add a marketplace**.
 2. Enter `patsnap/engineering-plugin` as the **Source**, leave **Git ref** and **Sparse paths** blank, and click **Add marketplace**.
-3. Open **Patsnap Engineering Plugins**, select **Patsnap Value Engineering Plugin** and click **Install**.
+3. Open **Patsnap Engineering Plugins**, select **Patsnap Value Engineering** and click **Install**.
 
 **In the terminal**
 
@@ -219,7 +219,9 @@ Describe the task in your own words and your AI picks the skill. You can also na
 | Solve a technical problem without giving something else up | `engineering-triz-concept-generation` | *Compare TRIZ concepts for keeping long hair out of a robot vacuum roller shaft.* | Concepts to compare, then full details for the one you choose |
 | Assess an existing proposal | `engineering-feasibility-assessment` | *Assess whether a 300 W heater can heat 1 kg of water from 20 °C to 60 °C in five minutes.* | Calculations, constraints and a feasibility verdict |
 
-For TRIZ, select a concept to explore its details. For cost reduction, confirm the cost baseline first. Both case libraries show the search criteria.
+For new TRIZ concepts, first check the component model. After you confirm it, the plugin traces causes and asks you to choose the key problems. It then searches patent evidence and compares designs. Select a concept for details. To skip the analysis, explicitly ask for concepts directly.
+
+For cost reduction, confirm the cost baseline first. Both case libraries show the search criteria.
 
 <details>
 <summary><b>36 engineering tools</b></summary>
@@ -337,4 +339,4 @@ TRIZ grew out of studying large numbers of patents. The main finding is that pro
 
 ---
 
-<p align="center">If the Patsnap Value Engineering Plugin helps your work, please star this repository.</p>
+<p align="center">If Patsnap Value Engineering helps your work, please star this repository.</p>

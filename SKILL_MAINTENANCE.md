@@ -34,7 +34,7 @@ Use `agents/openai.yaml` for business display names in the branch language. The 
 
 ## Language editions and deliverables
 
-Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap Engineering Plugins** and the plugin is **Patsnap Value Engineering Plugin**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
+Use 智慧芽 in Chinese and Patsnap in English, including for authored report branding. The English marketplace is **Patsnap Engineering Plugins** and the plugin is **Patsnap Value Engineering**. The publisher is **Patsnap**. Keep plugin IDs, directory names, tool names, and protocol fields such as `APP_ID`. Use verified service URLs for each branch.
 
 Use `main` for English and `release-cn` for Chinese. Explicit output-language requests take precedence. Localize dialogue, authored prose, headings, template labels, chart legends, accessibility strings, and the HTML `lang`. Determine search languages and jurisdictions independently. Preserve original evidence, terms, and source locations, and label translations. Keep native UI labels and accepted aliases where needed to follow actual client menus or use existing configurations. Keep the service's required locale header independent of authored output.
 
@@ -99,7 +99,7 @@ Use skill validation tools where available and run `git diff --check`. Match che
 
 1. Switch the local clone to `main`. Open **Plugins → Add → Add a marketplace**.
 2. In **Source**, enter the absolute path to the repository root containing `.agents/plugins/marketplace.json`. Use `main` in **Git ref** to match the checkout.
-3. Click **Add marketplace**, select **Patsnap Engineering Plugins**, and install **Patsnap Value Engineering Plugin**.
+3. Click **Add marketplace**, select **Patsnap Engineering Plugins**, and install **Patsnap Value Engineering**.
 4. Follow connection prompts and start a new chat.
 
 CLI equivalent:
@@ -158,7 +158,7 @@ For marketplace issues, verify the repository root or SSH access and branch publ
 
 ### Directory submission
 
-- Use **Patsnap Value Engineering Plugin** for Claude and ChatGPT. Submit **Patsnap Value Engineering Connector** separately. Use the tags Engineering Innovation, Product Cost Reduction and Engineering Cases.
+- Use **Patsnap Value Engineering** for Claude and ChatGPT. Submit **Patsnap Value Engineering Connector** separately. Use the tags Engineering Innovation, Product Cost Reduction and Engineering Cases.
 - Select `Productivity` for ChatGPT, `Productivity` and `Data & analytics` for Claude, and `R&D-Innovation` for the Open marketplace. Use `#0A3DFF` in light mode and `#0FCC7A` in dark mode for ChatGPT.
 - Copy the three examples in order from the Codex manifest’s `defaultPrompt`. Check the 512×512 light and dark icons, installation screenshots and reviewer account before submission.
 

@@ -23,7 +23,7 @@ Use this service to understand a product and its technical problem, identify cau
 
 `analyze_components` → user calibrates the function model → `analyze_causal_chain` → user selects up to 3 key problems → `search_solution_evidence` → `generate_concept_solutions` → user selects a solution → `generate_solution_detail`.
 
-This is the recommended full journey from problem analysis to solution details. For a narrower request, use the independent entry points in section 3 rather than forcing every stage.
+**Default for new concepts.** When the user asks to generate, explore or compare new designs for a product problem, start with `analyze_components` and wait for the user to confirm or correct the model. Then run `analyze_causal_chain` and wait for the user to select key problems before searching for evidence and comparing concepts. A request to “compare concepts” alone does not skip either pause. Resume confirmed work as described in section 2. See section 3 for explicit shortcuts and narrower requests.
 
 ### Understand the task and boundaries
 
@@ -53,7 +53,7 @@ This is the recommended full journey from problem analysis to solution details. 
 ### Concept solutions: generate_concept_solutions
 
 - Retain the confirmed problems and pass the previous result's `data.evidence` unchanged as `evidence`. Do not replace it with the entire search response or put rewritten evidence into `context_input`.
-- This tool can also be called directly without a separate evidence call; it performs the necessary search. Reuse available matching evidence to avoid repeating a search.
+- For explicit direct generation, the tool can search internally. Reuse matching evidence when available.
 - Present each concept's core change, principle, references and tradeoffs against user constraints. `count` is a maximum per key problem, from 1 to 5, default 5, not a guaranteed number of results.
 - Preliminary scores, feasibility assessments and concept images do not establish engineering validation. Preserve evidence limitations and never invent references.
 - After presenting concepts, wait for the user's selection or request for another batch. Do not automatically expand every concept.
@@ -81,8 +81,10 @@ This is the recommended full journey from problem analysis to solution details. 
 | Components or function relations only | `analyze_components`; stop after presenting the model |
 | Causes or root-cause investigation only | Directly `analyze_causal_chain`; an existing component model is optional, not a prerequisite; stop after causes and key problems |
 | Patents or technical evidence only | Directly `search_solution_evidence`; do not automatically generate concepts |
-| New technical solutions directly | Directly `generate_concept_solutions`; do not force prior analysis when causal investigation was not requested and there are no selected problems |
-| Both causes and solutions | Analyze causes and confirm key problems before evidence and concepts; reuse already confirmed problems when available |
+| Generate or compare new concepts, including requests for causes and solutions | Follow section 1 from the first unfinished step |
+| Key problems already selected for this task | Reuse matching evidence or call `search_solution_evidence`, then `generate_concept_solutions` |
+| User explicitly asks to skip analysis and go straight to concepts | Call `generate_concept_solutions` directly |
+| Find existing TRIZ cases only | Use `engineering-triz-case-search` |
 | Expand an existing idea | Directly `generate_solution_detail` with the selected concept or the user's description |
 
 ## 4. User-facing interaction
@@ -97,6 +99,7 @@ Explain the results, reasons for recommendations and choices that need confirmat
 
 ## Example requests
 
+- Compare TRIZ concepts for keeping long hair out of a robot vacuum roller shaft.
 - Analyze the causal chain of hair entanglement in a robot vacuum brush, separating surface wrapping from shaft-end ingress, and recommend priority problems. Maintain cleaning performance without increasing cleaning frequency. Use component relationships and causal analysis to identify the key issue. Retrieve evidence, compare concepts and detail the best fit including expected effects and secondary problems.
 - Build a component and functional relationship model for a battery pack with slow warm-up and uneven temperature in cold conditions, including cells, cooling plate, coolant and heater. Balance heating speed, temperature uniformity and energy use. Use component relationships and causal analysis to identify the key issue. Retrieve evidence, compare concepts and detail the best fit including expected effects and secondary problems.
 - Analyze warpage in thin sections of an injection-molded housing with uneven wall thickness and constrained cooling-channel placement. Identify causal relationships and key problems. Keep the existing mounting interfaces. Use component relationships and causal analysis to identify the key issue. Retrieve evidence, compare concepts and detail the best fit including expected effects and secondary problems.

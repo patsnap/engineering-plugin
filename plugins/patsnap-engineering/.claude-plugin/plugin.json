@@ -7,7 +7,7 @@
   },
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "displayName": "Patsnap Value Engineering Plugin",
+  "displayName": "Patsnap Value Engineering",
   "keywords": [
     "TRIZ",
     "DFMA",
