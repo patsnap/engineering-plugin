@@ -16,8 +16,11 @@
 
 ## 示例
 
+- 用 TRIZ 比较防止扫地机器人滚刷轴端卷入长发的方案。
 - 为压缩机底板找降本案例，它负责承载机组并隔离振动。
 - 找重型旋转设备支撑平台隔离振动的 TRIZ 案例。
 - 用 DeepCost 降低风机装配成本，保留风量和使用寿命。
+
+比较新的 TRIZ 方案时，插件先展示组件模型，等你确认后再分析原因。你选定关键问题后，插件会检索专利证据并比较方案。选中方案可查看详情。想跳过分析时，可以明确要求直接生成方案。
 
 [官网](https://open.zhihuiya.com/marketplace/mcp-servers/patsnap-rd-engineering-innovation) · [支持](https://help.zhihuiya.com/help/) · [隐私政策](https://www.zhihuiya.com/legal/privacy) · [服务条款](https://www.zhihuiya.com/legal/terms)

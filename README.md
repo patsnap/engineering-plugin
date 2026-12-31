@@ -223,7 +223,9 @@ claude plugin uninstall patsnap-engineering-plugin@patsnap-engineering-plugins
 | 解决技术难题，同时兼顾其他性能 | `engineering-triz-concept-generation` | *用 TRIZ 比较防止扫地机器人滚刷轴端卷入长发的方案。* | 可供比较的候选方案，选定后可查看完整详情 |
 | 评估已有方案 | `engineering-feasibility-assessment` | *评估 300 W 加热器能否在 5 分钟内将 1 kg 水从 20 °C 加热到 60 °C。* | 工程核算、关键约束和可行性判断 |
 
-TRIZ 方案可在选定后展开详情。工程降本先确认成本基线。两个案例库均展示实际检索条件。
+比较新的 TRIZ 方案时，插件先展示组件模型，等你确认后再分析原因。你选定关键问题后，插件会检索专利证据并比较方案。选中方案可查看详情。想跳过分析时，可以明确要求直接生成方案。
+
+工程降本先确认成本基线。两个案例库均展示实际检索条件。
 
 <details>
 <summary><b>36 个业务工具</b></summary>
