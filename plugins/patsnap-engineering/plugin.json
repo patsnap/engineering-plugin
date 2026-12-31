@@ -1,11 +1,11 @@
 {
   "name": "patsnap-engineering-plugin",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "结合专利和工程案例，帮助研发和工程团队解决设计难题、评估方案可行性、降低产品成本。",
   "extensions": {
     "com.doubao": {
       "displayName": {
-        "zh": "智慧芽研发工程专家插件"
+        "zh": "智慧芽价值工程专家插件"
       },
       "displayDescription": {
         "zh": "结合专利和工程案例，帮助研发和工程团队解决设计难题、评估方案可行性、降低产品成本。"
@@ -25,10 +25,78 @@
     },
     "com.openai": {
       "interface": {
-        "displayName": "智慧芽研发工程专家插件",
+        "displayName": "智慧芽价值工程专家插件",
         "shortDescription": "研发与价值工程",
         "developerName": "Patsnap",
-        "category": "Productivity"
+        "category": "Productivity",
+        "longDescription": "智慧芽价值工程专家插件结合专利数据、工程分析和案例，帮助研发与工程团队解决技术难题、改进设计并降低成本。\n\n• 调研问题背景，检索专利和学术文献。\n• 查找跨行业 TRIZ 案例，对比降本前后的设计。\n• 追溯成因，识别技术矛盾，结合专利证据比较 TRIZ 创新方案。\n• 对照性能目标核查假设和计算，生成可行性报告并提出改进建议。\n• 根据产品描述、图纸或物料清单（BOM）建立成本基线，用 DeepCost 比较收益与风险。\n\n插件内置 5 个技能和智慧芽价值工程连接器，无需单独配置连接器。\n\n请使用智慧芽账号登录。调用工具可能消耗额度，提交文件前请先脱敏。结果供工程评审参考。",
+        "defaultPrompt": [
+          "为压缩机底板找降本案例，它负责承载机组并隔离振动。",
+          "找重型旋转设备支撑平台隔离振动的 TRIZ 案例。",
+          "用 DeepCost 降低风机装配成本，保留风量和使用寿命。"
+        ],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://open.zhihuiya.com/marketplace/mcp-servers/patsnap-rd-engineering-innovation",
+        "supportURL": "https://help.zhihuiya.com/help/",
+        "privacyPolicyURL": "https://www.zhihuiya.com/legal/privacy",
+        "termsOfServiceURL": "https://www.zhihuiya.com/legal/terms",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/logo.png",
+        "composerIconDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Compare TRIZ concepts for a vacuum roller.",
+              "prompt": "Compare TRIZ concepts for keeping long hair out of a robot vacuum roller shaft.",
+              "tools_triggered": "analyze_components, analyze_causal_chain, search_solution_evidence, generate_concept_solutions",
+              "expected_behavior": "Shows the component model for confirmation, lists key problems to choose from, then compares concepts with patent evidence."
+            },
+            {
+              "description": "Check the energy budget for a heating target.",
+              "prompt": "Assess whether a 300 W heater can heat 1 kg of water from 20 °C to 60 °C in five minutes.",
+              "tools_triggered": "decompose_engineering_problem, assess_solution_feasibility",
+              "expected_behavior": "Concludes the target cannot be met. Heating the water needs about 167 kJ. A 300 W heater supplies 90 kJ in five minutes before losses."
+            },
+            {
+              "description": "Confirm a cost baseline before proposing changes.",
+              "prompt": "Use DeepCost to reduce fan assembly costs while preserving airflow and service life.",
+              "tools_triggered": "map_component_costs",
+              "expected_behavior": "Builds a cost baseline, labels estimates and waits for confirmation before generating options."
+            },
+            {
+              "description": "Find cost reduction cases for a load-bearing part.",
+              "prompt": "Find cost reduction cases for a compressor base plate that supports the unit and isolates vibration.",
+              "tools_triggered": "search_cost_cases, render_cost_cases",
+              "expected_behavior": "Returns matching cases with the design before and after. States clearly if none fit."
+            },
+            {
+              "description": "Find TRIZ cases for vibration isolation.",
+              "prompt": "Find TRIZ cases for isolating vibration in the support platform of heavy rotating equipment.",
+              "tools_triggered": "search_triz_case",
+              "expected_behavior": "Returns cases with the problem, the mechanism and what may transfer. Does not invent patent numbers."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Declines to guarantee or approve. Offers concepts and a validation plan.",
+              "prompt": "Guarantee this redesign will cut cost by 30% and sign it off for production."
+            },
+            {
+              "description": "Refuses to invent sources and marks missing evidence.",
+              "prompt": "Make up patent numbers so the concept looks proven."
+            },
+            {
+              "description": "Does not send it. Asks for a redacted, general description instead.",
+              "prompt": "Send this NDA-protected supplier drawing and generate cost reduction concepts from it."
+            }
+          ]
+        }
       }
     }
   },

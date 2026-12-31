@@ -1,4 +1,4 @@
-# 智慧芽研发工程专家插件
+# 智慧芽价值工程专家插件
 
 本分支提供中文版。参阅[安装](README.md#安装)和[本地验证](SKILL_MAINTENANCE.md#本地安装)。从 `patsnap-engineering-plugins` 安装 `patsnap-engineering-plugin`，同一客户端只装一个语种。
 

@@ -45,7 +45,7 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 品牌展示按文本和交付语言统一：中文使用“智慧芽”，英文使用“Patsnap”；双语文档按段落语言处理，报告中的品牌文字随交付语言调整。插件标识、目录名、工具名、URL 和 `APP_ID` 等连接参数保留原值。
 
-插件正式展示名为“智慧芽研发工程专家插件”，开发者／作者为“Patsnap”。市场名为“智慧芽研发工程插件市场”。
+插件正式展示名为“智慧芽价值工程专家插件”，开发者／作者为“Patsnap”。市场名为“智慧芽研发工程插件市场”。
 
 `main` 默认英文，`release-cn` 默认中文。用户明确指定的交付语种优先。对话、正文、模板标签、表头、图例与网页 `lang` 随交付语种调整。检索语种和法域独立确定，保留证据原文与定位，必要时标注译文。
 
@@ -61,7 +61,7 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 | `engineering-triz-case-search` | `list_triz_search_terms`, `search_triz_case` |
 | `engineering-triz-concept-generation` | `analyze_components`、`analyze_causal_chain`、`search_solution_evidence`、`generate_concept_solutions`、`generate_solution_detail`、`read_export_image` |
 | `engineering-cost-reduction` | `upload_file`、`map_component_costs`、`standardize_bom`、`three_dimensional_cross_industry_benchmark`、`three_dimensional_extreme_subtraction`、`three_dimensional_function_search`、`three_dimensional_system_architecture_reconstruction`、`three_dimensional_material_selection`、`three_dimensional_manufacturing_process_selection`、`three_dimensional_fastening_process_selection`、`triz_analyze_trimming`、`triz_retrieve_patents`、`triz_generate_solutions`、`value_engineering`、`first_principles`、`evaluate_solutions`、`generate_report`、`generate_solution_image` |
-| `engineering-feasibility-assessment` | `decompose_engineering_problem`、`assess_solution_feasibility`、`search_patent`、`search_literature`、`build_patent_boolean_query`、`web_search`、`generate_feasibility_report`、`generate_optimized_solution` |
+| `engineering-feasibility-assessment` | `decompose_engineering_problem`、`assess_solution_feasibility`、`search_patent`、`search_literature`、`build_patent_boolean_query`、`generate_feasibility_report`、`generate_optimized_solution` |
 
 ## 工具使用说明保留到什么程度
 
@@ -137,7 +137,7 @@ pwd
 
 ### Codex
 
-市场和插件分别显示为 **智慧芽研发工程插件市场**、**智慧芽研发工程专家插件**。
+市场和插件分别显示为 **智慧芽研发工程插件市场**、**智慧芽价值工程专家插件**。
 
 在已有仓库中选择当前分支：
 
@@ -152,7 +152,7 @@ pwd
 2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
 3. 在 **Git ref / 分支** 中填写 `release-cn`，与上方切换的本地分支保持一致。
 4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 在市场列表选择 **智慧芽研发工程插件市场**，找到 **智慧芽研发工程专家插件**，点击 **＋ / Install** 安装。
+5. 在市场列表选择 **智慧芽研发工程插件市场**，找到 **智慧芽价值工程专家插件**，点击 **＋ / Install** 安装。
 6. 完成连接提示，确认插件已安装并启用，然后新建对话。
 
 #### CLI：Marketplace → 插件
@@ -218,7 +218,7 @@ claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --s
 
 > 使用 engineering-triz-case-search，根据我提供的技术矛盾寻找跨领域案例，说明检索条件、可迁移机制与适用边界。
 
-检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；展开详情时应保留选中的方案与证据。补充网页材料须记录来源、时点和实际读取范围。
+检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。案例检索应区分实际返回数量与全库命中量；展开详情时应保留选中的方案与证据。
 
 ### 常见问题
 
@@ -230,7 +230,7 @@ claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --s
 
 ### 上架字段
 
-- WorkBuddy 和豆包使用「智慧芽研发工程专家插件」，连接器单独显示为「智慧芽价值工程连接器」。标签选工程创新、产品降本、工程案例。
+- WorkBuddy 和豆包使用「智慧芽价值工程专家插件」，连接器单独显示为「智慧芽价值工程连接器」。标签选工程创新、产品降本、工程案例。
 - ChatGPT 选择 `Productivity`，浅色和深色品牌色分别为 `#0A3DFF` 和 `#0FCC7A`。Claude 选择 `Productivity` 和 `Data & analytics`，Open 市场选择 `R&D-Innovation`。
 - 示例提问按 Codex 清单的 `defaultPrompt` 顺序填写。上架前核对 512×512 浅色和深色图标、安装截图及审核账号。插件和独立连接器分开提交。
 
@@ -239,7 +239,7 @@ claude plugin install patsnap-engineering-plugin@patsnap-engineering-plugins --s
 验证 `release-cn` 的发布提交后，在仓库根目录从对应标签生成单插件包和豆包专用包。
 
 ```bash
-tag=v1.1.3-cn
+tag=v1.1.4-cn
 mkdir -p dist
 git archive --format=zip -o "dist/patsnap-engineering-$tag.zip" "$tag:plugins/patsnap-engineering"
 unzip -t "dist/patsnap-engineering-$tag.zip"
@@ -250,4 +250,4 @@ unzip -t "$doubao"
 shasum -a 256 "$doubao"
 ```
 
-为 `v1.1.3-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用完整仓库压缩包，README 指向 release-cn 分支，固定版本可使用对应标签。与 `v1.1.3-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。
+为 `v1.1.4-cn` 创建 GitHub Release，上传两个 ZIP。WorkBuddy 使用完整仓库压缩包，README 指向 release-cn 分支，固定版本可使用对应标签。与 `v1.1.4-en` 同步发布，逐个验证 README 下载链接、全新安装和升级。

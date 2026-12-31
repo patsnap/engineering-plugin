@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="智慧芽" height="72">
 
-# 智慧芽研发工程专家插件
+# 智慧芽价值工程专家插件
 
 ### 研发与价值工程
 
@@ -16,7 +16,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.3--cn-0A5BFF" alt="版本 v1.1.3-cn"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v1.1.4--cn-0A5BFF" alt="版本 v1.1.4-cn"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/engineering-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -119,7 +119,7 @@ graph LR;
 
 **从旧版迁移**　如果已安装 `patsnap-rd-plugin`，先停用旧插件，移除旧市场 `patsnap-rd-plugins` 后按下方步骤重新添加。若曾手动连接 `patsnap-rd`，请停用重复连接。
 
-最快的方法是[将安装提示发送给 AI](#智慧芽研发工程专家插件)，由它完成安装。如需手动安装，请按所用客户端的步骤操作。
+最快的方法是[将安装提示发送给 AI](#智慧芽价值工程专家插件)，由它完成安装。如需手动安装，请按所用客户端的步骤操作。
 
 ### 开始之前
 
@@ -155,7 +155,7 @@ Codex 应用、Codex 命令行和 ChatGPT 桌面端的 Codex 模式均可使用�
 
 1. 打开 **Plugins → Add → Add a marketplace**。
 2. 在 **Source** 中填入 `patsnap/engineering-plugin`，**Git ref** 填 `release-cn`，**Sparse paths** 留空，点击 **Add marketplace**。
-3. 打开 **智慧芽研发工程插件市场**，选择**智慧芽研发工程专家插件**，点击 **Install**。
+3. 打开 **智慧芽研发工程插件市场**，选择**智慧芽价值工程专家插件**，点击 **Install**。
 
 **在终端中**
 
@@ -239,7 +239,7 @@ TRIZ 方案可在选定后展开详情。工程降本先确认成本基线。两
 | TRIZ 裁剪 | `triz_analyze_trimming`、`triz_retrieve_patents`、`triz_generate_solutions` |
 | 降本分析与交付 | `value_engineering`、`first_principles`、`evaluate_solutions`、`generate_report`、`generate_solution_image` |
 | 工程可行性分析 | `decompose_engineering_problem`、`assess_solution_feasibility`、`generate_feasibility_report`、`generate_optimized_solution` |
-| 可行性辅助检索 | `search_patent`、`search_literature`、`build_patent_boolean_query`、`web_search` |
+| 可行性辅助检索 | `search_patent`、`search_literature`、`build_patent_boolean_query` |
 | 降本案例 | `search_cost_cases`、`render_cost_cases` |
 | TRIZ 案例 | `search_triz_case`、`list_triz_search_terms` |
 
@@ -336,4 +336,4 @@ TRIZ 是从大量专利中总结出的方法。其主要发现是，不同行业
 
 ---
 
-<p align="center">如果智慧芽研发工程专家插件对你有帮助，欢迎为仓库点 Star。</p>
+<p align="center">如果智慧芽价值工程专家插件对你有帮助，欢迎为仓库点 Star。</p>
