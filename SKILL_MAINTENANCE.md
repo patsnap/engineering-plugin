@@ -29,6 +29,7 @@ Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKI
 - 标准清单：[plugin.json](plugins/patsnap-engineering/plugin.json)使用 Agent Plugins 1.0 schema，自动发现 `skills/` 和 `mcp.json`；与三份兼容清单保持版本、描述及展示信息一致。Codex 兼容格式仍受支持，并非所有 ZIP 都必须具有标准根清单；本仓库同时维护两种格式，打包时完整保留。
 - 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-engineering/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-engineering/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-engineering/.codex-plugin/plugin.json)保持版本、Skill 目录和 MCP 配置路径一致，共享 `./skills/` 与 `./.mcp.json`。标准清单、三份兼容清单及对应市场条目统一使用插件标识 `patsnap-engineering-plugin`，标准清单同时维护 `com.doubao` 和 `com.openai` 扩展。
 - [标准 MCP 配置](plugins/patsnap-engineering/mcp.json)与[兼容 MCP 配置](plugins/patsnap-engineering/.mcp.json)分别使用 `streamable-http` 和 `http`，两份配置及 `extensions.com.doubao.mcpServers` 均只声明 `patsnap-engineering`，同一分支内两份配置的地址和鉴权策略保持一致。认证由宿主管理；脚本需要独立连接时使用用户或宿主提供的合法认证，不分发 API Key 表单、静态鉴权请求头或真实凭据。新增客户端专用配置时须核对清单优先级和同名服务合并规则；服务要求的 OAuth 元数据须有真实依据，不能猜测端点或客户端 ID。
+- 发布时同步更新 `mcp.json` 和 `.mcp.json` 的 `X-Patsnap-Plugin-Version`，确保与四份插件清单的版本一致。两个分支的 `X-Patsnap-Plugin-Id` 均使用 `patsnap-rd-plugin`。手动连接示例不带这两个请求头。
 - 三份市场清单：[WorkBuddy / CodeBuddy](.codebuddy-plugin/marketplace.json)、[Claude Code](.claude-plugin/marketplace.json)、[Codex](.agents/plugins/marketplace.json)登记同一插件目录与展示描述，按各自客户端格式维护。
 
 ## 描述怎么写
